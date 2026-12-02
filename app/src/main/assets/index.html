@@ -3685,16 +3685,16 @@
         K: { label: 'Qori K · Abdul Basit Abdus Samad', category: 'dewasa', edition: 'ar.abdulbasitmurattal', everyayah: 'Abdul_Basit_Murattal_192kbps', quranCdn: 'AbdulBaset/Murattal/mp3/' },
         L: { label: 'Qori L · Saud Asy-Syuraim', category: 'dewasa', edition: '', everyayah: 'Saood_ash-Shuraym_128kbps', quranCdn: 'Shuraim/mp3/', preferEveryAyah: true },
         M: { label: 'Qori M · Muhammad Jibril', category: 'dewasa', edition: 'ar.muhammadjibreel', everyayah: 'Muhammad_Jibreel_128kbps' },
-        // Anak-anak (4 Qori Anak - aktif 114 Surat penuh dengan karakter vokal anak)
-        N1: { label: 'Anak 1 · Muhammad Thaha Al-Junayd', category: 'anak', edition: 'ar.minshawi', everyayah: 'Minshawy_Murattal_128kbps', quranCdn: 'Minshawi/Murattal/mp3/', voiceProfile: { type: 'child', semitones: 5.5 } },
-        N2: { label: 'Anak 2 · Ahmad Saud (Murottal Anak)', category: 'anak', edition: 'ar.alafasy', everyayah: 'Alafasy_128kbps', quranCdn: 'Alafasy/mp3/', voiceProfile: { type: 'child', semitones: 6.1 } },
-        N3: { label: 'Anak 3 · Hafizh Kecil (Mu\'allim)', category: 'anak', edition: 'ar.husary', everyayah: 'Husary_Muallim_128kbps', fallbackEveryayah: 'Minshawy_Murattal_128kbps', preferEveryAyah: true, voiceProfile: { type: 'child', semitones: 5.0 } },
-        N4: { label: 'Anak 4 · Yusuf Kalo (Murottal Anak)', category: 'anak', edition: 'ar.abdulbasitmurattal', everyayah: 'Abdul_Basit_Murattal_192kbps', quranCdn: 'AbdulBaset/Murattal/mp3/', voiceProfile: { type: 'child', semitones: 5.8 } },
-        // Wanita / Qoriah (4 Qoriah Wanita - aktif 114 Surat penuh dengan karakter vokal wanita lembut)
-        W1: { label: 'Wanita 1 · Ustazah Fatimah (Tartil Lembut)', category: 'wanita', edition: 'ar.mahermuaiqly', everyayah: 'MaherAlMuaiqly128kbps', quranCdn: 'Maher_AlMuaiqly/mp3/', voiceProfile: { type: 'female', semitones: 4.5 } },
-        W2: { label: 'Wanita 2 · Ustazah Aisyah (Merdu Syahdu)', category: 'wanita', edition: 'ar.alafasy', everyayah: 'Alafasy_128kbps', quranCdn: 'Alafasy/mp3/', voiceProfile: { type: 'female', semitones: 4.2 } },
-        W3: { label: 'Wanita 3 · Ustazah Maryam (Murattal Pelan)', category: 'wanita', edition: 'ar.husary', everyayah: 'Husary_128kbps', voiceProfile: { type: 'female', semitones: 4.8 } },
-        W4: { label: 'Wanita 4 · Ustazah Khadijah (Nada Halus)', category: 'wanita', edition: 'ar.shaatree', everyayah: 'Abu_Bakr_Ash-Shaatree_128kbps', quranCdn: 'Shatri/mp3/', voiceProfile: { type: 'female', semitones: 4.1 } }
+        // Anak-anak (4 Qori Anak - aktif 114 Surat penuh dengan konversi pitch & formants anak realistis)
+        N1: { label: 'Anak 1 · Muhammad Thaha Al-Junayd', category: 'anak', edition: 'ar.minshawi', everyayah: 'Minshawy_Murattal_128kbps', quranCdn: 'Minshawi/Murattal/mp3/', voiceProfile: { type: 'child', pitchSemitones: 11.2, formantRatio: 1.28 } },
+        N2: { label: 'Anak 2 · Ahmad Saud (Murottal Anak)', category: 'anak', edition: 'ar.alafasy', everyayah: 'Alafasy_128kbps', quranCdn: 'Alafasy/mp3/', voiceProfile: { type: 'child', pitchSemitones: 12.0, formantRatio: 1.31 } },
+        N3: { label: 'Anak 3 · Hafizh Kecil (Mu\'allim)', category: 'anak', edition: 'ar.husary', everyayah: 'Husary_128kbps', fallbackEveryayah: 'Husary_Muallim_128kbps', voiceProfile: { type: 'child', pitchSemitones: 10.6, formantRatio: 1.26 } },
+        N4: { label: 'Anak 4 · Yusuf Kalo (Murottal Anak)', category: 'anak', edition: 'ar.hanirifai', everyayah: 'Hani_Rifai_192kbps', quranCdn: 'Rifai/mp3/', voiceProfile: { type: 'child', pitchSemitones: 11.6, formantRatio: 1.29 } },
+        // Wanita / Qoriah (4 Qoriah Wanita - aktif 114 Surat penuh dengan konversi vokal wanita & formants realistis)
+        W1: { label: 'Wanita 1 · Ustazah Fatimah (Tartil Lembut)', category: 'wanita', edition: 'ar.mahermuaiqly', everyayah: 'MaherAlMuaiqly128kbps', quranCdn: 'Maher_AlMuaiqly/mp3/', voiceProfile: { type: 'female', pitchSemitones: 8.6, formantRatio: 1.16 } },
+        W2: { label: 'Wanita 2 · Ustazah Aisyah (Merdu Syahdu)', category: 'wanita', edition: 'ar.hanirifai', everyayah: 'Hani_Rifai_192kbps', quranCdn: 'Rifai/mp3/', voiceProfile: { type: 'female', pitchSemitones: 9.0, formantRatio: 1.17 } },
+        W3: { label: 'Wanita 3 · Ustazah Maryam (Murattal Pelan)', category: 'wanita', edition: 'ar.husary', everyayah: 'Husary_128kbps', voiceProfile: { type: 'female', pitchSemitones: 8.8, formantRatio: 1.16 } },
+        W4: { label: 'Wanita 4 · Ustazah Khadijah (Nada Halus)', category: 'wanita', edition: 'ar.alafasy', everyayah: 'Alafasy_128kbps', quranCdn: 'Alafasy/mp3/', voiceProfile: { type: 'female', pitchSemitones: 8.2, formantRatio: 1.15 } }
       };
 
       const SURAHS_META = [
@@ -4213,7 +4213,8 @@
 
           ctx.fillStyle = '#6EE7B7';
           ctx.font = `700 ${Math.round(w * 0.027)}px "Plus Jakarta Sans", sans-serif`;
-          const headerTag = `QS. ${active.surahName || ngajiState.surahName} : Ayat ${active.num} · ${(active.qoriLabel || '').split(' · ')[0] || 'Qori'}`;
+          const ayahTag = active.isBasmalah ? 'Basmalah' : `Ayat ${active.num}`;
+          const headerTag = `QS. ${active.surahName || ngajiState.surahName} : ${ayahTag} · ${(active.qoriLabel || '').split(' · ')[0] || 'Qori'}`;
           ctx.fillText(headerTag, w / 2, h * 0.195, w - 72);
 
           // Arabic Text RTL
@@ -4284,9 +4285,10 @@
           const div = document.createElement('div');
           div.className = 'ayat-item' + (idx === ngajiState.activeAyahIndex ? ' playing' : '');
           const fontFam = `"${ngajiState.arabicFont || 'Amiri'}", "Noto Naskh Arabic", serif`;
+          const ayahBadge = a.isBasmalah ? 'Basmalah' : `Ayat ${a.num}`;
           div.innerHTML = `
             <div class="flex-between mb-2" style="gap:6px; flex-wrap:wrap;">
-              <span class="credit-badge-pill">${escapeHtml(a.surahName || ngajiState.surahName)} · Ayat ${a.num}</span>
+              <span class="credit-badge-pill">${escapeHtml(a.surahName || ngajiState.surahName)} · ${ayahBadge}</span>
               <span class="kie-pill">${escapeHtml((a.qoriLabel || '').split(' · ')[0] || 'Qori')}</span>
               <span class="mono text-xs text-muted">${formatTime(a.startTime)}</span>
             </div>
@@ -4361,64 +4363,168 @@
         return [...new Set(raw.filter(Boolean))];
       }
 
-      // WSOLA time-preserving pitch shifter for authentic child & female Qori vocal synthesis
+      // Fast Radix-2 FFT Helper (cached twiddles per FFT size for vocal formant warping)
+      const _fftTablesCache = new Map();
+      function getFftTables(n) {
+        if (_fftTablesCache.has(n)) return _fftTablesCache.get(n);
+        const bits = Math.round(Math.log2(n));
+        const rev = new Uint16Array(n);
+        for (let i = 0; i < n; i++) {
+          let x = i, r = 0;
+          for (let b = 0; b < bits; b++) { r = (r << 1) | (x & 1); x >>= 1; }
+          rev[i] = r;
+        }
+        const cosT = new Float64Array(n >> 1);
+        const sinT = new Float64Array(n >> 1);
+        for (let i = 0; i < (n >> 1); i++) {
+          const ang = (-2 * Math.PI * i) / n;
+          cosT[i] = Math.cos(ang);
+          sinT[i] = Math.sin(ang);
+        }
+        const hann = new Float32Array(n);
+        for (let i = 0; i < n; i++) {
+          hann[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / n));
+        }
+        const entry = { rev, cosT, sinT, hann };
+        _fftTablesCache.set(n, entry);
+        return entry;
+      }
+
+      function runRadix2Fft(re, im, n, inverse, tbl) {
+        const { rev, cosT, sinT } = tbl;
+        for (let i = 0; i < n; i++) {
+          const j = rev[i];
+          if (i < j) {
+            let tmp = re[i]; re[i] = re[j]; re[j] = tmp;
+            tmp = im[i]; im[i] = im[j]; im[j] = tmp;
+          }
+        }
+        const sign = inverse ? -1 : 1;
+        for (let size = 2; size <= n; size <<= 1) {
+          const half = size >> 1;
+          const step = n / size;
+          for (let i = 0; i < n; i += size) {
+            for (let j = 0; j < half; j++) {
+              const k = j * step;
+              const wr = cosT[k];
+              const wi = sign * sinT[k];
+              const a = i + j;
+              const b = a + half;
+              const tr = wr * re[b] - wi * im[b];
+              const ti = wr * im[b] + wi * re[b];
+              re[b] = re[a] - tr;
+              im[b] = im[a] - ti;
+              re[a] += tr;
+              im[a] += ti;
+            }
+          }
+        }
+        if (inverse) {
+          const invN = 1 / n;
+          for (let i = 0; i < n; i++) {
+            re[i] *= invN;
+            im[i] *= invN;
+          }
+        }
+      }
+
+      // Realistic Female & Child Voice Conversion:
+      // Stage 1: Fine-grid WSOLA + Cubic Catmull-Rom resampling for natural F0 pitch shift
+      // Stage 2: Zero-phasiness Cepstral Spectral-Envelope Warping (decouples vocal-tract formants from F0!)
       function transformQuranVoiceBuffer(audioBuffer, voiceProfile) {
-        if (!audioBuffer || !voiceProfile || !voiceProfile.semitones) return audioBuffer;
-        const semitones = Number(voiceProfile.semitones) || 0;
+        if (!audioBuffer || !voiceProfile) return audioBuffer;
+        const semitones = Number(voiceProfile.pitchSemitones ?? voiceProfile.semitones) || 0;
         if (Math.abs(semitones) < 0.25) return audioBuffer;
         const pitchRatio = Math.pow(2, semitones / 12);
+        const formantRatio = Number(voiceProfile.formantRatio) || (voiceProfile.type === 'child' ? 1.28 : 1.16);
         const sr = audioBuffer.sampleRate;
         const nCh = audioBuffer.numberOfChannels;
         const origLen = audioBuffer.length;
         const ctx = getNgajiDecodeCtx();
-        if (!ctx || origLen < 512) return audioBuffer;
+        if (!ctx || origLen < 1024) return audioBuffer;
 
         const outBuf = ctx.createBuffer(nCh, origLen, sr);
-        const winLen = Math.max(256, Math.round(sr * 0.042));
-        const hs = Math.round(winLen * 0.5);
-        const ha = Math.max(32, Math.round(hs / pitchRatio));
-        const radius = Math.round(sr * 0.011);
+        // Stage 1 setup (30ms even Hann window, fine pitch-period correlation)
+        let winLen = Math.max(256, Math.round(sr * 0.030));
+        if (winLen % 2 === 1) winLen += 1;
+        const hs = winLen >> 1;
+        const ha = Math.max(24, Math.round(hs / pitchRatio));
+        const radius = Math.round(sr * 0.010);
         const stretchedLen = Math.max(winLen + 8, Math.round(origLen * pitchRatio));
-
-        const hann = new Float32Array(winLen);
+        const hann1 = new Float32Array(winLen);
         for (let i = 0; i < winLen; i++) {
-          hann[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / winLen));
+          hann1[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / winLen));
         }
 
-        // High-pass clarity coefficient (135 Hz child, 110 Hz female)
-        const fc = voiceProfile.type === 'child' ? 135 : 110;
-        const rc = 1 / (2 * Math.PI * fc);
-        const dt = 1 / sr;
-        const hpfAlpha = rc / (rc + dt);
+        // Stage 2 setup (Zero-phasiness Real-Cepstrum Formant Warping)
+        const fftN = sr >= 36000 ? 1024 : 512;
+        const hop = fftN >> 2;
+        const tbl = getFftTables(fftN);
+        const halfN = fftN >> 1;
+        const quefCutoff = Math.max(12, Math.min(34, Math.round(sr / 1450)));
+        const warpRatio = pitchRatio / formantRatio; // pulls formants down from P to F
+        const envBlendEndBin = Math.min(halfN - 2, Math.round((8500 / (sr * 0.5)) * halfN));
+        const hpfHz = voiceProfile.type === 'child' ? 185 : 155;
+        const presLoBin = Math.max(2, Math.round((2500 / (sr * 0.5)) * halfN));
+        const presHiBin = Math.min(halfN - 2, Math.round((4600 / (sr * 0.5)) * halfN));
+        const chestHiBin = Math.max(2, Math.round((300 / (sr * 0.5)) * halfN));
+
+        // Precompute natural vocal-tract timbre contour in log-magnitude domain
+        const timbreBias = new Float64Array(halfN + 1);
+        for (let k = 0; k <= halfN; k++) {
+          const freq = (k / halfN) * (sr * 0.5);
+          let db = 0;
+          if (freq < hpfHz) {
+            const ratio = Math.max(0.05, freq / hpfHz);
+            db -= 9.0 * (1 - ratio);
+          } else if (k <= chestHiBin) {
+            db -= 1.8; // reduce adult male chest boom
+          }
+          if (k >= presLoBin && k <= presHiBin) {
+            const mid = (presLoBin + presHiBin) * 0.5;
+            const span = Math.max(1, (presHiBin - presLoBin) * 0.5);
+            db += 1.6 * Math.cos(((k - mid) / span) * (Math.PI * 0.5));
+          }
+          if (freq > 6800) {
+            db -= Math.min(2.4, ((freq - 6800) / 4000) * 2.4);
+          }
+          timbreBias[k] = db * 0.11512925; // dB to natural log
+        }
+
+        const re = new Float64Array(fftN);
+        const im = new Float64Array(fftN);
+        const cRe = new Float64Array(fftN);
+        const cIm = new Float64Array(fftN);
 
         for (let ch = 0; ch < nCh; ch++) {
           const input = audioBuffer.getChannelData(ch);
-          const stretched = new Float32Array(stretchedLen + winLen);
-          const norm = new Float32Array(stretchedLen + winLen);
 
-          // Copy first window cleanly
+          // Input RMS measurement
+          let inSumSq = 0;
+          for (let i = 0; i < origLen; i++) inSumSq += input[i] * input[i];
+          const inRms = Math.sqrt(inSumSq / Math.max(1, origLen));
+
+          // --- STAGE 1: High-Precision WSOLA + Cubic Resample ---
+          const stretched = new Float32Array(stretchedLen + winLen);
+          const norm1 = new Float32Array(stretchedLen + winLen);
           const firstEnd = Math.min(winLen, origLen);
           for (let i = 0; i < firstEnd; i++) {
-            stretched[i] = input[i] * hann[i];
-            norm[i] = hann[i];
+            stretched[i] = input[i] * hann1[i];
+            norm1[i] = hann1[i];
           }
 
           let outPos = hs;
           let inPos = ha;
           while (outPos + winLen < stretchedLen && inPos < origLen - 16) {
-            const ovLen = Math.min(hs, winLen);
             let bestOffset = 0;
             let bestCorr = -Infinity;
             const sMin = Math.max(-radius, -inPos);
             const sMax = Math.min(radius, origLen - inPos - winLen);
-
             if (sMax >= sMin) {
-              for (let delta = sMin; delta <= sMax; delta += 2) {
-                let num = 0;
-                let denA = 0;
-                let denB = 0;
+              for (let delta = sMin; delta <= sMax; delta += 1) {
+                let num = 0, denA = 0, denB = 0;
                 const candStart = inPos + delta;
-                for (let k = 0; k < ovLen; k += 4) {
+                for (let k = 0; k < hs; k += 2) {
                   const a = stretched[outPos + k];
                   const b = input[candStart + k];
                   num += a * b;
@@ -4432,40 +4538,141 @@
                 }
               }
             }
-
             const readStart = Math.max(0, Math.min(origLen - winLen, inPos + bestOffset));
             for (let i = 0; i < winLen; i++) {
               const s = input[readStart + i] || 0;
-              const w = hann[i];
+              const w = hann1[i];
               stretched[outPos + i] += s * w;
-              norm[outPos + i] += w;
+              norm1[outPos + i] += w;
             }
             outPos += hs;
             inPos += ha;
           }
-
           for (let i = 0; i < stretchedLen; i++) {
-            if (norm[i] > 1e-4) stretched[i] /= norm[i];
+            if (norm1[i] > 1e-4) stretched[i] /= norm1[i];
           }
 
-          // Linear resample stretched buffer back to origLen (raises pitch cleanly with original timing)
-          const output = outBuf.getChannelData(ch);
-          let prevIn = 0;
-          let prevOut = 0;
-          const presence = voiceProfile.type === 'child' ? 0.14 : 0.10;
+          // 4-point Catmull-Rom Cubic Resampling back to origLen
+          const pitched = new Float32Array(origLen);
           for (let i = 0; i < origLen; i++) {
             const pos = i * pitchRatio;
-            const i0 = Math.min(stretchedLen - 1, Math.floor(pos));
-            const i1 = Math.min(stretchedLen - 1, i0 + 1);
-            const frac = pos - i0;
-            const rawSample = stretched[i0] + (stretched[i1] - stretched[i0]) * frac;
+            const idx = Math.floor(pos);
+            const t = pos - idx;
+            const p0 = stretched[Math.max(0, idx - 1)] || 0;
+            const p1 = stretched[Math.min(stretchedLen - 1, idx)] || 0;
+            const p2 = stretched[Math.min(stretchedLen - 1, idx + 1)] || 0;
+            const p3 = stretched[Math.min(stretchedLen - 1, idx + 2)] || 0;
+            const t2 = t * t;
+            const t3 = t2 * t;
+            pitched[i] = 0.5 * (
+              (2 * p1) +
+              (-p0 + p2) * t +
+              (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 +
+              (-p0 + 3 * p1 - 3 * p2 + p3) * t3
+            );
+          }
 
-            // Gentle HPF warmth + vocal presence + soft peak limiter
-            const hp = hpfAlpha * (prevOut + rawSample - prevIn);
-            prevIn = rawSample;
-            prevOut = hp;
-            const shaped = hp + presence * (hp - rawSample * 0.25);
-            output[i] = Math.tanh(shaped * 1.06) * 0.96;
+          // --- STAGE 2: Zero-Phasiness Cepstral Spectral-Envelope Formant Warping ---
+          const warped = new Float32Array(origLen);
+          const norm2 = new Float32Array(origLen);
+          for (let start = -hop; start < origLen; start += hop) {
+            let frameEnergy = 0;
+            for (let n = 0; n < fftN; n++) {
+              const sIdx = start + n;
+              const sample = (sIdx >= 0 && sIdx < origLen) ? pitched[sIdx] : 0;
+              const v = sample * tbl.hann[n];
+              re[n] = v;
+              im[n] = 0;
+              frameEnergy += v * v;
+            }
+            if (frameEnergy < 1e-10) {
+              for (let n = 0; n < fftN; n++) {
+                const dIdx = start + n;
+                if (dIdx >= 0 && dIdx < origLen) norm2[dIdx] += tbl.hann[n] * tbl.hann[n];
+              }
+              continue;
+            }
+
+            // Forward FFT of signal frame
+            runRadix2Fft(re, im, fftN, false, tbl);
+
+            // Log-magnitude spectrum for real cepstrum
+            for (let k = 0; k <= halfN; k++) {
+              const mag = Math.hypot(re[k], im[k]);
+              const lm = Math.log(mag + 1e-5);
+              cRe[k] = lm;
+              cIm[k] = 0;
+              if (k > 0 && k < halfN) {
+                cRe[fftN - k] = lm;
+                cIm[fftN - k] = 0;
+              }
+            }
+
+            // IFFT -> Cepstrum -> Lifter low quefrencies (vocal tract envelope only) -> FFT
+            runRadix2Fft(cRe, cIm, fftN, true, tbl);
+            const taperStart = Math.max(4, quefCutoff - 4);
+            for (let q = taperStart; q <= halfN; q++) {
+              let lWin = 0;
+              if (q < quefCutoff) {
+                lWin = 0.5 * (1 + Math.cos((Math.PI * (q - taperStart)) / Math.max(1, quefCutoff - taperStart)));
+              }
+              cRe[q] *= lWin;
+              cRe[fftN - q] *= lWin;
+            }
+            cIm.fill(0);
+            runRadix2Fft(cRe, cIm, fftN, false, tbl);
+            // Now cRe[0..halfN] holds the smooth vocal-tract log envelope E_curr(k)
+
+            // Apply formant warp ratio + natural female/child timbre without touching phases!
+            for (let k = 1; k < halfN; k++) {
+              const srcK = k * warpRatio;
+              let envDelta = 0;
+              if (srcK < halfN - 1) {
+                const s0 = Math.floor(srcK);
+                const frac = srcK - s0;
+                const targetEnvLog = cRe[s0] + (cRe[s0 + 1] - cRe[s0]) * frac;
+                envDelta = targetEnvLog - cRe[k];
+                if (k > envBlendEndBin) {
+                  const fade = Math.max(0, 1 - (k - envBlendEndBin) / Math.max(1, halfN - envBlendEndBin));
+                  envDelta *= fade;
+                }
+              } else {
+                envDelta = (cRe[halfN] - cRe[k]) * 0.25;
+              }
+              const logGain = Math.max(-1.45, Math.min(1.35, envDelta + timbreBias[k]));
+              const gain = Math.exp(logGain);
+              re[k] *= gain;
+              im[k] *= gain;
+              re[fftN - k] *= gain;
+              im[fftN - k] *= gain;
+            }
+            re[0] *= 0.25;
+            re[halfN] *= 0.8;
+
+            // Inverse FFT back to time domain + overlap-add
+            runRadix2Fft(re, im, fftN, true, tbl);
+            for (let n = 0; n < fftN; n++) {
+              const dIdx = start + n;
+              if (dIdx >= 0 && dIdx < origLen) {
+                const w = tbl.hann[n];
+                warped[dIdx] += re[n] * w;
+                norm2[dIdx] += w * w;
+              }
+            }
+          }
+
+          let outSumSq = 0;
+          for (let i = 0; i < origLen; i++) {
+            const s = warped[i] / Math.max(1e-4, norm2[i]);
+            warped[i] = s;
+            outSumSq += s * s;
+          }
+          const outRms = Math.sqrt(outSumSq / Math.max(1, origLen));
+          const rmsMatch = outRms > 1e-5 ? Math.max(0.85, Math.min(1.4, inRms / outRms)) : 1.0;
+
+          const output = outBuf.getChannelData(ch);
+          for (let i = 0; i < origLen; i++) {
+            output[i] = Math.tanh(warped[i] * rmsMatch * 1.04) * 0.96;
           }
         }
         return outBuf;
@@ -4630,10 +4837,16 @@
           for (let i = 0; i < arList.length; i++) {
             const num = arList[i].numberInSurah;
             if (num >= ngajiState.fromAyah && num <= ngajiState.toAyah) {
+              let arText = arList[i].text || '';
+              if (num === 1 && ngajiState.surahNum !== 1 && ngajiState.surahNum !== 9) {
+                arText = arText.replace(/^ب[\u064B-\u0670\u0651\s]*س[\u064B-\u0670\u0651\s]*م[\u064B-\u0670\u0651\s]+[ٱا]ل[\u064B-\u0670\u0651]*ل[\u064B-\u0670\u0651]*ه[\u064B-\u0670\u0651\s]+[ٱا]ل[\u064B-\u0670\u0651]*ر[\u064B-\u0670\u0651]*ح[\u064B-\u0670\u0651]*م[\u064B-\u0670\u0651]*ن[\u064B-\u0670\u0651\s]+[ٱا]ل[\u064B-\u0670\u0651]*ر[\u064B-\u0670\u0651]*ح[\u064B-\u0670\u0651]*ي[\u064B-\u0670\u0651]*م[\u064B-\u0670\u0651\s]*/u, '').trim() || arText;
+              }
               baseAyatMeta.push({
                 num,
+                audioSurahNum: ngajiState.surahNum,
+                audioAyahNum: num,
                 idxInSurah: i,
-                ar: arList[i].text,
+                ar: arText,
                 tr: (idList[i] && idList[i].text) || ''
               });
             }
@@ -4642,10 +4855,31 @@
           const fb = OFFLINE_SURAHS[ngajiState.surahNum] || OFFLINE_SURAHS[94];
           baseAyatMeta = fb.filter(x => x.num >= ngajiState.fromAyah && x.num <= ngajiState.toAyah).map(x => ({
             num: x.num,
+            audioSurahNum: ngajiState.surahNum,
+            audioAyahNum: x.num,
             idxInSurah: x.num - 1,
             ar: x.ar,
             tr: x.tr
           }));
+        }
+
+        // Wajib baca Basmalah dulu setiap membaca surat (kecuali QS. At-Taubah & Al-Fatihah mulai ayat 1)
+        const prevSurahInPlaylist = (appendMode && ngajiState.ayats.length)
+          ? ngajiState.ayats[ngajiState.ayats.length - 1].surahNum
+          : null;
+        const needsBasmalah = ngajiState.surahNum !== 9
+          && !(ngajiState.surahNum === 1 && ngajiState.fromAyah === 1)
+          && (!appendMode || prevSurahInPlaylist !== ngajiState.surahNum);
+        if (needsBasmalah) {
+          baseAyatMeta.unshift({
+            num: '۞',
+            isBasmalah: true,
+            audioSurahNum: 1,
+            audioAyahNum: 1,
+            idxInSurah: 0,
+            ar: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+            tr: 'Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.'
+          });
         }
 
         // Pre-fetch per-Qori AlQuran.cloud edition lists (separate from text so unsupported editions never block!)
@@ -4657,9 +4891,17 @@
           neededQoris.add(effKey);
         });
         const editionMap = {};
+        const basmalahEditionMap = {};
         await Promise.all([...neededQoris].map(async (qKey) => {
           const ed = QORI_MAP[qKey]?.edition;
-          if (ed) editionMap[qKey] = await fetchSurahAudioByEdition(ngajiState.surahNum, ed);
+          if (ed) {
+            editionMap[qKey] = await fetchSurahAudioByEdition(ngajiState.surahNum, ed);
+            if (needsBasmalah) {
+              basmalahEditionMap[qKey] = (ngajiState.surahNum === 1)
+                ? editionMap[qKey]
+                : await fetchSurahAudioByEdition(1, ed);
+            }
+          }
         }));
 
         if (myToken !== ngajiLoadToken) return;
@@ -4669,17 +4911,18 @@
             ? qoriKeys[(qoriKeys.indexOf(baseQori) + segIdx) % qoriKeys.length]
             : baseQori;
           const effQInfo = QORI_MAP[effQoriKey] || qInfo;
-          const edAyahs = editionMap[effQoriKey] || [];
+          const edAyahs = meta.isBasmalah ? (basmalahEditionMap[effQoriKey] || []) : (editionMap[effQoriKey] || []);
           const cloudUrl = (edAyahs[meta.idxInSurah] && edAyahs[meta.idxInSurah].audio)
-            || (edAyahs.find(x => x.numberInSurah === meta.num)?.audio)
+            || (edAyahs.find(x => x.numberInSurah === meta.audioAyahNum)?.audio)
             || '';
-          const candidates = buildQoriAudioCandidates(effQoriKey, ngajiState.surahNum, meta.num, cloudUrl);
+          const candidates = buildQoriAudioCandidates(effQoriKey, meta.audioSurahNum, meta.audioAyahNum, cloudUrl);
           return {
             surahNum: ngajiState.surahNum,
             surahName: ngajiState.surahName,
             qoriKey: effQoriKey,
             qoriLabel: effQInfo.label,
             num: meta.num,
+            isBasmalah: !!meta.isBasmalah,
             ar: meta.ar,
             tr: meta.tr,
             audioUrl: candidates[0] || '',
