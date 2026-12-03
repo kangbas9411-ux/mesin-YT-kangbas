@@ -677,20 +677,20 @@
       border-radius: 99px;
       letter-spacing: 0.3px;
     }
-    .qori-cat-pill.anak {
+    .qori-cat-pill.haramain {
+      background: rgba(245, 158, 11, 0.18);
+      color: #FCD34D;
+      border: 1px solid rgba(245, 158, 11, 0.36);
+    }
+    .qori-cat-pill.murattal {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.34);
+    }
+    .qori-cat-pill.klasik {
       background: rgba(56, 189, 248, 0.18);
       color: #7DD3FC;
       border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-    .qori-cat-pill.wanita {
-      background: rgba(244, 114, 182, 0.18);
-      color: #F9A8D4;
-      border: 1px solid rgba(244, 114, 182, 0.35);
-    }
-    .qori-cat-pill.dewasa {
-      background: rgba(16, 185, 129, 0.15);
-      color: #6EE7B7;
-      border: 1px solid rgba(16, 185, 129, 0.32);
     }
 
     /* Dropzone */
@@ -1947,7 +1947,7 @@
         <!-- HORIZONTAL SWIPEABLE ICON TOOLBAR (GESER KANAN & KIRI) -->
         <div class="ngaji-scroll-toolbar" id="ngajiToolbar" role="tablist" aria-label="Fitur Konten Ngaji">
           <button type="button" class="ngaji-tool-btn active" data-ngajipanel="surat"><span>📖</span><span>Surat</span></button>
-          <button type="button" class="ngaji-tool-btn" data-ngajipanel="qori"><span>🎙️</span><span>Qori (21)</span></button>
+          <button type="button" class="ngaji-tool-btn" data-ngajipanel="qori"><span>🎙️</span><span>Qori (28)</span></button>
           <button type="button" class="ngaji-tool-btn" data-ngajipanel="efek"><span>✨</span><span>Efek</span></button>
           <button type="button" class="ngaji-tool-btn" data-ngajipanel="teks"><span>🔤</span><span>Teks</span></button>
           <button type="button" class="ngaji-tool-btn" data-ngajipanel="kanvas"><span>🖼️</span><span>Kanvas</span></button>
@@ -1965,7 +1965,7 @@
               <span class="kie-pill" id="ngajiAudioSyncPill">WebAudio Siap</span>
             </div>
             <p class="text-xs text-muted mb-2" id="ngajiSelectionSummary">
-              Al-Insyirah 1-8 · Qori A (Mishary Rashid Alafasy) · Jeda 0.8 dtk
+              Al-Insyirah 1-8 · Qori A (Mishary Rashid Alafasy) · Jeda 0.3 dtk
             </p>
             <select class="select mb-2" id="ngajiQuickSurahSelect" aria-label="Pilih Surat Al-Qur'an"></select>
 
@@ -2034,17 +2034,18 @@
             <div id="ngajiLoadProgress" class="text-xs text-emerald mt-2 hidden"></div>
           </div>
 
-          <!-- Panel 2: Qori (21 Qori: Dewasa, Anak-anak & Wanita) -->
+          <!-- Panel 2: Qori (28 Qori Ternama Dunia) -->
           <div id="ngaji-panel-qori" class="ngaji-panel hidden">
             <div class="flex-between mb-2">
-              <strong style="font-size:13.5px;">🎙️ Pilih Suara Qori (21 Pembaca)</strong>
+              <strong style="font-size:13.5px;">🎙️ Pilih Qori Ternama (28 Pembaca)</strong>
               <button type="button" class="btn btn-sm" id="btnNgajiOpenModalFromQori">Detail ▾</button>
             </div>
+            <input type="search" class="input mb-2" id="ngajiInlineQoriSearch" placeholder="Cari Qori... misal Alafasy, Sudais, Fares Abbad, Ali Jaber, Minshawi" style="padding:8px 10px; font-size:12.5px;" />
             <div class="chip-wrap mb-2" id="ngajiQoriCatTabs">
-              <button type="button" class="chip active" data-qcat="all">Semua (21)</button>
-              <button type="button" class="chip" data-qcat="dewasa">🧔 Dewasa (13)</button>
-              <button type="button" class="chip" data-qcat="anak">🧒 Anak-anak (4)</button>
-              <button type="button" class="chip" data-qcat="wanita">🧕 Wanita (4)</button>
+              <button type="button" class="chip active" data-qcat="all">Semua (28)</button>
+              <button type="button" class="chip" data-qcat="haramain">🕌 Haramain (8)</button>
+              <button type="button" class="chip" data-qcat="murattal">🎙️ Murattal (12)</button>
+              <button type="button" class="chip" data-qcat="klasik">📜 Klasik (8)</button>
             </div>
             <div class="ngaji-qori-grid mb-2" id="ngajiInlineQoriGrid"></div>
             <div class="flex-between" style="background:var(--bg-main); border:1px solid var(--border-subtle); border-radius:10px; padding:8px 10px; gap:8px;">
@@ -2156,11 +2157,11 @@
           <div id="ngaji-panel-durasi" class="ngaji-panel hidden">
             <div class="field-label">
               <span>Jeda Antar-Ayat</span>
-              <span class="text-emerald" id="ngajiInlinePauseVal">0.8 dtk</span>
+              <span class="text-emerald" id="ngajiInlinePauseVal">0.3 dtk</span>
             </div>
-            <input type="range" class="range-slider mb-2" id="ngajiInlinePauseSlider" min="0" max="3" step="0.2" value="0.8" />
+            <input type="range" class="range-slider mb-2" id="ngajiInlinePauseSlider" min="0" max="2.5" step="0.1" value="0.3" />
             <div style="background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.28); border-radius:10px; padding:9px 11px;">
-              <div class="text-xs" style="color:#D1FAE5; font-weight:700;" id="ngajiDurationInfoText">Durasi otomatis mengikuti panjang audio + jeda antar ayat.</div>
+              <div class="text-xs" style="color:#D1FAE5; font-weight:700;" id="ngajiDurationInfoText">Durasi otomatis mengikuti panjang vokal bersih + jeda antar ayat.</div>
             </div>
           </div>
 
@@ -2816,20 +2817,20 @@
     </nav>
   </div>
 
-  <!-- MODAL PEMILIH QORI (21 QORI: DEWASA, ANAK-ANAK & WANITA) & 114 SURAT AL-QUR'AN -->
+  <!-- MODAL PEMILIH QORI TERNAMA (28 QORI) & 114 SURAT AL-QUR'AN -->
   <div class="modal-backdrop" id="qoriModal">
     <div class="modal-sheet">
       <div class="section-header">
-        <h3 class="section-title">📖 Pilih Qori (21) &amp; 114 Surat Al-Qur'an</h3>
+        <h3 class="section-title">📖 Pilih Qori Ternama (28) &amp; 114 Surat</h3>
         <button type="button" class="btn btn-sm" id="btnCloseQoriModal">Tutup ✕</button>
       </div>
 
-      <div class="field-label"><span>Pilihan Qori (Dewasa, Anak-anak &amp; Wanita)</span></div>
+      <div class="field-label"><span>Pilihan Qori Asli Dunia (Haramain, Murattal &amp; Klasik)</span></div>
       <div class="chip-wrap mb-2" id="modalQoriCatTabs">
-        <button type="button" class="chip active" data-qcat="all">Semua (21)</button>
-        <button type="button" class="chip" data-qcat="dewasa">🧔 Dewasa (13)</button>
-        <button type="button" class="chip" data-qcat="anak">🧒 Anak-anak (4)</button>
-        <button type="button" class="chip" data-qcat="wanita">🧕 Wanita (4)</button>
+        <button type="button" class="chip active" data-qcat="all">Semua (28)</button>
+        <button type="button" class="chip" data-qcat="haramain">🕌 Haramain (8)</button>
+        <button type="button" class="chip" data-qcat="murattal">🎙️ Murattal (12)</button>
+        <button type="button" class="chip" data-qcat="klasik">📜 Klasik (8)</button>
       </div>
       <div class="chip-wrap mb-2" id="qoriChoiceChips" style="max-height:145px; overflow-y:auto;"></div>
 
@@ -2854,9 +2855,9 @@
 
       <div class="field-label">
         <span>Jeda Antar-Bacaan</span>
-        <span class="text-emerald" id="modalPauseVal">0.8 dtk</span>
+        <span class="text-emerald" id="modalPauseVal">0.3 dtk</span>
       </div>
-      <input type="range" class="range-slider mb-3" id="modalPauseSlider" min="0" max="3" step="0.2" value="0.8" />
+      <input type="range" class="range-slider mb-3" id="modalPauseSlider" min="0" max="2.5" step="0.1" value="0.3" />
 
       <div class="seg-grid-2">
         <button type="button" class="btn btn-primary" id="btnApplyQoriModal">✓ Muat Surat Ini</button>
@@ -3696,30 +3697,39 @@
        * 5. TAB A: KONTEN NGAJI (QURAN STUDIO + WEBAUDIO EXPORT)
        * =========================================================== */
       const QORI_MAP = {
-        // Dewasa (13 Qori Internasional)
-        A: { label: 'Qori A · Mishary Rashid Alafasy', category: 'dewasa', edition: 'ar.alafasy', everyayah: 'Alafasy_128kbps', quranCdn: 'Alafasy/mp3/' },
-        B: { label: 'Qori B · Abdurrahman As-Sudais', category: 'dewasa', edition: 'ar.abdurrahmaansudais', everyayah: 'Abdurrahmaan_As-Sudais_192kbps', quranCdn: 'Sudais/mp3/' },
-        C: { label: 'Qori C · Maher Al-Muaiqly', category: 'dewasa', edition: 'ar.mahermuaiqly', everyayah: 'MaherAlMuaiqly128kbps', quranCdn: 'Maher_AlMuaiqly/mp3/' },
-        D: { label: 'Qori D · Saad Al-Ghamdi', category: 'dewasa', edition: '', everyayah: 'Ghamadi_40kbps', preferEveryAyah: true },
-        E: { label: 'Qori E · Hani Ar-Rifai', category: 'dewasa', edition: 'ar.hanirifai', everyayah: 'Hani_Rifai_192kbps', quranCdn: 'Rifai/mp3/' },
-        F: { label: 'Qori F · Yasser Al-Dosari', category: 'dewasa', edition: '', everyayah: 'Yasser_Ad-Dussary_128kbps', preferEveryAyah: true },
-        G: { label: 'Qori G · Nasser Al-Qatami', category: 'dewasa', edition: '', everyayah: 'Nasser_Alqatami_128kbps', preferEveryAyah: true },
-        H: { label: 'Qori H · Abu Bakr Al-Shatri', category: 'dewasa', edition: 'ar.shaatree', everyayah: 'Abu_Bakr_Ash-Shaatree_128kbps', quranCdn: 'Shatri/mp3/' },
-        I: { label: 'Qori I · Muhammad Siddiq Al-Minshawi', category: 'dewasa', edition: 'ar.minshawi', everyayah: 'Minshawy_Murattal_128kbps', quranCdn: 'Minshawi/Murattal/mp3/' },
-        J: { label: 'Qori J · Ahmad Al-Ajmi', category: 'dewasa', edition: 'ar.ahmedajamy', everyayah: 'Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net' },
-        K: { label: 'Qori K · Abdul Basit Abdus Samad', category: 'dewasa', edition: 'ar.abdulbasitmurattal', everyayah: 'Abdul_Basit_Murattal_192kbps', quranCdn: 'AbdulBaset/Murattal/mp3/' },
-        L: { label: 'Qori L · Saud Asy-Syuraim', category: 'dewasa', edition: '', everyayah: 'Saood_ash-Shuraym_128kbps', quranCdn: 'Shuraim/mp3/', preferEveryAyah: true },
-        M: { label: 'Qori M · Muhammad Jibril', category: 'dewasa', edition: 'ar.muhammadjibreel', everyayah: 'Muhammad_Jibreel_128kbps' },
-        // Anak-anak (4 Qori Anak - aktif 114 Surat penuh dengan konversi pitch & formants anak realistis)
-        N1: { label: 'Anak 1 · Muhammad Thaha Al-Junayd', category: 'anak', edition: 'ar.minshawi', everyayah: 'Minshawy_Murattal_128kbps', quranCdn: 'Minshawi/Murattal/mp3/', voiceProfile: { type: 'child', pitchSemitones: 11.2, formantRatio: 1.28 } },
-        N2: { label: 'Anak 2 · Ahmad Saud (Murottal Anak)', category: 'anak', edition: 'ar.alafasy', everyayah: 'Alafasy_128kbps', quranCdn: 'Alafasy/mp3/', voiceProfile: { type: 'child', pitchSemitones: 12.0, formantRatio: 1.31 } },
-        N3: { label: 'Anak 3 · Hafizh Kecil (Mu\'allim)', category: 'anak', edition: 'ar.husary', everyayah: 'Husary_128kbps', fallbackEveryayah: 'Husary_Muallim_128kbps', voiceProfile: { type: 'child', pitchSemitones: 10.6, formantRatio: 1.26 } },
-        N4: { label: 'Anak 4 · Yusuf Kalo (Murottal Anak)', category: 'anak', edition: 'ar.hanirifai', everyayah: 'Hani_Rifai_192kbps', quranCdn: 'Rifai/mp3/', voiceProfile: { type: 'child', pitchSemitones: 11.6, formantRatio: 1.29 } },
-        // Wanita / Qoriah (4 Qoriah Wanita - aktif 114 Surat penuh dengan konversi vokal wanita & formants realistis)
-        W1: { label: 'Wanita 1 · Ustazah Fatimah (Tartil Lembut)', category: 'wanita', edition: 'ar.mahermuaiqly', everyayah: 'MaherAlMuaiqly128kbps', quranCdn: 'Maher_AlMuaiqly/mp3/', voiceProfile: { type: 'female', pitchSemitones: 8.6, formantRatio: 1.16 } },
-        W2: { label: 'Wanita 2 · Ustazah Aisyah (Merdu Syahdu)', category: 'wanita', edition: 'ar.hanirifai', everyayah: 'Hani_Rifai_192kbps', quranCdn: 'Rifai/mp3/', voiceProfile: { type: 'female', pitchSemitones: 9.0, formantRatio: 1.17 } },
-        W3: { label: 'Wanita 3 · Ustazah Maryam (Murattal Pelan)', category: 'wanita', edition: 'ar.husary', everyayah: 'Husary_128kbps', voiceProfile: { type: 'female', pitchSemitones: 8.8, formantRatio: 1.16 } },
-        W4: { label: 'Wanita 4 · Ustazah Khadijah (Nada Halus)', category: 'wanita', edition: 'ar.alafasy', everyayah: 'Alafasy_128kbps', quranCdn: 'Alafasy/mp3/', voiceProfile: { type: 'female', pitchSemitones: 8.2, formantRatio: 1.15 } }
+        // Murattal Populer (12 Qori Ternama)
+        A:  { label: 'Qori A · Mishary Rashid Alafasy', category: 'murattal', edition: 'ar.alafasy', everyayah: 'Alafasy_128kbps', quranCdn: 'Alafasy/mp3/' },
+        D:  { label: 'Qori D · Saad Al-Ghamdi', category: 'murattal', edition: '', everyayah: 'Ghamadi_40kbps' },
+        E:  { label: 'Qori E · Hani Ar-Rifai', category: 'murattal', edition: 'ar.hanirifai', everyayah: 'Hani_Rifai_192kbps', quranCdn: 'Rifai/mp3/' },
+        F:  { label: 'Qori F · Yasser Al-Dosari', category: 'murattal', edition: '', everyayah: 'Yasser_Ad-Dussary_128kbps' },
+        G:  { label: 'Qori G · Nasser Al-Qatami', category: 'murattal', edition: '', everyayah: 'Nasser_Alqatami_128kbps' },
+        H:  { label: 'Qori H · Abu Bakr Al-Shatri', category: 'murattal', edition: 'ar.shaatree', everyayah: 'Abu_Bakr_Ash-Shaatree_128kbps', quranCdn: 'Shatri/mp3/' },
+        J:  { label: 'Qori J · Ahmad Al-Ajmi', category: 'murattal', edition: 'ar.ahmedajamy', everyayah: 'Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net' },
+        P:  { label: 'Qori P · Fares Abbad', category: 'murattal', edition: '', everyayah: 'Fares_Abbad_64kbps' },
+        U:  { label: 'Qori U · Khalifa Al-Tunaiji', category: 'murattal', edition: '', everyayah: 'khalefa_al_tunaiji_64kbps' },
+        V:  { label: 'Qori V · Abdullah Basfar', category: 'murattal', edition: 'ar.abdullahbasfar', everyayah: 'Abdullah_Basfar_192kbps' },
+        W:  { label: 'Qori W · Abdullah Matroud', category: 'murattal', edition: '', everyayah: 'Abdullah_Matroud_128kbps' },
+        X:  { label: 'Qori X · Salaah Bukhatir', category: 'murattal', edition: '', everyayah: 'Salaah_AbdulRahman_Bukhatir_128kbps' },
+
+        // Imam Masjidil Haram & Masjid Nabawi (8 Qori Haramain)
+        B:  { label: 'Qori B · Abdurrahman As-Sudais', category: 'haramain', edition: 'ar.abdurrahmaansudais', everyayah: 'Abdurrahmaan_As-Sudais_192kbps', quranCdn: 'Sudais/mp3/' },
+        C:  { label: 'Qori C · Maher Al-Muaiqly', category: 'haramain', edition: 'ar.mahermuaiqly', everyayah: 'MaherAlMuaiqly128kbps' },
+        L:  { label: 'Qori L · Saud Asy-Syuraim', category: 'haramain', edition: '', everyayah: 'Saood_ash-Shuraym_128kbps' },
+        O:  { label: 'Qori O · Ali Al-Hudhaify', category: 'haramain', edition: 'ar.hudhaify', everyayah: 'Hudhaify_128kbps' },
+        Q:  { label: 'Qori Q · Abdullah Al-Juhany', category: 'haramain', edition: '', everyayah: 'Abdullaah_3awwaad_Al-Juhaynee_128kbps' },
+        R:  { label: 'Qori R · Salah Al-Budair', category: 'haramain', edition: '', everyayah: 'Salah_Al_Budair_128kbps' },
+        S:  { label: 'Qori S · Abdullah Ali Jaber', category: 'haramain', edition: '', everyayah: 'Ali_Jaber_64kbps' },
+        T:  { label: 'Qori T · Muhsin Al-Qasim', category: 'haramain', edition: '', everyayah: 'Muhsin_Al_Qasim_192kbps' },
+
+        // Qori Klasik & Mujawwad Legendaris Mesir (8 Qori Klasik)
+        I:  { label: 'Qori I · Muhammad Siddiq Al-Minshawi', category: 'klasik', edition: 'ar.minshawi', everyayah: 'Minshawy_Murattal_128kbps', quranCdn: 'Minshawi/Murattal/mp3/' },
+        K:  { label: 'Qori K · Abdul Basit Abdus Samad', category: 'klasik', edition: 'ar.abdulbasitmurattal', everyayah: 'Abdul_Basit_Murattal_192kbps', quranCdn: 'AbdulBaset/Murattal/mp3/' },
+        M:  { label: 'Qori M · Muhammad Jibril', category: 'klasik', edition: 'ar.muhammadjibreel', everyayah: 'Muhammad_Jibreel_128kbps' },
+        N:  { label: 'Qori N · Mahmoud Khalil Al-Husary', category: 'klasik', edition: 'ar.husary', everyayah: 'Husary_128kbps' },
+        Y:  { label: 'Qori Y · Al-Minshawi (Mujawwad)', category: 'klasik', edition: 'ar.minshawimujawwad', everyayah: 'Minshawy_Mujawwad_192kbps' },
+        Z:  { label: 'Qori Z · Al-Husary (Mujawwad)', category: 'klasik', edition: 'ar.husarymujawwad', everyayah: 'Husary_128kbps_Mujawwad' },
+        AA: { label: 'Qori AA · Abdul Basit (Mujawwad)', category: 'klasik', edition: 'ar.abdulsamad', everyayah: 'Abdul_Basit_Mujawwad_128kbps' },
+        AB: { label: 'Qori AB · Mohammad Al-Tablaway', category: 'klasik', edition: '', everyayah: 'Mohammad_al_Tablaway_128kbps' }
       };
 
       const SURAHS_META = [
@@ -3805,7 +3815,7 @@
         surahName: 'Al-Insyirah',
         fromAyah: 1,
         toAyah: 8,
-        pauseSec: 0.8,
+        pauseSec: 0.3,
         arabicFont: 'Amiri',
         arabicScale: 100,
         fxType: 'stars',
@@ -3823,6 +3833,12 @@
         customAudioBuffer: null,
         audioEl: new Audio(),
         decodeCtx: null,
+        playGainNode: null,
+        scheduledPlayNodes: [],
+        playMode: 'none', // 'webaudio' | 'html5' | 'none'
+        playBaseTimeline: 0,
+        playStartCtxTime: 0,
+        playFallbackTimer: null,
         lastTick: 0,
         rafId: null,
         particles: Array.from({ length: 42 }, () => ({
@@ -3886,9 +3902,9 @@
       }
 
       function getQoriCatBadgeHtml(cat) {
-        if (cat === 'anak') return '<span class="qori-cat-pill anak">🧒 Anak</span>';
-        if (cat === 'wanita') return '<span class="qori-cat-pill wanita">🧕 Wanita</span>';
-        return '<span class="qori-cat-pill dewasa">🧔 Dewasa</span>';
+        if (cat === 'haramain') return '<span class="qori-cat-pill haramain">🕌 Haramain</span>';
+        if (cat === 'klasik') return '<span class="qori-cat-pill klasik">📜 Klasik</span>';
+        return '<span class="qori-cat-pill murattal">🎙️ Murattal</span>';
       }
 
       function setQoriCategory(cat) {
@@ -3904,7 +3920,16 @@
         if (!grid) return;
         grid.innerHTML = '';
         const cat = ngajiState.qoriCategory || 'all';
-        const entries = Object.entries(QORI_MAP).filter(([, info]) => cat === 'all' || (info.category || 'dewasa') === cat);
+        const qText = String($('#ngajiInlineQoriSearch')?.value || '').trim().toLowerCase();
+        const entries = Object.entries(QORI_MAP).filter(([k, info]) => {
+          if (cat !== 'all' && (info.category || 'murattal') !== cat) return false;
+          if (qText && !info.label.toLowerCase().includes(qText) && !k.toLowerCase().includes(qText)) return false;
+          return true;
+        });
+        if (!entries.length) {
+          grid.innerHTML = '<div class="text-xs text-muted" style="grid-column:span 2; padding:8px; text-align:center;">Qori tidak ditemukan</div>';
+          return;
+        }
         entries.forEach(([k, info]) => {
           const btn = document.createElement('button');
           btn.type = 'button';
@@ -3939,13 +3964,13 @@
         box.innerHTML = '';
         const cat = ngajiState.qoriCategory || 'all';
         Object.entries(QORI_MAP)
-          .filter(([, info]) => cat === 'all' || (info.category || 'dewasa') === cat)
+          .filter(([, info]) => cat === 'all' || (info.category || 'murattal') === cat)
           .forEach(([k, info]) => {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'chip' + (ngajiState.qori === k ? ' active' : '');
             btn.dataset.qori = k;
-            const prefix = info.category === 'anak' ? '🧒 ' : info.category === 'wanita' ? '🧕 ' : '🧔 ';
+            const prefix = info.category === 'haramain' ? '🕌 ' : info.category === 'klasik' ? '📜 ' : '🎙️ ';
             btn.textContent = prefix + info.label;
             btn.addEventListener('click', () => setSelectedQori(k));
             box.appendChild(btn);
@@ -4378,368 +4403,10 @@
       }
 
       function buildQoriAudioCandidates(qoriKey, surahNum, ayahNum, cloudUrl) {
-        const qInfo = QORI_MAP[qoriKey] || QORI_MAP.A;
         const eaUrl = buildEveryAyahUrl(qoriKey, surahNum, ayahNum);
-        const fbEaUrl = qInfo.fallbackEveryayah ? buildEveryAyahUrl(qoriKey, surahNum, ayahNum, qInfo.fallbackEveryayah) : '';
         const qcUrl = buildQuranCdnUrl(qoriKey, surahNum, ayahNum);
-        const raw = qInfo.preferEveryAyah
-          ? [eaUrl, fbEaUrl, cloudUrl, qcUrl]
-          : [cloudUrl, eaUrl, qcUrl, fbEaUrl];
-        return [...new Set(raw.filter(Boolean))];
-      }
-
-      // Fast Radix-2 FFT Helper (cached twiddles per FFT size for vocal formant warping)
-      const _fftTablesCache = new Map();
-      function getFftTables(n) {
-        if (_fftTablesCache.has(n)) return _fftTablesCache.get(n);
-        const bits = Math.round(Math.log2(n));
-        const rev = new Uint16Array(n);
-        for (let i = 0; i < n; i++) {
-          let x = i, r = 0;
-          for (let b = 0; b < bits; b++) { r = (r << 1) | (x & 1); x >>= 1; }
-          rev[i] = r;
-        }
-        const cosT = new Float64Array(n >> 1);
-        const sinT = new Float64Array(n >> 1);
-        for (let i = 0; i < (n >> 1); i++) {
-          const ang = (-2 * Math.PI * i) / n;
-          cosT[i] = Math.cos(ang);
-          sinT[i] = Math.sin(ang);
-        }
-        const hann = new Float32Array(n);
-        for (let i = 0; i < n; i++) {
-          hann[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / n));
-        }
-        const entry = { rev, cosT, sinT, hann };
-        _fftTablesCache.set(n, entry);
-        return entry;
-      }
-
-      function runRadix2Fft(re, im, n, inverse, tbl) {
-        const { rev, cosT, sinT } = tbl;
-        for (let i = 0; i < n; i++) {
-          const j = rev[i];
-          if (i < j) {
-            let tmp = re[i]; re[i] = re[j]; re[j] = tmp;
-            tmp = im[i]; im[i] = im[j]; im[j] = tmp;
-          }
-        }
-        const sign = inverse ? -1 : 1;
-        for (let size = 2; size <= n; size <<= 1) {
-          const half = size >> 1;
-          const step = n / size;
-          for (let i = 0; i < n; i += size) {
-            for (let j = 0; j < half; j++) {
-              const k = j * step;
-              const wr = cosT[k];
-              const wi = sign * sinT[k];
-              const a = i + j;
-              const b = a + half;
-              const tr = wr * re[b] - wi * im[b];
-              const ti = wr * im[b] + wi * re[b];
-              re[b] = re[a] - tr;
-              im[b] = im[a] - ti;
-              re[a] += tr;
-              im[a] += ti;
-            }
-          }
-        }
-        if (inverse) {
-          const invN = 1 / n;
-          for (let i = 0; i < n; i++) {
-            re[i] *= invN;
-            im[i] *= invN;
-          }
-        }
-      }
-
-      // Realistic Female & Child Voice Conversion:
-      // Stage 1: Fine-grid WSOLA + Cubic Catmull-Rom resampling for natural F0 pitch shift
-      // Stage 2: Zero-phasiness Cepstral Spectral-Envelope Warping (decouples vocal-tract formants from F0!)
-      function transformQuranVoiceBuffer(audioBuffer, voiceProfile) {
-        if (!audioBuffer || !voiceProfile) return audioBuffer;
-        const semitones = Number(voiceProfile.pitchSemitones ?? voiceProfile.semitones) || 0;
-        if (Math.abs(semitones) < 0.25) return audioBuffer;
-        const pitchRatio = Math.pow(2, semitones / 12);
-        const formantRatio = Number(voiceProfile.formantRatio) || (voiceProfile.type === 'child' ? 1.28 : 1.16);
-        const sr = audioBuffer.sampleRate;
-        const nCh = audioBuffer.numberOfChannels;
-        const origLen = audioBuffer.length;
-        const ctx = getNgajiDecodeCtx();
-        if (!ctx || origLen < 1024) return audioBuffer;
-
-        const outBuf = ctx.createBuffer(nCh, origLen, sr);
-        // Stage 1 setup (30ms even Hann window, fine pitch-period correlation)
-        let winLen = Math.max(256, Math.round(sr * 0.030));
-        if (winLen % 2 === 1) winLen += 1;
-        const hs = winLen >> 1;
-        const ha = Math.max(24, Math.round(hs / pitchRatio));
-        const radius = Math.round(sr * 0.010);
-        const stretchedLen = Math.max(winLen + 8, Math.round(origLen * pitchRatio));
-        const hann1 = new Float32Array(winLen);
-        for (let i = 0; i < winLen; i++) {
-          hann1[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / winLen));
-        }
-
-        // Stage 2 setup (Zero-phasiness Real-Cepstrum Formant Warping)
-        const fftN = sr >= 36000 ? 1024 : 512;
-        const hop = fftN >> 2;
-        const tbl = getFftTables(fftN);
-        const halfN = fftN >> 1;
-        const quefCutoff = Math.max(12, Math.min(34, Math.round(sr / 1450)));
-        const warpRatio = pitchRatio / formantRatio; // pulls formants down from P to F
-        const envBlendEndBin = Math.min(halfN - 2, Math.round((8500 / (sr * 0.5)) * halfN));
-        const hpfHz = voiceProfile.type === 'child' ? 185 : 155;
-        const presLoBin = Math.max(2, Math.round((2500 / (sr * 0.5)) * halfN));
-        const presHiBin = Math.min(halfN - 2, Math.round((4600 / (sr * 0.5)) * halfN));
-        const chestHiBin = Math.max(2, Math.round((300 / (sr * 0.5)) * halfN));
-
-        // Precompute natural vocal-tract timbre contour in log-magnitude domain
-        const timbreBias = new Float64Array(halfN + 1);
-        for (let k = 0; k <= halfN; k++) {
-          const freq = (k / halfN) * (sr * 0.5);
-          let db = 0;
-          if (freq < hpfHz) {
-            const ratio = Math.max(0.05, freq / hpfHz);
-            db -= 9.0 * (1 - ratio);
-          } else if (k <= chestHiBin) {
-            db -= 1.8; // reduce adult male chest boom
-          }
-          if (k >= presLoBin && k <= presHiBin) {
-            const mid = (presLoBin + presHiBin) * 0.5;
-            const span = Math.max(1, (presHiBin - presLoBin) * 0.5);
-            db += 1.6 * Math.cos(((k - mid) / span) * (Math.PI * 0.5));
-          }
-          if (freq > 6800) {
-            db -= Math.min(2.4, ((freq - 6800) / 4000) * 2.4);
-          }
-          timbreBias[k] = db * 0.11512925; // dB to natural log
-        }
-
-        const re = new Float64Array(fftN);
-        const im = new Float64Array(fftN);
-        const cRe = new Float64Array(fftN);
-        const cIm = new Float64Array(fftN);
-
-        for (let ch = 0; ch < nCh; ch++) {
-          const input = audioBuffer.getChannelData(ch);
-
-          // Input RMS measurement
-          let inSumSq = 0;
-          for (let i = 0; i < origLen; i++) inSumSq += input[i] * input[i];
-          const inRms = Math.sqrt(inSumSq / Math.max(1, origLen));
-
-          // --- STAGE 1: High-Precision WSOLA + Cubic Resample ---
-          const stretched = new Float32Array(stretchedLen + winLen);
-          const norm1 = new Float32Array(stretchedLen + winLen);
-          const firstEnd = Math.min(winLen, origLen);
-          for (let i = 0; i < firstEnd; i++) {
-            stretched[i] = input[i] * hann1[i];
-            norm1[i] = hann1[i];
-          }
-
-          let outPos = hs;
-          let inPos = ha;
-          while (outPos + winLen < stretchedLen && inPos < origLen - 16) {
-            let bestOffset = 0;
-            let bestCorr = -Infinity;
-            const sMin = Math.max(-radius, -inPos);
-            const sMax = Math.min(radius, origLen - inPos - winLen);
-            if (sMax >= sMin) {
-              for (let delta = sMin; delta <= sMax; delta += 1) {
-                let num = 0, denA = 0, denB = 0;
-                const candStart = inPos + delta;
-                for (let k = 0; k < hs; k += 2) {
-                  const a = stretched[outPos + k];
-                  const b = input[candStart + k];
-                  num += a * b;
-                  denA += a * a;
-                  denB += b * b;
-                }
-                const corr = num / (Math.sqrt(denA * denB) + 1e-9);
-                if (corr > bestCorr) {
-                  bestCorr = corr;
-                  bestOffset = delta;
-                }
-              }
-            }
-            const readStart = Math.max(0, Math.min(origLen - winLen, inPos + bestOffset));
-            for (let i = 0; i < winLen; i++) {
-              const s = input[readStart + i] || 0;
-              const w = hann1[i];
-              stretched[outPos + i] += s * w;
-              norm1[outPos + i] += w;
-            }
-            outPos += hs;
-            inPos += ha;
-          }
-          for (let i = 0; i < stretchedLen; i++) {
-            if (norm1[i] > 1e-4) stretched[i] /= norm1[i];
-          }
-
-          // 4-point Catmull-Rom Cubic Resampling back to origLen
-          const pitched = new Float32Array(origLen);
-          for (let i = 0; i < origLen; i++) {
-            const pos = i * pitchRatio;
-            const idx = Math.floor(pos);
-            const t = pos - idx;
-            const p0 = stretched[Math.max(0, idx - 1)] || 0;
-            const p1 = stretched[Math.min(stretchedLen - 1, idx)] || 0;
-            const p2 = stretched[Math.min(stretchedLen - 1, idx + 1)] || 0;
-            const p3 = stretched[Math.min(stretchedLen - 1, idx + 2)] || 0;
-            const t2 = t * t;
-            const t3 = t2 * t;
-            pitched[i] = 0.5 * (
-              (2 * p1) +
-              (-p0 + p2) * t +
-              (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 +
-              (-p0 + 3 * p1 - 3 * p2 + p3) * t3
-            );
-          }
-
-          // --- STAGE 2: Zero-Phasiness Cepstral Spectral-Envelope Formant Warping ---
-          const warped = new Float32Array(origLen);
-          const norm2 = new Float32Array(origLen);
-          for (let start = -hop; start < origLen; start += hop) {
-            let frameEnergy = 0;
-            for (let n = 0; n < fftN; n++) {
-              const sIdx = start + n;
-              const sample = (sIdx >= 0 && sIdx < origLen) ? pitched[sIdx] : 0;
-              const v = sample * tbl.hann[n];
-              re[n] = v;
-              im[n] = 0;
-              frameEnergy += v * v;
-            }
-            if (frameEnergy < 1e-10) {
-              for (let n = 0; n < fftN; n++) {
-                const dIdx = start + n;
-                if (dIdx >= 0 && dIdx < origLen) norm2[dIdx] += tbl.hann[n] * tbl.hann[n];
-              }
-              continue;
-            }
-
-            // Forward FFT of signal frame
-            runRadix2Fft(re, im, fftN, false, tbl);
-
-            // Log-magnitude spectrum for real cepstrum
-            for (let k = 0; k <= halfN; k++) {
-              const mag = Math.hypot(re[k], im[k]);
-              const lm = Math.log(mag + 1e-5);
-              cRe[k] = lm;
-              cIm[k] = 0;
-              if (k > 0 && k < halfN) {
-                cRe[fftN - k] = lm;
-                cIm[fftN - k] = 0;
-              }
-            }
-
-            // IFFT -> Cepstrum -> Lifter low quefrencies (vocal tract envelope only) -> FFT
-            runRadix2Fft(cRe, cIm, fftN, true, tbl);
-            const taperStart = Math.max(4, quefCutoff - 4);
-            for (let q = taperStart; q <= halfN; q++) {
-              let lWin = 0;
-              if (q < quefCutoff) {
-                lWin = 0.5 * (1 + Math.cos((Math.PI * (q - taperStart)) / Math.max(1, quefCutoff - taperStart)));
-              }
-              cRe[q] *= lWin;
-              cRe[fftN - q] *= lWin;
-            }
-            cIm.fill(0);
-            runRadix2Fft(cRe, cIm, fftN, false, tbl);
-            // Now cRe[0..halfN] holds the smooth vocal-tract log envelope E_curr(k)
-
-            // Apply formant warp ratio + natural female/child timbre without touching phases!
-            for (let k = 1; k < halfN; k++) {
-              const srcK = k * warpRatio;
-              let envDelta = 0;
-              if (srcK < halfN - 1) {
-                const s0 = Math.floor(srcK);
-                const frac = srcK - s0;
-                const targetEnvLog = cRe[s0] + (cRe[s0 + 1] - cRe[s0]) * frac;
-                envDelta = targetEnvLog - cRe[k];
-                if (k > envBlendEndBin) {
-                  const fade = Math.max(0, 1 - (k - envBlendEndBin) / Math.max(1, halfN - envBlendEndBin));
-                  envDelta *= fade;
-                }
-              } else {
-                envDelta = (cRe[halfN] - cRe[k]) * 0.25;
-              }
-              const logGain = Math.max(-1.45, Math.min(1.35, envDelta + timbreBias[k]));
-              const gain = Math.exp(logGain);
-              re[k] *= gain;
-              im[k] *= gain;
-              re[fftN - k] *= gain;
-              im[fftN - k] *= gain;
-            }
-            re[0] *= 0.25;
-            re[halfN] *= 0.8;
-
-            // Inverse FFT back to time domain + overlap-add
-            runRadix2Fft(re, im, fftN, true, tbl);
-            for (let n = 0; n < fftN; n++) {
-              const dIdx = start + n;
-              if (dIdx >= 0 && dIdx < origLen) {
-                const w = tbl.hann[n];
-                warped[dIdx] += re[n] * w;
-                norm2[dIdx] += w * w;
-              }
-            }
-          }
-
-          let outSumSq = 0;
-          for (let i = 0; i < origLen; i++) {
-            const s = warped[i] / Math.max(1e-4, norm2[i]);
-            warped[i] = s;
-            outSumSq += s * s;
-          }
-          const outRms = Math.sqrt(outSumSq / Math.max(1, origLen));
-          const rmsMatch = outRms > 1e-5 ? Math.max(0.85, Math.min(1.4, inRms / outRms)) : 1.0;
-
-          const output = outBuf.getChannelData(ch);
-          for (let i = 0; i < origLen; i++) {
-            output[i] = Math.tanh(warped[i] * rmsMatch * 1.04) * 0.96;
-          }
-        }
-        return outBuf;
-      }
-
-      function encodeAudioBufferToWavBlob(audioBuffer) {
-        const nCh = Math.min(2, audioBuffer.numberOfChannels);
-        const sr = audioBuffer.sampleRate;
-        const len = audioBuffer.length;
-        const bytesPerSample = 2;
-        const dataSize = len * nCh * bytesPerSample;
-        const buf = new ArrayBuffer(44 + dataSize);
-        const view = new DataView(buf);
-
-        const writeStr = (off, str) => {
-          for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i));
-        };
-        writeStr(0, 'RIFF');
-        view.setUint32(4, 36 + dataSize, true);
-        writeStr(8, 'WAVE');
-        writeStr(12, 'fmt ');
-        view.setUint32(16, 16, true);
-        view.setUint16(20, 1, true); // PCM
-        view.setUint16(22, nCh, true);
-        view.setUint32(24, sr, true);
-        view.setUint32(28, sr * nCh * bytesPerSample, true);
-        view.setUint16(32, nCh * bytesPerSample, true);
-        view.setUint16(34, 16, true);
-        writeStr(36, 'data');
-        view.setUint32(40, dataSize, true);
-
-        const chData = [];
-        for (let ch = 0; ch < nCh; ch++) chData.push(audioBuffer.getChannelData(ch));
-        let offset = 44;
-        for (let i = 0; i < len; i++) {
-          for (let ch = 0; ch < nCh; ch++) {
-            let s = Math.max(-1, Math.min(1, chData[ch][i]));
-            view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
-            offset += 2;
-          }
-        }
-        return new Blob([buf], { type: 'audio/wav' });
+        // Utamakan EveryAyah sebagai sumber tunggal agar Basmalah & seluruh ayat 100% konsisten dari rekaman qori yang sama
+        return [...new Set([eaUrl, qcUrl, cloudUrl].filter(Boolean))];
       }
 
       const surahEditionAudioCache = new Map();
@@ -4770,6 +4437,97 @@
           aud.onerror = () => { clearTimeout(timer); resolve(fallbackSec); };
           aud.src = url;
         });
+      }
+
+      function trimAndLevelAudioBuffer(ctx, buf) {
+        if (!ctx || !buf || buf.length < 1600 || buf.sampleRate <= 0) return buf;
+        try {
+          const sr = buf.sampleRate;
+          const nCh = buf.numberOfChannels;
+          const len = buf.length;
+          const win = Math.max(64, Math.round(sr * 0.01)); // jendela 10ms
+          const frameRms = [];
+          let maxRms = 0;
+
+          for (let start = 0; start < len; start += win) {
+            const end = Math.min(len, start + win);
+            let sumSq = 0;
+            for (let ch = 0; ch < nCh; ch++) {
+              const data = buf.getChannelData(ch);
+              for (let i = start; i < end; i++) {
+                const v = data[i];
+                sumSq += v * v;
+              }
+            }
+            const rms = Math.sqrt(sumSq / ((end - start) * nCh));
+            frameRms.push(rms);
+            if (rms > maxRms) maxRms = rms;
+          }
+
+          if (maxRms < 0.004) return buf;
+          // Deteksi batas awal & akhir vokal nyata tanpa memotong huruf pelan/ghunnah/mad
+          const thresh = Math.max(0.0038, maxRms * 0.042);
+          let firstIdx = 0;
+          while (firstIdx < frameRms.length && frameRms[firstIdx] < thresh) firstIdx++;
+          let lastIdx = frameRms.length - 1;
+          while (lastIdx > firstIdx && frameRms[lastIdx] < thresh) lastIdx--;
+
+          if (firstIdx >= lastIdx) return buf;
+
+          const preSamples = Math.round(sr * 0.025); // 25ms sebelum vokal
+          const postSamples = Math.round(sr * 0.095); // 95ms gema napas alami di akhir ayat
+          const trimStart = Math.max(0, firstIdx * win - preSamples);
+          const trimEnd = Math.min(len, (lastIdx + 1) * win + postSamples);
+          const outLen = trimEnd - trimStart;
+
+          if (outLen < Math.round(sr * 0.35)) return buf;
+
+          // Hitung RMS vokal aktif untuk penyamarataan volume antar Basmalah & Ayat
+          let activeSumSq = 0;
+          let activeFrames = 0;
+          for (let f = firstIdx; f <= lastIdx; f++) {
+            if (frameRms[f] >= thresh) {
+              activeSumSq += frameRms[f] * frameRms[f];
+              activeFrames++;
+            }
+          }
+          const speechRms = activeFrames > 0 ? Math.sqrt(activeSumSq / activeFrames) : maxRms * 0.35;
+          let peak = 0;
+          for (let ch = 0; ch < nCh; ch++) {
+            const data = buf.getChannelData(ch);
+            for (let i = trimStart; i < trimEnd; i++) {
+              const a = Math.abs(data[i]);
+              if (a > peak) peak = a;
+            }
+          }
+          let normGain = speechRms > 0.01 ? (0.14 / speechRms) : 1.0;
+          normGain = Math.max(0.7, Math.min(1.55, normGain));
+          if (peak * normGain > 0.92 && peak > 0) {
+            normGain = 0.92 / peak;
+          }
+
+          const out = ctx.createBuffer(nCh, outLen, sr);
+          const fadeInSamples = Math.min(Math.round(sr * 0.015), Math.floor(outLen * 0.1));
+          const fadeOutSamples = Math.min(Math.round(sr * 0.070), Math.floor(outLen * 0.2));
+
+          for (let ch = 0; ch < nCh; ch++) {
+            const src = buf.getChannelData(ch);
+            const dst = out.getChannelData(ch);
+            for (let i = 0; i < outLen; i++) {
+              let env = 1.0;
+              if (i < fadeInSamples) {
+                env = 0.5 - 0.5 * Math.cos((Math.PI * i) / fadeInSamples);
+              } else if (i >= outLen - fadeOutSamples) {
+                const rem = outLen - 1 - i;
+                env = 0.5 - 0.5 * Math.cos((Math.PI * rem) / fadeOutSamples);
+              }
+              dst[i] = src[trimStart + i] * normGain * env;
+            }
+          }
+          return out;
+        } catch {
+          return buf;
+        }
       }
 
       async function fetchAudioBufferAndBlob(url) {
@@ -4814,7 +4572,8 @@
         try {
           const ctx = getNgajiDecodeCtx();
           if (ctx) {
-            audioBuffer = await ctx.decodeAudioData(arrayBuf.slice(0));
+            const rawBuf = await ctx.decodeAudioData(arrayBuf.slice(0));
+            audioBuffer = trimAndLevelAudioBuffer(ctx, rawBuf);
           }
         } catch {}
         return { blobUrl, audioBuffer };
@@ -4823,6 +4582,7 @@
       let ngajiLoadToken = 0;
       async function loadNgajiContent(appendMode = false) {
         const myToken = ++ngajiLoadToken;
+        if (!appendMode) stopNgajiPlayback();
         const prog = $('#ngajiLoadProgress');
         const baseQori = ngajiState.qori;
         const qInfo = QORI_MAP[baseQori] || QORI_MAP.A;
@@ -4918,45 +4678,20 @@
           });
         }
 
-        // Pre-fetch per-Qori AlQuran.cloud edition lists (separate from text so unsupported editions never block!)
-        const neededQoris = new Set();
-        baseAyatMeta.forEach((_, segIdx) => {
-          const effKey = ngajiState.multiQoriAuto
-            ? qoriKeys[(qoriKeys.indexOf(baseQori) + segIdx) % qoriKeys.length]
-            : baseQori;
-          neededQoris.add(effKey);
-        });
-        const editionMap = {};
-        const basmalahEditionMap = {};
-        await Promise.all([...neededQoris].map(async (qKey) => {
-          const ed = QORI_MAP[qKey]?.edition;
-          if (ed) {
-            editionMap[qKey] = await fetchSurahAudioByEdition(ngajiState.surahNum, ed);
-            if (needsBasmalah) {
-              basmalahEditionMap[qKey] = (ngajiState.surahNum === 1)
-                ? editionMap[qKey]
-                : await fetchSurahAudioByEdition(1, ed);
-            }
-          }
-        }));
-
-        if (myToken !== ngajiLoadToken) return;
-
         const fetchedAyats = baseAyatMeta.map((meta, segIdx) => {
           const effQoriKey = ngajiState.multiQoriAuto
             ? qoriKeys[(qoriKeys.indexOf(baseQori) + segIdx) % qoriKeys.length]
             : baseQori;
           const effQInfo = QORI_MAP[effQoriKey] || qInfo;
-          const edAyahs = meta.isBasmalah ? (basmalahEditionMap[effQoriKey] || []) : (editionMap[effQoriKey] || []);
-          const cloudUrl = (edAyahs[meta.idxInSurah] && edAyahs[meta.idxInSurah].audio)
-            || (edAyahs.find(x => x.numberInSurah === meta.audioAyahNum)?.audio)
-            || '';
-          const candidates = buildQoriAudioCandidates(effQoriKey, meta.audioSurahNum, meta.audioAyahNum, cloudUrl);
+          const candidates = buildQoriAudioCandidates(effQoriKey, meta.audioSurahNum, meta.audioAyahNum, '');
           return {
             surahNum: ngajiState.surahNum,
             surahName: ngajiState.surahName,
             qoriKey: effQoriKey,
             qoriLabel: effQInfo.label,
+            audioSurahNum: meta.audioSurahNum,
+            audioAyahNum: meta.audioAyahNum,
+            idxInSurah: meta.idxInSurah,
             num: meta.num,
             isBasmalah: !!meta.isBasmalah,
             ar: meta.ar,
@@ -4991,18 +4726,27 @@
               break;
             }
           }
-          if (media) {
-            const effQInfo = QORI_MAP[item.qoriKey] || qInfo;
-            if (effQInfo.voiceProfile && media.audioBuffer) {
-              try {
-                const shifted = transformQuranVoiceBuffer(media.audioBuffer, effQInfo.voiceProfile);
-                if (shifted) {
-                  if (media.blobUrl) URL.revokeObjectURL(media.blobUrl);
-                  media.audioBuffer = shifted;
-                  media.blobUrl = URL.createObjectURL(encodeAudioBufferToWavBlob(shifted));
+          // Lazy fallback ke AlQuran.cloud hanya jika EveryAyah & Quran.com gagal
+          if (!media) {
+            const ed = QORI_MAP[item.qoriKey]?.edition;
+            if (ed) {
+              const edAyahs = await fetchSurahAudioByEdition(item.audioSurahNum, ed);
+              const cloudUrl = (edAyahs[item.idxInSurah] && edAyahs[item.idxInSurah].audio)
+                || (edAyahs.find(x => x.numberInSurah === item.audioAyahNum)?.audio)
+                || '';
+              if (cloudUrl) {
+                if (!item.candidateUrls.includes(cloudUrl)) item.candidateUrls.push(cloudUrl);
+                media = await fetchAudioBufferAndBlob(cloudUrl);
+                if (myToken !== ngajiLoadToken) {
+                  if (media?.blobUrl) URL.revokeObjectURL(media.blobUrl);
+                  fetchedAyats.forEach(a => { if (a.blobUrl) URL.revokeObjectURL(a.blobUrl); });
+                  return;
                 }
-              } catch {}
+                if (media) item.audioUrl = cloudUrl;
+              }
             }
+          }
+          if (media) {
             item.blobUrl = media.blobUrl;
             item.audioBuffer = media.audioBuffer;
             if (media.audioBuffer && isFinite(media.audioBuffer.duration) && media.audioBuffer.duration > 0) {
@@ -5027,31 +4771,97 @@
         drawNgajiFrame();
         const shortQori = (ngajiState.multiQoriAuto ? 'Multi-Qori' : qInfo.label.split(' · ')[0]);
         $('#ngajiLoadedBadge').textContent = `${shortQori} · ${ngajiState.ayats.length} Ayat`;
-        $('#ngajiAudioSyncPill').textContent = decodedCount > 0 ? `${shortQori} · WebAudio OK` : `${shortQori} · Stream Siap`;
+        $('#ngajiAudioSyncPill').textContent = decodedCount > 0 ? `${shortQori} · WebAudio Mulus` : `${shortQori} · Stream Siap`;
         prog.textContent = `✓ Berhasil ${appendMode ? 'menyambung' : 'memuat'} ${fetchedAyats.length} ayat (${qInfo.label} · Total ${formatTime(ngajiState.totalDuration)}).`;
         showToast(`${appendMode ? 'Disambung' : 'Dimuat'}: ${ngajiState.surahName} (${qInfo.label.split(' · ')[1] || shortQori})!`);
       }
 
-      function playNgajiIndex(idx) {
+      function stopNgajiWebAudioNodes() {
+        if (ngajiState.playFallbackTimer) {
+          clearTimeout(ngajiState.playFallbackTimer);
+          ngajiState.playFallbackTimer = null;
+        }
+        (ngajiState.scheduledPlayNodes || []).forEach(n => {
+          try { n.onended = null; n.stop(); n.disconnect(); } catch {}
+        });
+        ngajiState.scheduledPlayNodes = [];
+        ngajiState.playMode = 'none';
+      }
+
+      async function playNgajiFromTime(targetSec) {
         if (!ngajiState.ayats.length) {
           showToast('Muat surat & audio terlebih dahulu', 'warn');
           return;
         }
-        if (idx >= ngajiState.ayats.length) {
-          stopNgajiPlayback();
+        if (animState.audioEl && !animState.audioEl.paused) {
+          animState.audioEl.pause();
+          animState.isPlaying = false;
+          $('#animPlayIcon').innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
+        }
+
+        const safeTarget = Math.max(0, Math.min(targetSec || 0, Math.max(0, ngajiState.totalDuration - 0.05)));
+        let idx = ngajiState.ayats.findIndex(a => safeTarget >= a.startTime && safeTarget < a.endTime + ngajiState.pauseSec);
+        if (idx < 0) idx = 0;
+
+        stopNgajiWebAudioNodes();
+        ngajiState.audioEl.pause();
+        ngajiState.audioEl.onended = null;
+        ngajiState.audioEl.onerror = null;
+
+        // Mode WebAudio Mulus (0ms latency antar ayat, bebas jeda & klik patah-patah!)
+        const ctx = getNgajiDecodeCtx();
+        const hasAllWebAudio = !ngajiState.customAudioFileUrl && ctx && ngajiState.ayats.slice(idx).every(a => !!a.audioBuffer);
+        if (hasAllWebAudio) {
+          if (ctx.state === 'suspended') {
+            try { await ctx.resume(); } catch {}
+          }
+          if (!ngajiState.playGainNode) {
+            ngajiState.playGainNode = ctx.createGain();
+            ngajiState.playGainNode.connect(ctx.destination);
+          }
+          ngajiState.playGainNode.gain.setValueAtTime(ngajiState.volume, ctx.currentTime);
+
+          ngajiState.activeAyahIndex = idx;
+          ngajiState.currentTime = safeTarget;
+          ngajiState.isPlaying = true;
+          renderNgajiAyatsList();
+
+          const t0 = ctx.currentTime + 0.03;
+          ngajiState.playMode = 'webaudio';
+          ngajiState.playBaseTimeline = safeTarget;
+          ngajiState.playStartCtxTime = t0;
+
+          for (let i = idx; i < ngajiState.ayats.length; i++) {
+            const item = ngajiState.ayats[i];
+            if (!item.audioBuffer) continue;
+            const src = ctx.createBufferSource();
+            src.buffer = item.audioBuffer;
+            src.connect(ngajiState.playGainNode);
+
+            if (safeTarget > item.startTime && safeTarget < item.endTime) {
+              const innerOffset = Math.max(0, safeTarget - item.startTime);
+              src.start(t0, innerOffset);
+            } else if (safeTarget >= item.endTime) {
+              // Sedang berada di celah jeda menuju ayat berikutnya; lewati item ini
+              continue;
+            } else {
+              const delaySec = item.startTime - safeTarget;
+              src.start(t0 + delaySec);
+            }
+            ngajiState.scheduledPlayNodes.push(src);
+          }
+          startNgajiLoop();
           return;
         }
+
+        // Mode Fallback HTML5 Audio (untuk file audio lokal / koneksi tanpa decode)
+        ngajiState.playMode = 'html5';
         ngajiState.activeAyahIndex = idx;
         ngajiState.isPlaying = true;
         const item = ngajiState.ayats[idx];
         ngajiState.currentTime = item.startTime;
         renderNgajiAyatsList();
 
-        if (animState.audioEl && !animState.audioEl.paused) {
-          animState.audioEl.pause();
-          animState.isPlaying = false;
-          $('#animPlayIcon').innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
-        }
         const targetUrl = ngajiState.customAudioFileUrl || item.blobUrl || item.audioUrl;
         const aud = ngajiState.audioEl;
         const candidates = ngajiState.customAudioFileUrl
@@ -5074,7 +4884,7 @@
             stopNgajiPlayback();
             return;
           }
-          setTimeout(() => {
+          ngajiState.playFallbackTimer = setTimeout(() => {
             if (ngajiState.isPlaying) playNgajiIndex(idx + 1);
           }, ngajiState.pauseSec * 1000);
         };
@@ -5091,12 +4901,25 @@
             attachAndPlay(candidates[candStep], candidates[candStep].startsWith('blob:'));
             return;
           }
-          setTimeout(() => {
+          ngajiState.playFallbackTimer = setTimeout(() => {
             if (ngajiState.isPlaying) playNgajiIndex(idx + 1);
           }, (item.duration + ngajiState.pauseSec) * 1000);
         };
         attachAndPlay(candidates[0] || targetUrl, (candidates[0] || targetUrl).startsWith('blob:') || (candidates[0] || '').includes('cdn.islamic.network'));
         startNgajiLoop();
+      }
+
+      function playNgajiIndex(idx) {
+        if (!ngajiState.ayats.length) {
+          showToast('Muat surat & audio terlebih dahulu', 'warn');
+          return;
+        }
+        if (idx >= ngajiState.ayats.length) {
+          stopNgajiPlayback();
+          return;
+        }
+        const item = ngajiState.ayats[idx];
+        playNgajiFromTime(item.startTime || 0);
       }
 
       function startNgajiLoop() {
@@ -5106,12 +4929,22 @@
           const dt = (now - ngajiState.lastTick) / 1000;
           ngajiState.lastTick = now;
           if (ngajiState.isPlaying) {
-            ngajiState.currentTime = Math.min(ngajiState.totalDuration, ngajiState.currentTime + dt);
+            if (ngajiState.playMode === 'webaudio' && ngajiState.decodeCtx) {
+              const elapsed = Math.max(0, ngajiState.decodeCtx.currentTime - ngajiState.playStartCtxTime);
+              ngajiState.currentTime = Math.min(ngajiState.totalDuration, ngajiState.playBaseTimeline + elapsed);
+            } else {
+              ngajiState.currentTime = Math.min(ngajiState.totalDuration, ngajiState.currentTime + dt);
+            }
             const found = ngajiState.ayats.findIndex(a => ngajiState.currentTime >= a.startTime && ngajiState.currentTime <= a.endTime + ngajiState.pauseSec);
             if (found >= 0 && found !== ngajiState.activeAyahIndex) {
               ngajiState.activeAyahIndex = found;
+              renderNgajiAyatsList();
             }
             updateNgajiTransportUI();
+            if (ngajiState.playMode === 'webaudio' && ngajiState.totalDuration > 0 && ngajiState.currentTime >= ngajiState.totalDuration - 0.02) {
+              stopNgajiPlayback();
+              return;
+            }
           }
           drawNgajiFrame(now);
           if (ngajiState.isPlaying) ngajiState.rafId = requestAnimationFrame(tick);
@@ -5121,6 +4954,7 @@
 
       function stopNgajiPlayback() {
         ngajiState.isPlaying = false;
+        stopNgajiWebAudioNodes();
         ngajiState.audioEl.pause();
         ngajiState.audioEl.currentTime = 0;
         ngajiState.currentTime = 0;
@@ -5298,13 +5132,22 @@
       });
       $('#chkNgajiMultiQoriAuto').addEventListener('change', (e) => {
         ngajiState.multiQoriAuto = e.target.checked;
-        showToast(ngajiState.multiQoriAuto ? 'Mode Ganti Qori Otomatis per ayat aktif' : 'Mode Qori tunggal aktif');
+        showToast(ngajiState.multiQoriAuto
+          ? 'Mode ganti Qori otomatis per ayat aktif'
+          : 'Mode Qori konsisten (1 Qori per surat) aktif');
+        if (ngajiState.ayats.length && !ngajiState.customAudioFileUrl) {
+          stopNgajiPlayback();
+          loadNgajiContent(false);
+        }
       });
 
       $('#ngajiVolumeSlider').addEventListener('input', (e) => {
         const val = Number(e.target.value);
         ngajiState.volume = val / 100;
         ngajiState.audioEl.volume = ngajiState.volume;
+        if (ngajiState.playGainNode && ngajiState.decodeCtx) {
+          ngajiState.playGainNode.gain.setTargetAtTime(ngajiState.volume, ngajiState.decodeCtx.currentTime, 0.02);
+        }
         $('#ngajiVolVal').textContent = `${val}%`;
       });
 
@@ -5364,6 +5207,7 @@
         }
       });
 
+      $('#ngajiInlineQoriSearch')?.addEventListener('input', () => renderInlineQoriGrid());
       $$('#ngajiQoriCatTabs .chip').forEach(b => {
         b.addEventListener('click', () => setQoriCategory(b.dataset.qcat));
       });
@@ -5387,6 +5231,11 @@
         ngajiState.pauseSec = v;
         if (ngajiState.ayats.length) recalcNgajiTimeline();
       });
+      $('#modalPauseSlider').addEventListener('change', () => {
+        if (ngajiState.isPlaying && ngajiState.playMode === 'webaudio') {
+          playNgajiIndex(ngajiState.activeAyahIndex || 0);
+        }
+      });
       $('#ngajiInlinePauseSlider').addEventListener('input', (e) => {
         const v = Number(e.target.value);
         $('#ngajiInlinePauseVal').textContent = `${v.toFixed(1)} dtk`;
@@ -5394,6 +5243,11 @@
         $('#modalPauseVal').textContent = `${v.toFixed(1)} dtk`;
         ngajiState.pauseSec = v;
         if (ngajiState.ayats.length) recalcNgajiTimeline();
+      });
+      $('#ngajiInlinePauseSlider').addEventListener('change', () => {
+        if (ngajiState.isPlaying && ngajiState.playMode === 'webaudio') {
+          playNgajiIndex(ngajiState.activeAyahIndex || 0);
+        }
       });
 
       $('#btnApplyQoriModal').addEventListener('click', () => {
@@ -5477,21 +5331,35 @@
       $('#btnNgajiPlayPause').addEventListener('click', () => {
         if (ngajiState.isPlaying) {
           ngajiState.isPlaying = false;
+          stopNgajiWebAudioNodes();
           ngajiState.audioEl.pause();
+          cancelAnimationFrame(ngajiState.rafId);
           updateNgajiTransportUI();
+          drawNgajiFrame();
         } else {
           if (typeof stopLibMiniPlayer === 'function') stopLibMiniPlayer(false);
-          playNgajiIndex(ngajiState.activeAyahIndex || 0);
+          if (ngajiState.currentTime > 0 && ngajiState.currentTime < ngajiState.totalDuration - 0.05) {
+            playNgajiFromTime(ngajiState.currentTime);
+          } else {
+            playNgajiIndex(ngajiState.activeAyahIndex || 0);
+          }
         }
       });
       $('#btnNgajiStop').addEventListener('click', stopNgajiPlayback);
       $('#ngajiSeekBar').addEventListener('input', (e) => {
         const pct = Number(e.target.value) / 100;
-        ngajiState.currentTime = pct * ngajiState.totalDuration;
-        const found = ngajiState.ayats.findIndex(a => ngajiState.currentTime >= a.startTime && ngajiState.currentTime <= a.endTime + ngajiState.pauseSec);
+        const target = pct * ngajiState.totalDuration;
+        ngajiState.currentTime = target;
+        const found = ngajiState.ayats.findIndex(a => target >= a.startTime && target <= a.endTime + ngajiState.pauseSec);
         if (found >= 0) ngajiState.activeAyahIndex = found;
         updateNgajiTransportUI();
         drawNgajiFrame();
+      });
+      $('#ngajiSeekBar').addEventListener('change', (e) => {
+        if (ngajiState.isPlaying) {
+          const pct = Number(e.target.value) / 100;
+          playNgajiFromTime(pct * ngajiState.totalDuration);
+        }
       });
 
       // Export Video (Canvas 30fps + Web Audio API AudioContext + createMediaStreamDestination)
@@ -7139,6 +7007,12 @@
           ngajiState.showEq = recipe.showEq !== false;
           ngajiState.volume = recipe.volume ?? 1;
           ngajiState.multiQoriAuto = !!recipe.multiQoriAuto;
+          if ($('#chkNgajiMultiQoriAuto')) $('#chkNgajiMultiQoriAuto').checked = ngajiState.multiQoriAuto;
+          const pSec = recipe.pauseSec ?? 0.3;
+          $('#modalPauseSlider').value = String(pSec);
+          $('#modalPauseVal').textContent = `${pSec.toFixed(1)} dtk`;
+          $('#ngajiInlinePauseSlider').value = String(pSec);
+          $('#ngajiInlinePauseVal').textContent = `${pSec.toFixed(1)} dtk`;
           $('#ngajiTitleInput').value = recipe.title || item.title || "Al-Qur'an Penenang Jiwa";
           $('#ngajiChannelInput').value = recipe.channel || '';
           if (recipe.bgDataUrl) {
