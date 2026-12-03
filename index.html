@@ -3831,14 +3831,16 @@
         activeAyahIndex: 0,
         customAudioFileUrl: null,
         customAudioBuffer: null,
+        mergedAudioUrl: null,
         audioEl: new Audio(),
         decodeCtx: null,
         playGainNode: null,
         scheduledPlayNodes: [],
-        playMode: 'none', // 'webaudio' | 'html5' | 'none'
+        playMode: 'none', // 'merged' | 'webaudio' | 'html5' | 'none'
         playBaseTimeline: 0,
         playStartCtxTime: 0,
         playFallbackTimer: null,
+        lastDrawMs: 0,
         lastTick: 0,
         rafId: null,
         particles: Array.from({ length: 42 }, () => ({
@@ -3851,14 +3853,17 @@
           idx: Math.floor(Math.random() * 10)
         }))
       };
-      ngajiState.audioEl.crossOrigin = 'anonymous';
+      ngajiState.audioEl.preload = 'auto';
 
       const POPULAR_SURAH_NUMS = new Set([1,2,3,12,18,19,20,31,32,36,39,47,48,49,50,55,56,59,62,67,73,76,78,87,93,94,95,97,103,108,109,112,113,114]);
 
       function getNgajiDecodeCtx() {
         if (!ngajiState.decodeCtx) {
           const AC = window.AudioContext || window.webkitAudioContext;
-          if (AC) ngajiState.decodeCtx = new AC();
+          if (AC) {
+            try { ngajiState.decodeCtx = new AC({ latencyHint: 'playback' }); }
+            catch { ngajiState.decodeCtx = new AC(); }
+          }
         }
         return ngajiState.decodeCtx;
       }
@@ -4267,12 +4272,18 @@
           const headerTag = `QS. ${active.surahName || ngajiState.surahName} : ${ayahTag} · ${(active.qoriLabel || '').split(' · ')[0] || 'Qori'}`;
           ctx.fillText(headerTag, w / 2, h * 0.195, w - 72);
 
-          // Arabic Text RTL
+          // Arabic Text RTL (cache word-wrapping per ayat/font/size agar tidak measureText 60x/detik)
           const fontScale = (ngajiState.arabicScale || 100) / 100;
+          const arFontName = ngajiState.arabicFont || 'Amiri';
+          const cacheKey = `${w}|${arFontName}|${fontScale}`;
           ctx.direction = 'rtl';
           ctx.fillStyle = '#FFFFFF';
-          ctx.font = `700 ${Math.round(w * 0.060 * fontScale)}px "${ngajiState.arabicFont || 'Amiri'}", "Noto Naskh Arabic", serif`;
-          const arLines = wrapCanvasText(ctx, active.ar, w - 88);
+          ctx.font = `700 ${Math.round(w * 0.060 * fontScale)}px "${arFontName}", "Noto Naskh Arabic", serif`;
+          let arLines = active._wrapCacheKey === cacheKey ? active._wrapArLines : null;
+          if (!arLines) {
+            arLines = wrapCanvasText(ctx, active.ar, w - 88);
+            active._wrapArLines = arLines;
+          }
           let yAr = h * 0.36 - (arLines.length * w * 0.038 * fontScale);
           arLines.slice(0, 5).forEach(line => {
             ctx.fillText(line, w / 2, yAr);
@@ -4283,7 +4294,12 @@
           // Indonesian Translation
           ctx.fillStyle = '#E4E4E7';
           ctx.font = `500 ${Math.round(w * 0.030)}px "Plus Jakarta Sans", sans-serif`;
-          const trLines = wrapCanvasText(ctx, `"${active.tr}"`, w - 84);
+          let trLines = active._wrapCacheKey === cacheKey ? active._wrapTrLines : null;
+          if (!trLines) {
+            trLines = wrapCanvasText(ctx, `"${active.tr}"`, w - 84);
+            active._wrapTrLines = trLines;
+            active._wrapCacheKey = cacheKey;
+          }
           let yTr = Math.max(yAr + 20, h * 0.62);
           trLines.slice(0, 4).forEach(line => {
             ctx.fillText(line, w / 2, yTr);
@@ -4350,6 +4366,7 @@
             ngajiState.currentTime = a.startTime;
             if (ngajiState.isPlaying) playNgajiIndex(idx);
             else {
+              updateActiveAyatHighlight();
               updateNgajiTransportUI();
               drawNgajiFrame();
             }
@@ -4358,14 +4375,37 @@
         });
       }
 
+      function updateActiveAyatHighlight() {
+        const list = $('#ngajiAyatList');
+        if (!list) return;
+        const items = list.children;
+        for (let i = 0; i < items.length; i++) {
+          items[i].classList.toggle('playing', i === ngajiState.activeAyahIndex);
+        }
+      }
+
       function updateNgajiTransportUI() {
         const dur = ngajiState.totalDuration || 1;
-        $('#ngajiSeekBar').value = String(Math.min(100, Math.round((ngajiState.currentTime / dur) * 100)));
-        $('#ngajiTimeLabel').textContent = `${formatTime(ngajiState.currentTime)} / ${formatTime(ngajiState.totalDuration)}`;
-        $('#ngajiTotalDurationBadge').textContent = `Durasi: ${formatTime(ngajiState.totalDuration)}`;
-        $('#ngajiPlayIcon').innerHTML = ngajiState.isPlaying
-          ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
-          : '<polygon points="6 4 20 12 6 20 6 4"/>';
+        const seekStr = String(Math.min(100, Math.round((ngajiState.currentTime / dur) * 100)));
+        const seekEl = $('#ngajiSeekBar');
+        if (seekEl && seekEl.value !== seekStr) seekEl.value = seekStr;
+
+        const timeStr = `${formatTime(ngajiState.currentTime)} / ${formatTime(ngajiState.totalDuration)}`;
+        const timeEl = $('#ngajiTimeLabel');
+        if (timeEl && timeEl.textContent !== timeStr) timeEl.textContent = timeStr;
+
+        const durStr = `Durasi: ${formatTime(ngajiState.totalDuration)}`;
+        const durBadge = $('#ngajiTotalDurationBadge');
+        if (durBadge && durBadge.textContent !== durStr) durBadge.textContent = durStr;
+
+        const playIconEl = $('#ngajiPlayIcon');
+        const nextState = ngajiState.isPlaying ? 'pause' : 'play';
+        if (playIconEl && playIconEl.dataset.playState !== nextState) {
+          playIconEl.dataset.playState = nextState;
+          playIconEl.innerHTML = ngajiState.isPlaying
+            ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
+            : '<polygon points="6 4 20 12 6 20 6 4"/>';
+        }
       }
 
       function recalcNgajiTimeline() {
@@ -4465,8 +4505,8 @@
           }
 
           if (maxRms < 0.004) return buf;
-          // Deteksi batas awal & akhir vokal nyata tanpa memotong huruf pelan/ghunnah/mad
-          const thresh = Math.max(0.0038, maxRms * 0.042);
+          // Deteksi batas awal & akhir vokal nyata secara lembut tanpa memotong huruf pelan/ghunnah/mad
+          const thresh = Math.min(0.007, Math.max(0.0018, maxRms * 0.02));
           let firstIdx = 0;
           while (firstIdx < frameRms.length && frameRms[firstIdx] < thresh) firstIdx++;
           let lastIdx = frameRms.length - 1;
@@ -4474,8 +4514,8 @@
 
           if (firstIdx >= lastIdx) return buf;
 
-          const preSamples = Math.round(sr * 0.025); // 25ms sebelum vokal
-          const postSamples = Math.round(sr * 0.095); // 95ms gema napas alami di akhir ayat
+          const preSamples = Math.round(sr * 0.045); // 45ms sebelum vokal
+          const postSamples = Math.round(sr * 0.140); // 140ms gema napas alami di akhir ayat
           const trimStart = Math.max(0, firstIdx * win - preSamples);
           const trimEnd = Math.min(len, (lastIdx + 1) * win + postSamples);
           const outLen = trimEnd - trimStart;
@@ -4501,14 +4541,14 @@
             }
           }
           let normGain = speechRms > 0.01 ? (0.14 / speechRms) : 1.0;
-          normGain = Math.max(0.7, Math.min(1.55, normGain));
+          normGain = Math.max(0.75, Math.min(1.45, normGain));
           if (peak * normGain > 0.92 && peak > 0) {
             normGain = 0.92 / peak;
           }
 
           const out = ctx.createBuffer(nCh, outLen, sr);
-          const fadeInSamples = Math.min(Math.round(sr * 0.015), Math.floor(outLen * 0.1));
-          const fadeOutSamples = Math.min(Math.round(sr * 0.070), Math.floor(outLen * 0.2));
+          const fadeInSamples = Math.min(Math.round(sr * 0.012), Math.floor(outLen * 0.08));
+          const fadeOutSamples = Math.min(Math.round(sr * 0.045), Math.floor(outLen * 0.15));
 
           for (let ch = 0; ch < nCh; ch++) {
             const src = buf.getChannelData(ch);
@@ -4527,6 +4567,113 @@
           return out;
         } catch {
           return buf;
+        }
+      }
+
+      function revokeMergedNgajiUrl() {
+        if (ngajiState.mergedAudioUrl) {
+          if (ngajiState.audioEl.src === ngajiState.mergedAudioUrl) {
+            ngajiState.audioEl.pause();
+            ngajiState.audioEl.removeAttribute('src');
+            ngajiState.audioEl.load();
+          }
+          try { URL.revokeObjectURL(ngajiState.mergedAudioUrl); } catch {}
+          ngajiState.mergedAudioUrl = null;
+        }
+      }
+
+      function rebuildMergedNgajiWav() {
+        revokeMergedNgajiUrl();
+        if (ngajiState.customAudioFileUrl || !ngajiState.ayats.length) return false;
+        const firstBuf = ngajiState.ayats[0]?.audioBuffer;
+        if (!firstBuf || !ngajiState.ayats.every(a => !!a.audioBuffer)) return false;
+        const totalSec = ngajiState.totalDuration || 0;
+        if (totalSec <= 0 || totalSec > 480) return false;
+
+        try {
+          const sr = firstBuf.sampleRate;
+          const anyStereo = ngajiState.ayats.some(a => a.audioBuffer.numberOfChannels > 1);
+          const outCh = (anyStereo && totalSec <= 240) ? 2 : 1;
+          const totalSamples = Math.max(1, Math.ceil(totalSec * sr));
+          const dataBytes = totalSamples * outCh * 2;
+          const wavBuf = new ArrayBuffer(44 + dataBytes);
+          const view = new DataView(wavBuf);
+
+          const writeStr = (off, s) => {
+            for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
+          };
+          writeStr(0, 'RIFF');
+          view.setUint32(4, 36 + dataBytes, true);
+          writeStr(8, 'WAVE');
+          writeStr(12, 'fmt ');
+          view.setUint32(16, 16, true);
+          view.setUint16(20, 1, true);
+          view.setUint16(22, outCh, true);
+          view.setUint32(24, sr, true);
+          view.setUint32(28, sr * outCh * 2, true);
+          view.setUint16(32, outCh * 2, true);
+          view.setUint16(34, 16, true);
+          writeStr(36, 'data');
+          view.setUint32(40, dataBytes, true);
+
+          const pcm = new Int16Array(wavBuf, 44);
+          for (let i = 0; i < ngajiState.ayats.length; i++) {
+            const item = ngajiState.ayats[i];
+            const b = item.audioBuffer;
+            const bCh = b.numberOfChannels;
+            const c0 = b.getChannelData(0);
+            const c1 = bCh > 1 ? b.getChannelData(1) : c0;
+            const startFrame = Math.round((item.startTime || 0) * sr);
+            const maxFrames = Math.max(0, totalSamples - startFrame);
+            if (b.sampleRate === sr) {
+              const count = Math.min(b.length, maxFrames);
+              if (outCh === 2) {
+                for (let f = 0; f < count; f++) {
+                  const dstIdx = (startFrame + f) * 2;
+                  const s0 = Math.max(-1, Math.min(1, c0[f]));
+                  const s1 = Math.max(-1, Math.min(1, c1[f]));
+                  pcm[dstIdx] = s0 < 0 ? Math.round(s0 * 32768) : Math.round(s0 * 32767);
+                  pcm[dstIdx + 1] = s1 < 0 ? Math.round(s1 * 32768) : Math.round(s1 * 32767);
+                }
+              } else {
+                for (let f = 0; f < count; f++) {
+                  const mono = bCh > 1 ? 0.5 * (c0[f] + c1[f]) : c0[f];
+                  const sm = Math.max(-1, Math.min(1, mono));
+                  pcm[startFrame + f] = sm < 0 ? Math.round(sm * 32768) : Math.round(sm * 32767);
+                }
+              }
+            } else {
+              const ratio = b.sampleRate / sr;
+              const estOut = Math.min(maxFrames, Math.floor(b.length / ratio));
+              for (let f = 0; f < estOut; f++) {
+                const srcPos = f * ratio;
+                const i0 = Math.floor(srcPos);
+                const frac = srcPos - i0;
+                const i1 = Math.min(b.length - 1, i0 + 1);
+                if (outCh === 2) {
+                  const v0 = c0[i0] + (c0[i1] - c0[i0]) * frac;
+                  const v1 = c1[i0] + (c1[i1] - c1[i0]) * frac;
+                  const s0 = Math.max(-1, Math.min(1, v0));
+                  const s1 = Math.max(-1, Math.min(1, v1));
+                  const dstIdx = (startFrame + f) * 2;
+                  pcm[dstIdx] = s0 < 0 ? Math.round(s0 * 32768) : Math.round(s0 * 32767);
+                  pcm[dstIdx + 1] = s1 < 0 ? Math.round(s1 * 32768) : Math.round(s1 * 32767);
+                } else {
+                  const m0 = bCh > 1 ? 0.5 * (c0[i0] + c1[i0]) : c0[i0];
+                  const m1 = bCh > 1 ? 0.5 * (c0[i1] + c1[i1]) : c0[i1];
+                  const sm = Math.max(-1, Math.min(1, m0 + (m1 - m0) * frac));
+                  pcm[startFrame + f] = sm < 0 ? Math.round(sm * 32768) : Math.round(sm * 32767);
+                }
+              }
+            }
+          }
+
+          const blob = new Blob([wavBuf], { type: 'audio/wav' });
+          ngajiState.mergedAudioUrl = URL.createObjectURL(blob);
+          return true;
+        } catch {
+          revokeMergedNgajiUrl();
+          return false;
         }
       }
 
@@ -4768,10 +4915,11 @@
           ngajiState.currentTime = 0;
         }
         recalcNgajiTimeline();
+        const mergedReady = rebuildMergedNgajiWav();
         drawNgajiFrame();
         const shortQori = (ngajiState.multiQoriAuto ? 'Multi-Qori' : qInfo.label.split(' · ')[0]);
         $('#ngajiLoadedBadge').textContent = `${shortQori} · ${ngajiState.ayats.length} Ayat`;
-        $('#ngajiAudioSyncPill').textContent = decodedCount > 0 ? `${shortQori} · WebAudio Mulus` : `${shortQori} · Stream Siap`;
+        $('#ngajiAudioSyncPill').textContent = (mergedReady || decodedCount > 0) ? `${shortQori} · Audio Mulus` : `${shortQori} · Stream Siap`;
         prog.textContent = `✓ Berhasil ${appendMode ? 'menyambung' : 'memuat'} ${fetchedAyats.length} ayat (${qInfo.label} · Total ${formatTime(ngajiState.totalDuration)}).`;
         showToast(`${appendMode ? 'Disambung' : 'Dimuat'}: ${ngajiState.surahName} (${qInfo.label.split(' · ')[1] || shortQori})!`);
       }
@@ -4804,11 +4952,68 @@
         if (idx < 0) idx = 0;
 
         stopNgajiWebAudioNodes();
-        ngajiState.audioEl.pause();
-        ngajiState.audioEl.onended = null;
-        ngajiState.audioEl.onerror = null;
+        const aud = ngajiState.audioEl;
+        aud.onended = null;
+        aud.onerror = null;
+        aud.onloadedmetadata = null;
 
-        // Mode WebAudio Mulus (0ms latency antar ayat, bebas jeda & klik patah-patah!)
+        // Prioritas #1: Pemutar Native Android/Browser memakai 1 stream WAV mulus (0ms jeda & bebas nyendat!)
+        if (!ngajiState.customAudioFileUrl && ngajiState.mergedAudioUrl) {
+          ngajiState.playMode = 'merged';
+          ngajiState.activeAyahIndex = idx;
+          ngajiState.currentTime = safeTarget;
+          ngajiState.isPlaying = true;
+          updateActiveAyatHighlight();
+          updateNgajiTransportUI();
+
+          aud.removeAttribute('crossorigin');
+          aud.volume = ngajiState.volume;
+          aud.onended = () => {
+            if (ngajiState.isPlaying && ngajiState.playMode === 'merged') {
+              stopNgajiPlayback();
+            }
+          };
+          aud.onerror = () => {
+            if (ngajiState.playMode === 'merged') {
+              revokeMergedNgajiUrl();
+              playNgajiFromTime(ngajiState.currentTime || safeTarget);
+            }
+          };
+
+          const startMergedPlay = () => {
+            if (Math.abs((aud.currentTime || 0) - safeTarget) > 0.08) {
+              try { aud.currentTime = safeTarget; } catch {}
+            }
+            aud.play().catch(() => {});
+          };
+
+          if (aud.src !== ngajiState.mergedAudioUrl) {
+            aud.pause();
+            aud.src = ngajiState.mergedAudioUrl;
+            if (safeTarget > 0.08) {
+              aud.onloadedmetadata = () => {
+                aud.onloadedmetadata = null;
+                startMergedPlay();
+              };
+              try { aud.load(); } catch {}
+            } else {
+              startMergedPlay();
+            }
+          } else if (aud.readyState >= 1) {
+            startMergedPlay();
+          } else {
+            aud.onloadedmetadata = () => {
+              aud.onloadedmetadata = null;
+              startMergedPlay();
+            };
+          }
+          startNgajiLoop();
+          return;
+        }
+
+        aud.pause();
+
+        // Prioritas #2: WebAudio Playback-Buffered untuk surat sangat panjang (>8 menit)
         const ctx = getNgajiDecodeCtx();
         const hasAllWebAudio = !ngajiState.customAudioFileUrl && ctx && ngajiState.ayats.slice(idx).every(a => !!a.audioBuffer);
         if (hasAllWebAudio) {
@@ -4824,29 +5029,25 @@
           ngajiState.activeAyahIndex = idx;
           ngajiState.currentTime = safeTarget;
           ngajiState.isPlaying = true;
-          renderNgajiAyatsList();
+          updateActiveAyatHighlight();
+          updateNgajiTransportUI();
 
-          const t0 = ctx.currentTime + 0.03;
+          const t0 = ctx.currentTime + 0.08;
           ngajiState.playMode = 'webaudio';
           ngajiState.playBaseTimeline = safeTarget;
           ngajiState.playStartCtxTime = t0;
 
           for (let i = idx; i < ngajiState.ayats.length; i++) {
             const item = ngajiState.ayats[i];
-            if (!item.audioBuffer) continue;
+            if (!item.audioBuffer || safeTarget >= item.endTime) continue;
             const src = ctx.createBufferSource();
             src.buffer = item.audioBuffer;
             src.connect(ngajiState.playGainNode);
 
             if (safeTarget > item.startTime && safeTarget < item.endTime) {
-              const innerOffset = Math.max(0, safeTarget - item.startTime);
-              src.start(t0, innerOffset);
-            } else if (safeTarget >= item.endTime) {
-              // Sedang berada di celah jeda menuju ayat berikutnya; lewati item ini
-              continue;
+              src.start(t0, Math.max(0, safeTarget - item.startTime));
             } else {
-              const delaySec = item.startTime - safeTarget;
-              src.start(t0 + delaySec);
+              src.start(t0 + (item.startTime - safeTarget));
             }
             ngajiState.scheduledPlayNodes.push(src);
           }
@@ -4854,16 +5055,16 @@
           return;
         }
 
-        // Mode Fallback HTML5 Audio (untuk file audio lokal / koneksi tanpa decode)
+        // Prioritas #3: Mode Fallback HTML5 Audio (untuk file audio lokal / stream darurat)
         ngajiState.playMode = 'html5';
         ngajiState.activeAyahIndex = idx;
         ngajiState.isPlaying = true;
         const item = ngajiState.ayats[idx];
         ngajiState.currentTime = item.startTime;
-        renderNgajiAyatsList();
+        updateActiveAyatHighlight();
+        updateNgajiTransportUI();
 
         const targetUrl = ngajiState.customAudioFileUrl || item.blobUrl || item.audioUrl;
-        const aud = ngajiState.audioEl;
         const candidates = ngajiState.customAudioFileUrl
           ? [ngajiState.customAudioFileUrl]
           : [...new Set([item.blobUrl, item.audioUrl, ...(item.candidateUrls || [])].filter(Boolean))];
@@ -4905,7 +5106,8 @@
             if (ngajiState.isPlaying) playNgajiIndex(idx + 1);
           }, (item.duration + ngajiState.pauseSec) * 1000);
         };
-        attachAndPlay(candidates[0] || targetUrl, (candidates[0] || targetUrl).startsWith('blob:') || (candidates[0] || '').includes('cdn.islamic.network'));
+        const firstSrc = candidates[0] || targetUrl;
+        attachAndPlay(firstSrc, !firstSrc.startsWith('blob:') && firstSrc.includes('cdn.islamic.network'));
         startNgajiLoop();
       }
 
@@ -4925,11 +5127,16 @@
       function startNgajiLoop() {
         cancelAnimationFrame(ngajiState.rafId);
         ngajiState.lastTick = performance.now();
+        ngajiState.lastDrawMs = 0;
         const tick = (now) => {
           const dt = (now - ngajiState.lastTick) / 1000;
           ngajiState.lastTick = now;
           if (ngajiState.isPlaying) {
-            if (ngajiState.playMode === 'webaudio' && ngajiState.decodeCtx) {
+            if (ngajiState.playMode === 'merged') {
+              if (!ngajiState.audioEl.paused && isFinite(ngajiState.audioEl.currentTime)) {
+                ngajiState.currentTime = Math.min(ngajiState.totalDuration, ngajiState.audioEl.currentTime);
+              }
+            } else if (ngajiState.playMode === 'webaudio' && ngajiState.decodeCtx) {
               const elapsed = Math.max(0, ngajiState.decodeCtx.currentTime - ngajiState.playStartCtxTime);
               ngajiState.currentTime = Math.min(ngajiState.totalDuration, ngajiState.playBaseTimeline + elapsed);
             } else {
@@ -4938,7 +5145,7 @@
             const found = ngajiState.ayats.findIndex(a => ngajiState.currentTime >= a.startTime && ngajiState.currentTime <= a.endTime + ngajiState.pauseSec);
             if (found >= 0 && found !== ngajiState.activeAyahIndex) {
               ngajiState.activeAyahIndex = found;
-              renderNgajiAyatsList();
+              updateActiveAyatHighlight();
             }
             updateNgajiTransportUI();
             if (ngajiState.playMode === 'webaudio' && ngajiState.totalDuration > 0 && ngajiState.currentTime >= ngajiState.totalDuration - 0.02) {
@@ -4946,7 +5153,10 @@
               return;
             }
           }
-          drawNgajiFrame(now);
+          if (isExportingVideo || (now - ngajiState.lastDrawMs) >= 32) {
+            ngajiState.lastDrawMs = now;
+            drawNgajiFrame(now);
+          }
           if (ngajiState.isPlaying) ngajiState.rafId = requestAnimationFrame(tick);
         };
         ngajiState.rafId = requestAnimationFrame(tick);
@@ -4955,13 +5165,14 @@
       function stopNgajiPlayback() {
         ngajiState.isPlaying = false;
         stopNgajiWebAudioNodes();
+        ngajiState.audioEl.onended = null;
         ngajiState.audioEl.pause();
-        ngajiState.audioEl.currentTime = 0;
+        try { ngajiState.audioEl.currentTime = 0; } catch {}
         ngajiState.currentTime = 0;
         ngajiState.activeAyahIndex = 0;
         cancelAnimationFrame(ngajiState.rafId);
         updateNgajiTransportUI();
-        renderNgajiAyatsList();
+        updateActiveAyatHighlight();
         drawNgajiFrame();
       }
 
@@ -5232,8 +5443,11 @@
         if (ngajiState.ayats.length) recalcNgajiTimeline();
       });
       $('#modalPauseSlider').addEventListener('change', () => {
-        if (ngajiState.isPlaying && ngajiState.playMode === 'webaudio') {
-          playNgajiIndex(ngajiState.activeAyahIndex || 0);
+        if (ngajiState.ayats.length && !ngajiState.customAudioFileUrl) {
+          const wasPlaying = ngajiState.isPlaying;
+          const curIdx = ngajiState.activeAyahIndex || 0;
+          rebuildMergedNgajiWav();
+          if (wasPlaying) playNgajiIndex(curIdx);
         }
       });
       $('#ngajiInlinePauseSlider').addEventListener('input', (e) => {
@@ -5245,8 +5459,11 @@
         if (ngajiState.ayats.length) recalcNgajiTimeline();
       });
       $('#ngajiInlinePauseSlider').addEventListener('change', () => {
-        if (ngajiState.isPlaying && ngajiState.playMode === 'webaudio') {
-          playNgajiIndex(ngajiState.activeAyahIndex || 0);
+        if (ngajiState.ayats.length && !ngajiState.customAudioFileUrl) {
+          const wasPlaying = ngajiState.isPlaying;
+          const curIdx = ngajiState.activeAyahIndex || 0;
+          rebuildMergedNgajiWav();
+          if (wasPlaying) playNgajiIndex(curIdx);
         }
       });
 
@@ -5302,6 +5519,8 @@
       $('#ngajiCustomAudioInput').addEventListener('change', async (e) => {
         const file = e.target.files?.[0];
         if (!file) return;
+        stopNgajiPlayback();
+        revokeMergedNgajiUrl();
         if (ngajiState.customAudioFileUrl) URL.revokeObjectURL(ngajiState.customAudioFileUrl);
         ngajiState.customAudioFileUrl = URL.createObjectURL(file);
         ngajiState.customAudioBuffer = null;
@@ -5386,8 +5605,8 @@
         const AC = window.AudioContext || window.webkitAudioContext;
         try {
           if (scheduledClips && scheduledClips.length && AC) {
-            // Mode A: Jadwalkan seluruh AudioBuffer ayat ke MediaStreamDestination (100% akurat & bersuara!)
-            exportCtx = new AC();
+            // Mode A: Jadwalkan seluruh AudioBuffer ayat ke MediaStreamDestination dengan buffer playback mulus
+            try { exportCtx = new AC({ latencyHint: 'playback' }); } catch { exportCtx = new AC(); }
             if (exportCtx.state === 'suspended') await exportCtx.resume();
             const dest = exportCtx.createMediaStreamDestination();
             const masterGain = exportCtx.createGain();
