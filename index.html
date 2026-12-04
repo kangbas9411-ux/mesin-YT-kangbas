@@ -733,6 +733,42 @@
       font-size: 10px;
       font-weight: 900;
     }
+    .five-slot-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+    .five-slot-row {
+      display: grid;
+      grid-template-columns: 24px 1fr 48px 48px;
+      gap: 5px;
+      align-items: center;
+    }
+    .five-slot-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6EE7B7;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .five-slot-sel {
+      padding: 6px 8px !important;
+      font-size: 11.5px !important;
+      min-height: 34px !important;
+    }
+    .five-slot-num-in {
+      padding: 5px 4px !important;
+      font-size: 11px !important;
+      text-align: center;
+      min-height: 34px !important;
+    }
     .qori-cat-pill {
       font-size: 9px;
       font-weight: 800;
@@ -1993,6 +2029,14 @@
           <div class="canvas-preview-wrap">
             <canvas id="ngajiCanvas" width="540" height="960"></canvas>
           </div>
+          <div class="anim-drag-hint-pill" id="ngajiTextStageBar" style="width:100%; margin:4px 0 0; gap:6px; flex-wrap:wrap;">
+            <span id="ngajiTextStageMsg">☝️ Sentuh &amp; geser teks di layar pakai jari · Ketuk teks lalu ✕ Hapus</span>
+            <div style="display:flex; gap:5px; flex-wrap:wrap; margin-left:auto;">
+              <button type="button" class="btn btn-danger btn-sm hidden" id="btnNgajiStageDeleteText" style="min-height:24px; padding:2px 8px; font-size:10.5px;">🗑️ Hapus Teks</button>
+              <button type="button" class="btn btn-sm hidden" id="btnNgajiStageResetPos" style="min-height:24px; padding:2px 8px; font-size:10.5px;">↺ Reset Posisi</button>
+              <button type="button" class="btn btn-sm hidden" id="btnNgajiStageRestoreAll" style="min-height:24px; padding:2px 8px; font-size:10.5px;">♻️ Pulihkan Teks</button>
+            </div>
+          </div>
         </div>
 
         <!-- Transport Bar -->
@@ -2044,11 +2088,11 @@
             </div>
 
             <div class="field-label">
-              <span>Mode Pilih Surat (1 Surat / Banyak Surat Sekaligus)</span>
+              <span>Mode Pilih Surat (1 Surat / Pilih Banyak 5+ Surat Sekaligus)</span>
             </div>
             <div class="seg-grid-2 mb-2" id="ngajiSurahModeGroup">
               <button type="button" class="seg-btn active" data-smode="single" id="btnSurahModeSingle">📖 1 Surat Langsung</button>
-              <button type="button" class="seg-btn" data-smode="multi" id="btnSurahModeMulti">☑️ Pilih Banyak Surat</button>
+              <button type="button" class="seg-btn" data-smode="multi" id="btnSurahModeMulti">☑️ Pilih 5 Surat / Banyak</button>
             </div>
 
             <div class="field-label"><span>Cari Cepat &amp; Daftar Surat Lengkap (114 Surat)</span></div>
@@ -2060,24 +2104,61 @@
             </div>
             <div class="surah-inline-grid" id="ngajiInlineSurahGrid"></div>
 
-            <!-- Antrean Gabungan Beberapa Surat Jadi 1 Video -->
+            <!-- Antrean Gabungan Hingga 5+ Surat Sekaligus Jadi 1 Video -->
             <div class="multi-queue-box hidden" id="ngajiMultiQueueBox">
-              <div class="flex-between">
-                <strong style="font-size:12px; color:#A7F3D0;" id="ngajiMultiQueueTitle">📚 Antrean Gabungan Surat (0 Surat)</strong>
-                <button type="button" class="btn btn-sm" id="btnNgajiClearQueue" style="min-height:24px; padding:2px 8px; font-size:10.5px;">🧹 Kosongkan</button>
+              <div class="flex-between" style="gap:6px; flex-wrap:wrap;">
+                <strong style="font-size:12px; color:#A7F3D0;" id="ngajiMultiQueueTitle">📚 Pilih Hingga 5+ Surat Sekaligus (0 Surat)</strong>
+                <div style="display:flex; gap:5px;">
+                  <button type="button" class="btn btn-sm" id="btnNgajiQuick5Preset" style="min-height:24px; padding:2px 8px; font-size:10.5px;">⚡ Isi 5 Surat</button>
+                  <button type="button" class="btn btn-sm" id="btnNgajiClearQueue" style="min-height:24px; padding:2px 8px; font-size:10.5px;">🧹 Kosongkan</button>
+                </div>
+              </div>
+              <div class="text-xs text-muted mt-1" style="font-size:10.5px;">Pilih langsung 1–5 surat di slot bawah (beserta rentang ayat Dari–Sampai) atau ketuk surat di daftar atas:</div>
+              <div class="five-slot-grid" id="ngajiFiveSlotGrid">
+                <div class="five-slot-row" data-slot="0">
+                  <span class="five-slot-num">1</span>
+                  <select class="select five-slot-sel" id="ngajiSlotSurah0" aria-label="Surat ke-1"></select>
+                  <input type="number" class="input five-slot-num-in" id="ngajiSlotFrom0" min="1" value="1" title="Dari ayat" />
+                  <input type="number" class="input five-slot-num-in" id="ngajiSlotTo0" min="1" value="8" title="Sampai ayat" />
+                </div>
+                <div class="five-slot-row" data-slot="1">
+                  <span class="five-slot-num">2</span>
+                  <select class="select five-slot-sel" id="ngajiSlotSurah1" aria-label="Surat ke-2"></select>
+                  <input type="number" class="input five-slot-num-in" id="ngajiSlotFrom1" min="1" value="1" title="Dari ayat" />
+                  <input type="number" class="input five-slot-num-in" id="ngajiSlotTo1" min="1" value="4" title="Sampai ayat" />
+                </div>
+                <div class="five-slot-row" data-slot="2">
+                  <span class="five-slot-num">3</span>
+                  <select class="select five-slot-sel" id="ngajiSlotSurah2" aria-label="Surat ke-3"></select>
+                  <input type="number" class="input five-slot-num-in" id="ngajiSlotFrom2" min="1" value="1" title="Dari ayat" />
+                  <input type="number" class="input five-slot-num-in" id="ngajiSlotTo2" min="1" value="5" title="Sampai ayat" />
+                </div>
+                <div class="five-slot-row" data-slot="3">
+                  <span class="five-slot-num">4</span>
+                  <select class="select five-slot-sel" id="ngajiSlotSurah3" aria-label="Surat ke-4"></select>
+                  <input type="number" class="input five-slot-num-in" id="ngajiSlotFrom3" min="1" value="1" title="Dari ayat" />
+                  <input type="number" class="input five-slot-num-in" id="ngajiSlotTo3" min="1" value="6" title="Sampai ayat" />
+                </div>
+                <div class="five-slot-row" data-slot="4">
+                  <span class="five-slot-num">5</span>
+                  <select class="select five-slot-sel" id="ngajiSlotSurah4" aria-label="Surat ke-5"></select>
+                  <input type="number" class="input five-slot-num-in" id="ngajiSlotFrom4" min="1" value="1" title="Dari ayat" />
+                  <input type="number" class="input five-slot-num-in" id="ngajiSlotTo4" min="1" value="7" title="Sampai ayat" />
+                </div>
               </div>
               <div class="multi-queue-chips" id="ngajiMultiQueueChips">
-                <span class="text-xs text-muted">Ketuk surat di atas atau tombol <strong>+</strong> untuk menambah beberapa surat ke 1 video.</span>
+                <span class="text-xs text-muted">Ketuk surat di atas atau pilih di 5 slot surat untuk digabung jadi 1 video.</span>
               </div>
               <button type="button" class="btn btn-primary btn-sm" id="btnNgajiLoadQueue" style="width:100%;">🎬 Muat &amp; Gabung Surat Terpilih Jadi 1 Video</button>
             </div>
 
-            <div class="field-label"><span>Paket Gabungan Surat Sekali Ketuk (1 Video)</span></div>
+            <div class="field-label"><span>Paket Gabungan 3–5 Surat Sekali Ketuk (1 Video)</span></div>
             <div class="chip-wrap mb-2" id="ngajiMultiBundleChips">
+              <button type="button" class="chip" data-bundle="1:1:7,103:1:3,108:1:3,112:1:4,114:1:6">🌟 5 Surat: Fatihah + Asr + Kausar + Ikhlas + An-Nas</button>
+              <button type="button" class="chip" data-bundle="93:1:11,94:1:8,95:1:8,97:1:5,99:1:8">🕌 5 Surat: Ad-Duha + Insyirah + At-Tin + Qadr + Zalzalah</button>
+              <button type="button" class="chip" data-bundle="36:1:12,55:1:13,67:1:12,56:1:14,18:1:10">💎 5 Surat Pilihan: Yasin + Rahman + Mulk + Waqi'ah + Kahfi</button>
               <button type="button" class="chip" data-bundle="1:1:7,112:1:4,113:1:5,114:1:6">✨ Fatihah + 3 Qul</button>
-              <button type="button" class="chip" data-bundle="93:1:11,94:1:8,95:1:8">✨ Ad-Duha + Insyirah + At-Tin</button>
               <button type="button" class="chip" data-bundle="1:1:7,2:255:255,2:284:286">✨ Fatihah + Kursi + Baqarah Akhir</button>
-              <button type="button" class="chip" data-bundle="108:1:3,109:1:6,110:1:3,112:1:4">✨ Kausar + Kafirun + Nasr + Ikhlas</button>
             </div>
 
             <div class="field-label"><span>Pilihan Cepat Ayat Favorit</span></div>
@@ -2202,7 +2283,19 @@
             </div>
 
             <div class="field-label"><span>Label Subjudul / Nama Channel</span></div>
-            <input type="text" class="input" id="ngajiChannelInput" value="Murottal &amp; Terjemahan · @kangbas.my.id" placeholder="Nama channel / watermark..." />
+            <input type="text" class="input mb-3" id="ngajiChannelInput" value="Murottal &amp; Terjemahan · @kangbas.my.id" placeholder="Nama channel / watermark..." />
+
+            <div class="field-label">
+              <span>Tampilkan / Hapus Teks di Layar (Bisa Geser Jari di Pratinjau)</span>
+              <button type="button" class="btn btn-sm" id="btnNgajiResetAllTextLayout" style="min-height:22px; padding:1px 8px; font-size:10px;">↺ Reset Posisi</button>
+            </div>
+            <div class="chip-wrap" id="ngajiTextVisibilityChips">
+              <button type="button" class="chip active" data-tkey="title">✓ Judul</button>
+              <button type="button" class="chip active" data-tkey="header">✓ Label Surat</button>
+              <button type="button" class="chip active" data-tkey="arabic">✓ Teks Arab</button>
+              <button type="button" class="chip active" data-tkey="trans">✓ Terjemahan</button>
+              <button type="button" class="chip active" data-tkey="channel">✓ Watermark</button>
+            </div>
           </div>
 
           <!-- Panel 5: Kanvas & Latar -->
@@ -2551,7 +2644,10 @@
             </div>
             <div class="anim-drag-hint-pill" id="animTextDragBanner">
               <span>☝️ Ketik → langsung tampil di layar &amp; <strong>geser teks pakai jari</strong>!</span>
-              <button type="button" class="btn btn-sm hidden" id="btnAnimDeselectText" style="min-height:24px; padding:2px 8px; font-size:10px;">Teks Baru</button>
+              <div style="display:flex; gap:5px; margin-left:auto;">
+                <button type="button" class="btn btn-danger btn-sm hidden" id="btnAnimDeleteSelectedText" style="min-height:24px; padding:2px 8px; font-size:10px;">🗑️ Hapus</button>
+                <button type="button" class="btn btn-sm hidden" id="btnAnimDeselectText" style="min-height:24px; padding:2px 8px; font-size:10px;">Teks Baru</button>
+              </div>
             </div>
             <input type="text" class="input mb-2" id="animManualTextInput" placeholder="Ketik teks di sini — langsung tampil di layar..." />
             <div id="animFontPreviewBox" style="background:#0A0A0E; border:1px solid var(--border-subtle); border-radius:10px; padding:8px 10px; margin-bottom:8px; text-align:center; font-size:18px; min-height:38px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
@@ -3789,38 +3885,38 @@
        * =========================================================== */
       const QORI_MAP = {
         // Murattal Populer (12 Qori Ternama)
-        A:  { label: 'Qori A · Mishary Rashid Alafasy', category: 'murattal', edition: 'ar.alafasy', everyayah: 'Alafasy_128kbps', quranCdn: 'Alafasy/mp3/' },
-        D:  { label: 'Qori D · Saad Al-Ghamdi', category: 'murattal', edition: '', everyayah: 'Ghamadi_40kbps' },
-        E:  { label: 'Qori E · Hani Ar-Rifai', category: 'murattal', edition: 'ar.hanirifai', everyayah: 'Hani_Rifai_192kbps', quranCdn: 'Rifai/mp3/' },
-        F:  { label: 'Qori F · Yasser Al-Dosari', category: 'murattal', edition: '', everyayah: 'Yasser_Ad-Dussary_128kbps' },
-        G:  { label: 'Qori G · Nasser Al-Qatami', category: 'murattal', edition: '', everyayah: 'Nasser_Alqatami_128kbps' },
-        H:  { label: 'Qori H · Abu Bakr Al-Shatri', category: 'murattal', edition: 'ar.shaatree', everyayah: 'Abu_Bakr_Ash-Shaatree_128kbps', quranCdn: 'Shatri/mp3/' },
-        J:  { label: 'Qori J · Ahmad Al-Ajmi', category: 'murattal', edition: 'ar.ahmedajamy', everyayah: 'Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net' },
-        P:  { label: 'Qori P · Fares Abbad', category: 'murattal', edition: '', everyayah: 'Fares_Abbad_64kbps' },
-        U:  { label: 'Qori U · Khalifa Al-Tunaiji', category: 'murattal', edition: '', everyayah: 'khalefa_al_tunaiji_64kbps' },
-        V:  { label: 'Qori V · Abdullah Basfar', category: 'murattal', edition: 'ar.abdullahbasfar', everyayah: 'Abdullah_Basfar_192kbps' },
-        W:  { label: 'Qori W · Abdullah Matroud', category: 'murattal', edition: '', everyayah: 'Abdullah_Matroud_128kbps' },
-        X:  { label: 'Qori X · Salaah Bukhatir', category: 'murattal', edition: '', everyayah: 'Salaah_AbdulRahman_Bukhatir_128kbps' },
+        A:  { label: 'Qori A · Mishary Rashid Alafasy', category: 'murattal', edition: 'ar.alafasy', everyayah: 'Alafasy_128kbps', quranCdn: 'Alafasy/mp3/', taawudzUrl: 'https://everyayah.com/data/Alafasy_128kbps/audhubillah.mp3' },
+        D:  { label: 'Qori D · Saad Al-Ghamdi', category: 'murattal', edition: '', everyayah: 'Ghamadi_40kbps', taawudzUrl: 'https://everyayah.com/data/Ghamadi_40kbps/audhubillah.mp3' },
+        E:  { label: 'Qori E · Hani Ar-Rifai', category: 'murattal', edition: 'ar.hanirifai', everyayah: 'Hani_Rifai_192kbps', quranCdn: 'Rifai/mp3/', taawudzUrl: 'https://everyayah.com/data/Hani_Rifai_64kbps/audhubillah.mp3' },
+        F:  { label: 'Qori F · Yasser Al-Dosari', category: 'murattal', edition: '', everyayah: 'Yasser_Ad-Dussary_128kbps', taawudzUrl: 'https://everyayah.com/data/Yasser_Ad-Dussary_128kbps/001000.mp3' },
+        G:  { label: 'Qori G · Nasser Al-Qatami', category: 'murattal', edition: '', everyayah: 'Nasser_Alqatami_128kbps', taawudzUrl: 'https://everyayah.com/data/Alafasy_128kbps/audhubillah.mp3' },
+        H:  { label: 'Qori H · Abu Bakr Al-Shatri', category: 'murattal', edition: 'ar.shaatree', everyayah: 'Abu_Bakr_Ash-Shaatree_128kbps', quranCdn: 'Shatri/mp3/', taawudzUrl: 'https://everyayah.com/data/Abu_Bakr_Ash-Shaatree_128kbps/audhubillah.mp3' },
+        J:  { label: 'Qori J · Ahmad Al-Ajmi', category: 'murattal', edition: 'ar.ahmedajamy', everyayah: 'Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net', taawudzUrl: 'https://everyayah.com/data/Alafasy_128kbps/audhubillah.mp3' },
+        P:  { label: 'Qori P · Fares Abbad', category: 'murattal', edition: '', everyayah: 'Fares_Abbad_64kbps', taawudzUrl: 'https://everyayah.com/data/Alafasy_128kbps/audhubillah.mp3' },
+        U:  { label: 'Qori U · Khalifa Al-Tunaiji', category: 'murattal', edition: '', everyayah: 'khalefa_al_tunaiji_64kbps', taawudzUrl: 'https://everyayah.com/data/Alafasy_128kbps/audhubillah.mp3' },
+        V:  { label: 'Qori V · Abdullah Basfar', category: 'murattal', edition: 'ar.abdullahbasfar', everyayah: 'Abdullah_Basfar_192kbps', taawudzUrl: 'https://everyayah.com/data/Abdullah_Basfar_192kbps/001000.mp3' },
+        W:  { label: 'Qori W · Abdullah Matroud', category: 'murattal', edition: '', everyayah: 'Abdullah_Matroud_128kbps', taawudzUrl: 'https://everyayah.com/data/Abdullah_Matroud_128kbps/001000.mp3' },
+        X:  { label: 'Qori X · Salaah Bukhatir', category: 'murattal', edition: '', everyayah: 'Salaah_AbdulRahman_Bukhatir_128kbps', taawudzUrl: 'https://everyayah.com/data/Salaah_AbdulRahman_Bukhatir_128kbps/001000.mp3' },
 
         // Imam Masjidil Haram & Masjid Nabawi (8 Qori Haramain)
-        B:  { label: 'Qori B · Abdurrahman As-Sudais', category: 'haramain', edition: 'ar.abdurrahmaansudais', everyayah: 'Abdurrahmaan_As-Sudais_192kbps', quranCdn: 'Sudais/mp3/' },
-        C:  { label: 'Qori C · Maher Al-Muaiqly', category: 'haramain', edition: 'ar.mahermuaiqly', everyayah: 'MaherAlMuaiqly128kbps' },
-        L:  { label: 'Qori L · Saud Asy-Syuraim', category: 'haramain', edition: '', everyayah: 'Saood_ash-Shuraym_128kbps' },
-        O:  { label: 'Qori O · Ali Al-Hudhaify', category: 'haramain', edition: 'ar.hudhaify', everyayah: 'Hudhaify_128kbps' },
-        Q:  { label: 'Qori Q · Abdullah Al-Juhany', category: 'haramain', edition: '', everyayah: 'Abdullaah_3awwaad_Al-Juhaynee_128kbps' },
-        R:  { label: 'Qori R · Salah Al-Budair', category: 'haramain', edition: '', everyayah: 'Salah_Al_Budair_128kbps' },
-        S:  { label: 'Qori S · Abdullah Ali Jaber', category: 'haramain', edition: '', everyayah: 'Ali_Jaber_64kbps' },
-        T:  { label: 'Qori T · Muhsin Al-Qasim', category: 'haramain', edition: '', everyayah: 'Muhsin_Al_Qasim_192kbps' },
+        B:  { label: 'Qori B · Abdurrahman As-Sudais', category: 'haramain', edition: 'ar.abdurrahmaansudais', everyayah: 'Abdurrahmaan_As-Sudais_192kbps', quranCdn: 'Sudais/mp3/', taawudzUrl: 'https://everyayah.com/data/Abdurrahmaan_As-Sudais_192kbps/001000.mp3' },
+        C:  { label: 'Qori C · Maher Al-Muaiqly', category: 'haramain', edition: 'ar.mahermuaiqly', everyayah: 'MaherAlMuaiqly128kbps', taawudzUrl: 'https://everyayah.com/data/Abdurrahmaan_As-Sudais_192kbps/001000.mp3' },
+        L:  { label: 'Qori L · Saud Asy-Syuraim', category: 'haramain', edition: '', everyayah: 'Saood_ash-Shuraym_128kbps', taawudzUrl: 'https://everyayah.com/data/Saood_ash-Shuraym_128kbps/audhubillah.mp3' },
+        O:  { label: 'Qori O · Ali Al-Hudhaify', category: 'haramain', edition: 'ar.hudhaify', everyayah: 'Hudhaify_128kbps', taawudzUrl: 'https://everyayah.com/data/Hudhaify_128kbps/audhubillah.mp3' },
+        Q:  { label: 'Qori Q · Abdullah Al-Juhany', category: 'haramain', edition: '', everyayah: 'Abdullaah_3awwaad_Al-Juhaynee_128kbps', taawudzUrl: 'https://everyayah.com/data/Abdullaah_3awwaad_Al-Juhaynee_128kbps/001000.mp3' },
+        R:  { label: 'Qori R · Salah Al-Budair', category: 'haramain', edition: '', everyayah: 'Salah_Al_Budair_128kbps', taawudzUrl: 'https://everyayah.com/data/Salah_Al_Budair_128kbps/001000.mp3' },
+        S:  { label: 'Qori S · Abdullah Ali Jaber', category: 'haramain', edition: '', everyayah: 'Ali_Jaber_64kbps', taawudzUrl: 'https://everyayah.com/data/Ali_Jaber_64kbps/audhubillah.mp3' },
+        T:  { label: 'Qori T · Muhsin Al-Qasim', category: 'haramain', edition: '', everyayah: 'Muhsin_Al_Qasim_192kbps', taawudzUrl: 'https://everyayah.com/data/Muhsin_Al_Qasim_192kbps/001000.mp3' },
 
         // Qori Klasik & Mujawwad Legendaris Mesir (8 Qori Klasik)
-        I:  { label: 'Qori I · Muhammad Siddiq Al-Minshawi', category: 'klasik', edition: 'ar.minshawi', everyayah: 'Minshawy_Murattal_128kbps', quranCdn: 'Minshawi/Murattal/mp3/' },
-        K:  { label: 'Qori K · Abdul Basit Abdus Samad', category: 'klasik', edition: 'ar.abdulbasitmurattal', everyayah: 'Abdul_Basit_Murattal_192kbps', quranCdn: 'AbdulBaset/Murattal/mp3/' },
-        M:  { label: 'Qori M · Muhammad Jibril', category: 'klasik', edition: 'ar.muhammadjibreel', everyayah: 'Muhammad_Jibreel_128kbps' },
-        N:  { label: 'Qori N · Mahmoud Khalil Al-Husary', category: 'klasik', edition: 'ar.husary', everyayah: 'Husary_128kbps' },
-        Y:  { label: 'Qori Y · Al-Minshawi (Mujawwad)', category: 'klasik', edition: 'ar.minshawimujawwad', everyayah: 'Minshawy_Mujawwad_192kbps' },
-        Z:  { label: 'Qori Z · Al-Husary (Mujawwad)', category: 'klasik', edition: 'ar.husarymujawwad', everyayah: 'Husary_128kbps_Mujawwad' },
-        AA: { label: 'Qori AA · Abdul Basit (Mujawwad)', category: 'klasik', edition: 'ar.abdulsamad', everyayah: 'Abdul_Basit_Mujawwad_128kbps' },
-        AB: { label: 'Qori AB · Mohammad Al-Tablaway', category: 'klasik', edition: '', everyayah: 'Mohammad_al_Tablaway_128kbps' }
+        I:  { label: 'Qori I · Muhammad Siddiq Al-Minshawi', category: 'klasik', edition: 'ar.minshawi', everyayah: 'Minshawy_Murattal_128kbps', quranCdn: 'Minshawi/Murattal/mp3/', taawudzUrl: 'https://everyayah.com/data/Minshawy_Murattal_128kbps/001000.mp3' },
+        K:  { label: 'Qori K · Abdul Basit Abdus Samad', category: 'klasik', edition: 'ar.abdulbasitmurattal', everyayah: 'Abdul_Basit_Murattal_192kbps', quranCdn: 'AbdulBaset/Murattal/mp3/', taawudzUrl: 'https://everyayah.com/data/Abdul_Basit_Murattal_192kbps/001000.mp3' },
+        M:  { label: 'Qori M · Muhammad Jibril', category: 'klasik', edition: 'ar.muhammadjibreel', everyayah: 'Muhammad_Jibreel_128kbps', taawudzUrl: 'https://everyayah.com/data/Muhammad_Jibreel_128kbps/001000.mp3' },
+        N:  { label: 'Qori N · Mahmoud Khalil Al-Husary', category: 'klasik', edition: 'ar.husary', everyayah: 'Husary_128kbps', taawudzUrl: 'https://everyayah.com/data/Husary_128kbps/audhubillah.mp3' },
+        Y:  { label: 'Qori Y · Al-Minshawi (Mujawwad)', category: 'klasik', edition: 'ar.minshawimujawwad', everyayah: 'Minshawy_Mujawwad_192kbps', taawudzUrl: 'https://everyayah.com/data/Minshawy_Mujawwad_192kbps/001000.mp3' },
+        Z:  { label: 'Qori Z · Al-Husary (Mujawwad)', category: 'klasik', edition: 'ar.husarymujawwad', everyayah: 'Husary_128kbps_Mujawwad', taawudzUrl: 'https://everyayah.com/data/Husary_128kbps_Mujawwad/001000.mp3' },
+        AA: { label: 'Qori AA · Abdul Basit (Mujawwad)', category: 'klasik', edition: 'ar.abdulsamad', everyayah: 'Abdul_Basit_Mujawwad_128kbps', taawudzUrl: 'https://everyayah.com/data/Abdul_Basit_Mujawwad_128kbps/001000.mp3' },
+        AB: { label: 'Qori AB · Mohammad Al-Tablaway', category: 'klasik', edition: '', everyayah: 'Mohammad_al_Tablaway_128kbps', taawudzUrl: 'https://everyayah.com/data/Mohammad_al_Tablaway_128kbps/001000.mp3' }
       };
 
       const SURAHS_META = [
@@ -3928,6 +4024,14 @@
         _bgGradCanvas: null,
         _bgGradKey: '',
         _emojiSpriteCache: new Map(),
+        selectedTextKey: null,
+        textLayout: {
+          title:   { xPct: 0.5, yPct: 0.105, visible: true },
+          header:  { xPct: 0.5, yPct: 0.195, visible: true },
+          arabic:  { xPct: 0.5, yPct: 0.39,  visible: true },
+          trans:   { xPct: 0.5, yPct: 0.65,  visible: true },
+          channel: { xPct: 0.5, yPct: 0.90,  visible: true }
+        },
         audioEl: new Audio(),
         decodeCtx: null,
         playGainNode: null,
@@ -3950,6 +4054,130 @@
         }))
       };
       ngajiState.audioEl.preload = 'auto';
+      let ngajiCanvasHitBoxes = [];
+      let ngajiDragState = null;
+
+      const NGAJI_TEXT_META = {
+        title:   { defX: 0.5, defY: 0.105, label: 'Judul Video' },
+        header:  { defX: 0.5, defY: 0.195, label: 'Label Surat & Ayat' },
+        arabic:  { defX: 0.5, defY: 0.39,  label: 'Teks Arab' },
+        trans:   { defX: 0.5, defY: 0.65,  label: 'Terjemahan' },
+        channel: { defX: 0.5, defY: 0.90,  label: 'Watermark Channel' }
+      };
+
+      function createDefaultNgajiTextLayout() {
+        const out = {};
+        Object.entries(NGAJI_TEXT_META).forEach(([k, m]) => {
+          out[k] = { xPct: m.defX, yPct: m.defY, visible: true };
+        });
+        return out;
+      }
+
+      function drawCanvasTextSelectionBox(ctx, canvasW, left, top, boxW, boxH) {
+        ctx.save();
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.92)';
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([5, 4]);
+        ctx.strokeRect(left, top, boxW, boxH);
+        ctx.setLineDash([]);
+
+        const pillTop = Math.max(2, top - 20);
+        const dragPillW = 58;
+        const delPillW = 58;
+        const dragLeft = Math.max(2, left);
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.94)';
+        ctx.fillRect(dragLeft, pillTop, dragPillW, 18);
+        ctx.fillStyle = '#04120B';
+        ctx.font = '700 10px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('✥ Geser', dragLeft + dragPillW / 2, pillTop + 9);
+
+        const delLeft = Math.min(canvasW - delPillW - 2, Math.max(dragLeft + dragPillW + 4, left + boxW - delPillW));
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.94)';
+        ctx.fillRect(delLeft, pillTop, delPillW, 18);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText('✕ Hapus', delLeft + delPillW / 2, pillTop + 9);
+        ctx.restore();
+        return { delLeft, delTop: pillTop, delRight: delLeft + delPillW, delBottom: pillTop + 18 };
+      }
+
+      function syncNgajiTextControlsUI() {
+        const tl = ngajiState.textLayout;
+        const selKey = ngajiState.selectedTextKey;
+        const anyHidden = Object.keys(NGAJI_TEXT_META).some(k => !tl[k]?.visible);
+        const msgEl = $('#ngajiTextStageMsg');
+        const btnDel = $('#btnNgajiStageDeleteText');
+        const btnReset = $('#btnNgajiStageResetPos');
+        const btnRestore = $('#btnNgajiStageRestoreAll');
+        if (msgEl) {
+          if (selKey && NGAJI_TEXT_META[selKey]) {
+            msgEl.innerHTML = `✏️ Terpilih: <strong>${NGAJI_TEXT_META[selKey].label}</strong> · Geser atau hapus`;
+          } else {
+            msgEl.innerHTML = '☝️ Sentuh &amp; geser teks di layar pakai jari · Ketuk teks lalu ✕ Hapus';
+          }
+        }
+        if (btnDel) btnDel.classList.toggle('hidden', !selKey);
+        if (btnReset) btnReset.classList.toggle('hidden', !selKey);
+        if (btnRestore) btnRestore.classList.toggle('hidden', !anyHidden);
+
+        $$('#ngajiTextVisibilityChips .chip').forEach(ch => {
+          const k = ch.dataset.tkey;
+          const vis = !!tl[k]?.visible;
+          ch.classList.toggle('active', vis);
+          const baseName = { title: 'Judul', header: 'Label Surat', arabic: 'Teks Arab', trans: 'Terjemahan', channel: 'Watermark' }[k] || k;
+          ch.textContent = (vis ? '✓ ' : '✕ ') + baseName;
+        });
+      }
+
+      function deleteNgajiTextByKey(key) {
+        if (!key || !ngajiState.textLayout[key]) return;
+        ngajiState.textLayout[key].visible = false;
+        if (key === 'title') {
+          if ($('#ngajiTitleInput')) $('#ngajiTitleInput').value = '';
+          $$('#ngajiTitlePresets .chip').forEach(x => x.classList.remove('active'));
+        } else if (key === 'channel') {
+          if ($('#ngajiChannelInput')) $('#ngajiChannelInput').value = '';
+        }
+        if (ngajiState.selectedTextKey === key) ngajiState.selectedTextKey = null;
+        syncNgajiTextControlsUI();
+        drawNgajiFrame();
+        showToast(`${NGAJI_TEXT_META[key]?.label || 'Teks'} dihapus dari layar (bisa dipulihkan di menu Teks)`);
+      }
+
+      function restoreNgajiTextByKey(key) {
+        if (!key || !ngajiState.textLayout[key]) return;
+        ngajiState.textLayout[key].visible = true;
+        if (key === 'title' && !$('#ngajiTitleInput')?.value.trim()) {
+          $('#ngajiTitleInput').value = "Al-Qur'an Penenang Jiwa";
+        } else if (key === 'channel' && !$('#ngajiChannelInput')?.value.trim()) {
+          $('#ngajiChannelInput').value = 'Murottal & Terjemahan · @kangbas.my.id';
+        }
+        syncNgajiTextControlsUI();
+        drawNgajiFrame();
+      }
+
+      function resetNgajiTextPositions(onlyKey = null) {
+        if (onlyKey && NGAJI_TEXT_META[onlyKey]) {
+          ngajiState.textLayout[onlyKey].xPct = NGAJI_TEXT_META[onlyKey].defX;
+          ngajiState.textLayout[onlyKey].yPct = NGAJI_TEXT_META[onlyKey].defY;
+        } else {
+          Object.keys(NGAJI_TEXT_META).forEach(k => {
+            ngajiState.textLayout[k].xPct = NGAJI_TEXT_META[k].defX;
+            ngajiState.textLayout[k].yPct = NGAJI_TEXT_META[k].defY;
+            ngajiState.textLayout[k].visible = true;
+          });
+          if ($('#ngajiTitleInput') && !$('#ngajiTitleInput').value.trim()) {
+            $('#ngajiTitleInput').value = "Al-Qur'an Penenang Jiwa";
+          }
+          if ($('#ngajiChannelInput') && !$('#ngajiChannelInput').value.trim()) {
+            $('#ngajiChannelInput').value = 'Murottal & Terjemahan · @kangbas.my.id';
+          }
+        }
+        syncNgajiTextControlsUI();
+        drawNgajiFrame();
+      }
 
       const POPULAR_SURAH_NUMS = new Set([1,2,3,12,18,19,20,31,32,36,39,47,48,49,50,55,56,59,62,67,73,76,78,87,93,94,95,97,103,108,109,112,113,114]);
 
@@ -3996,6 +4224,34 @@
         renderModalSurahList($('#modalSurahSearch')?.value || '');
       }
 
+      function syncFiveSlotSelectsFromQueue() {
+        const qList = ngajiState.selectedQueue || [];
+        for (let i = 0; i < 5; i++) {
+          const sel = $(`#ngajiSlotSurah${i}`);
+          const fIn = $(`#ngajiSlotFrom${i}`);
+          const tIn = $(`#ngajiSlotTo${i}`);
+          if (!sel || !fIn || !tIn) continue;
+          const item = qList[i];
+          if (item) {
+            sel.value = String(item.surahNum);
+            sel.dataset.lastSurah = String(item.surahNum);
+            fIn.value = String(item.fromAyah);
+            tIn.value = String(item.toAyah);
+            fIn.max = String(item.totalAyahs || 286);
+            tIn.max = String(item.totalAyahs || 286);
+            fIn.disabled = false;
+            tIn.disabled = false;
+          } else {
+            sel.value = '';
+            sel.dataset.lastSurah = '';
+            fIn.value = '1';
+            tIn.value = '1';
+            fIn.disabled = true;
+            tIn.disabled = true;
+          }
+        }
+      }
+
       function renderMultiQueueUI() {
         const box = $('#ngajiMultiQueueBox');
         const chipsEl = $('#ngajiMultiQueueChips');
@@ -4008,6 +4264,9 @@
         box.classList.toggle('hidden', !showBox);
         if (!showBox) return;
 
+        ensureSurahSelectPopulated();
+        syncFiveSlotSelectsFromQueue();
+
         const totalAyatCount = qList.reduce((acc, q) => acc + Math.max(1, (q.toAyah - q.fromAyah + 1)), 0);
         if (titleEl) titleEl.textContent = `📚 Antrean Gabungan Surat (${qList.length} Surat · ${totalAyatCount} Ayat)`;
         if (btnLoad) {
@@ -4019,7 +4278,7 @@
 
         chipsEl.innerHTML = '';
         if (!qList.length) {
-          chipsEl.innerHTML = '<span class="text-xs text-muted">Ketuk surat di atas (atau ikon +) untuk memilih beberapa surat sekaligus.</span>';
+          chipsEl.innerHTML = '<span class="text-xs text-muted">Pilih hingga 5+ surat lewat slot di atas atau ketuk surat di daftar untuk digabung jadi 1 video.</span>';
           return;
         }
         qList.forEach((q, idx) => {
@@ -4032,6 +4291,7 @@
             renderMultiQueueUI();
             renderInlineSurahGrid();
             renderModalSurahList($('#modalSurahSearch')?.value || '');
+            updateSelectionSummary();
           });
           chip.addEventListener('click', () => {
             applySurahSelection(q.surahNum, q.fromAyah, q.toAyah, true);
@@ -4256,6 +4516,12 @@
           });
           list.appendChild(btn);
         });
+        const btnApplyModal = $('#btnApplyQoriModal');
+        if (btnApplyModal) {
+          btnApplyModal.textContent = (ngajiState.multiSurahMode && (ngajiState.selectedQueue || []).length > 1)
+            ? `✓ Muat ${ngajiState.selectedQueue.length} Surat Sekaligus`
+            : '✓ Muat Surat Ini';
+        }
       }
 
       let surahSelectInitialized = false;
@@ -4288,6 +4554,25 @@
           quickSel.innerHTML = '';
           quickSel.appendChild(frag2);
         }
+        for (let i = 0; i < 5; i++) {
+          const slotSel = $(`#ngajiSlotSurah${i}`);
+          if (slotSel) {
+            const sFrag = document.createDocumentFragment();
+            const emptyOpt = document.createElement('option');
+            emptyOpt.value = '';
+            emptyOpt.textContent = `-- Kosong (Slot ${i + 1}) --`;
+            sFrag.appendChild(emptyOpt);
+            SURAHS_META.forEach(([num, name, count]) => {
+              const sOpt = document.createElement('option');
+              sOpt.value = String(num);
+              sOpt.textContent = `${num}. ${name} (${count} Ayat)`;
+              sFrag.appendChild(sOpt);
+            });
+            slotSel.innerHTML = '';
+            slotSel.appendChild(sFrag);
+          }
+        }
+        syncFiveSlotSelectsFromQueue();
         sel.addEventListener('change', () => selectSurahInModal(Number(sel.value)));
       }
       if ($('#ngajiQuickSurahSelect')) {
@@ -4470,17 +4755,37 @@
         ctx.lineWidth = 3;
         ctx.strokeRect(18, 18, w - 36, h - 36);
 
-        // Top Title
-        const title = $('#ngajiTitleInput').value.trim() || "Al-Qur'an Penenang Jiwa";
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = `800 ${Math.round(w * 0.046)}px "Plus Jakarta Sans", sans-serif`;
-        ctx.fillText(title, w / 2, h * 0.105, w - 70);
+        ngajiCanvasHitBoxes = [];
+        const tl = ngajiState.textLayout;
 
-        ctx.fillStyle = '#10B981';
-        ctx.fillRect(w * 0.41, h * 0.122, w * 0.18, 4);
+        // Top Title (dapat digeser & dihapus)
+        const title = ($('#ngajiTitleInput')?.value || '').trim();
+        if (title && tl.title?.visible) {
+          const titleFontPx = Math.round(w * 0.046);
+          const xPos = (tl.title.xPct ?? 0.5) * w;
+          const yPos = (tl.title.yPct ?? 0.105) * h;
+          ctx.save();
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = `800 ${titleFontPx}px "Plus Jakarta Sans", sans-serif`;
+          ctx.fillText(title, xPos, yPos, w - 70);
+          const barW = w * 0.18;
+          ctx.fillStyle = '#10B981';
+          ctx.fillRect(xPos - barW / 2, yPos + titleFontPx * 0.62, barW, 4);
+          const tw = Math.min(w - 50, Math.max(80, ctx.measureText(title).width + 24));
+          const th = titleFontPx + 22;
+          const left = Math.max(6, Math.min(w - tw - 6, xPos - tw / 2));
+          const top = yPos - titleFontPx * 0.65;
+          const hb = { key: 'title', left, top, right: left + tw, bottom: top + th, xPos, yCenter: yPos };
+          if (!isExportingVideo && ngajiState.selectedTextKey === 'title') {
+            Object.assign(hb, drawCanvasTextSelectionBox(ctx, w, left, top, tw, th));
+          }
+          if (!isExportingVideo) ngajiCanvasHitBoxes.push(hb);
+          ctx.restore();
+        }
 
-        // Current Ayat + transition animation
+        // Current Ayat + transition animation (semua elemen teks dapat digeser & dihapus)
         const active = ngajiState.ayats[ngajiState.activeAyahIndex];
         if (active) {
           const elapsedInAyat = Math.max(0, ngajiState.currentTime - (active.startTime || 0));
@@ -4497,48 +4802,102 @@
           ctx.save();
           ctx.globalAlpha = transAlpha;
           ctx.translate(0, transOffsetY);
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
 
-          ctx.fillStyle = '#6EE7B7';
-          ctx.font = `700 ${Math.round(w * 0.027)}px "Plus Jakarta Sans", sans-serif`;
-          const ayahTag = active.isBasmalah ? 'Basmalah' : `Ayat ${active.num}`;
+          // Label Surat & Ayat
+          const ayahTag = active.isTaawudz ? "Ta'awudz" : active.isBasmalah ? 'Basmalah' : `Ayat ${active.num}`;
           const headerTag = `QS. ${active.surahName || ngajiState.surahName} : ${ayahTag} · ${(active.qoriLabel || '').split(' · ')[0] || 'Qori'}`;
-          ctx.fillText(headerTag, w / 2, h * 0.195, w - 72);
+          if (tl.header?.visible) {
+            const hFontPx = Math.round(w * 0.027);
+            const xPos = (tl.header.xPct ?? 0.5) * w;
+            const yPos = (tl.header.yPct ?? 0.195) * h;
+            ctx.fillStyle = '#6EE7B7';
+            ctx.font = `700 ${hFontPx}px "Plus Jakarta Sans", sans-serif`;
+            ctx.fillText(headerTag, xPos, yPos, w - 72);
+            const hw = Math.min(w - 44, Math.max(90, ctx.measureText(headerTag).width + 22));
+            const hh = hFontPx + 16;
+            const left = Math.max(6, Math.min(w - hw - 6, xPos - hw / 2));
+            const top = yPos - hh / 2;
+            const hb = { key: 'header', left, top, right: left + hw, bottom: top + hh, xPos, yCenter: yPos };
+            if (!isExportingVideo && ngajiState.selectedTextKey === 'header') {
+              Object.assign(hb, drawCanvasTextSelectionBox(ctx, w, left, top, hw, hh));
+            }
+            if (!isExportingVideo) ngajiCanvasHitBoxes.push(hb);
+          }
 
-          // Arabic Text RTL (cache word-wrapping per ayat/font/size agar tidak measureText 60x/detik)
+          // Arabic Text RTL
           const fontScale = (ngajiState.arabicScale || 100) / 100;
           const arFontName = ngajiState.arabicFont || 'Amiri';
           const cacheKey = `${w}|${arFontName}|${fontScale}`;
-          ctx.direction = 'rtl';
-          ctx.fillStyle = '#FFFFFF';
-          ctx.font = `700 ${Math.round(w * 0.060 * fontScale)}px "${arFontName}", "Noto Naskh Arabic", serif`;
+          const arFontPx = Math.round(w * 0.060 * fontScale);
+          ctx.font = `700 ${arFontPx}px "${arFontName}", "Noto Naskh Arabic", serif`;
           let arLines = active._wrapCacheKey === cacheKey ? active._wrapArLines : null;
           if (!arLines) {
             arLines = wrapCanvasText(ctx, active.ar, w - 88);
             active._wrapArLines = arLines;
           }
-          let yAr = h * 0.36 - (arLines.length * w * 0.038 * fontScale);
-          arLines.slice(0, 5).forEach(line => {
-            ctx.fillText(line, w / 2, yAr);
-            yAr += w * 0.088 * fontScale;
-          });
-          ctx.direction = 'ltr';
+          if (active.ar && tl.arabic?.visible) {
+            const visArLines = arLines.slice(0, 5);
+            const lineHAr = w * 0.088 * fontScale;
+            const xPos = (tl.arabic.xPct ?? 0.5) * w;
+            const yCenter = (tl.arabic.yPct ?? 0.39) * h;
+            const yStart = yCenter - ((visArLines.length - 1) * lineHAr) / 2;
+            ctx.direction = 'rtl';
+            ctx.fillStyle = '#FFFFFF';
+            let maxArW = 90;
+            visArLines.forEach((line, idx) => {
+              const lw = ctx.measureText(line).width;
+              if (lw > maxArW) maxArW = lw;
+              ctx.fillText(line, xPos, yStart + idx * lineHAr, w - 36);
+            });
+            ctx.direction = 'ltr';
+            const aw = Math.min(w - 24, maxArW + 26);
+            const ah = Math.max(arFontPx + 18, visArLines.length * lineHAr + 12);
+            const left = Math.max(6, Math.min(w - aw - 6, xPos - aw / 2));
+            const top = yCenter - ah / 2;
+            const hb = { key: 'arabic', left, top, right: left + aw, bottom: top + ah, xPos, yCenter };
+            if (!isExportingVideo && ngajiState.selectedTextKey === 'arabic') {
+              Object.assign(hb, drawCanvasTextSelectionBox(ctx, w, left, top, aw, ah));
+            }
+            if (!isExportingVideo) ngajiCanvasHitBoxes.push(hb);
+          }
 
           // Indonesian Translation
-          ctx.fillStyle = '#E4E4E7';
-          ctx.font = `500 ${Math.round(w * 0.030)}px "Plus Jakarta Sans", sans-serif`;
+          const trFontPx = Math.round(w * 0.030);
+          ctx.font = `500 ${trFontPx}px "Plus Jakarta Sans", sans-serif`;
           let trLines = active._wrapCacheKey === cacheKey ? active._wrapTrLines : null;
           if (!trLines) {
             trLines = wrapCanvasText(ctx, `"${active.tr}"`, w - 84);
             active._wrapTrLines = trLines;
             active._wrapCacheKey = cacheKey;
           }
-          let yTr = Math.max(yAr + 20, h * 0.62);
-          trLines.slice(0, 4).forEach(line => {
-            ctx.fillText(line, w / 2, yTr);
-            yTr += w * 0.044;
-          });
+          if (active.tr && tl.trans?.visible) {
+            const visTrLines = trLines.slice(0, 4);
+            const lineHTr = w * 0.044;
+            const xPos = (tl.trans.xPct ?? 0.5) * w;
+            const yCenter = (tl.trans.yPct ?? 0.65) * h;
+            const yStart = yCenter - ((visTrLines.length - 1) * lineHTr) / 2;
+            ctx.fillStyle = '#E4E4E7';
+            let maxTrW = 90;
+            visTrLines.forEach((line, idx) => {
+              const lw = ctx.measureText(line).width;
+              if (lw > maxTrW) maxTrW = lw;
+              ctx.fillText(line, xPos, yStart + idx * lineHTr, w - 36);
+            });
+            const rw = Math.min(w - 24, maxTrW + 24);
+            const rh = Math.max(trFontPx + 16, visTrLines.length * lineHTr + 10);
+            const left = Math.max(6, Math.min(w - rw - 6, xPos - rw / 2));
+            const top = yCenter - rh / 2;
+            const hb = { key: 'trans', left, top, right: left + rw, bottom: top + rh, xPos, yCenter };
+            if (!isExportingVideo && ngajiState.selectedTextKey === 'trans') {
+              Object.assign(hb, drawCanvasTextSelectionBox(ctx, w, left, top, rw, rh));
+            }
+            if (!isExportingVideo) ngajiCanvasHitBoxes.push(hb);
+          }
           ctx.restore();
         } else {
+          ctx.textAlign = 'center';
           ctx.fillStyle = '#9CA3AF';
           ctx.font = `600 ${Math.round(w * 0.033)}px "Plus Jakarta Sans", sans-serif`;
           ctx.fillText('Ketuk "Muat Surat Ini" di panel Surat untuk memulai', w / 2, h * 0.50);
@@ -4558,11 +4917,29 @@
           }
         }
 
-        // Channel watermark + Progress bar
-        const ch = $('#ngajiChannelInput').value.trim();
-        ctx.fillStyle = '#D1D5DB';
-        ctx.font = `600 ${Math.round(w * 0.025)}px "Plus Jakarta Sans", sans-serif`;
-        ctx.fillText(ch, w / 2, h * 0.90, w - 60);
+        // Channel watermark (dapat digeser & dihapus) + Progress bar
+        const ch = ($('#ngajiChannelInput')?.value || '').trim();
+        if (ch && tl.channel?.visible) {
+          const chFontPx = Math.round(w * 0.025);
+          const xPos = (tl.channel.xPct ?? 0.5) * w;
+          const yPos = (tl.channel.yPct ?? 0.90) * h;
+          ctx.save();
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#D1D5DB';
+          ctx.font = `600 ${chFontPx}px "Plus Jakarta Sans", sans-serif`;
+          ctx.fillText(ch, xPos, yPos, w - 60);
+          const cw = Math.min(w - 36, Math.max(80, ctx.measureText(ch).width + 22));
+          const chH = chFontPx + 16;
+          const left = Math.max(6, Math.min(w - cw - 6, xPos - cw / 2));
+          const top = yPos - chH / 2;
+          const hb = { key: 'channel', left, top, right: left + cw, bottom: top + chH, xPos, yCenter: yPos };
+          if (!isExportingVideo && ngajiState.selectedTextKey === 'channel') {
+            Object.assign(hb, drawCanvasTextSelectionBox(ctx, w, left, top, cw, chH));
+          }
+          if (!isExportingVideo) ngajiCanvasHitBoxes.push(hb);
+          ctx.restore();
+        }
 
         const pct = ngajiState.totalDuration > 0 ? Math.min(1, ngajiState.currentTime / ngajiState.totalDuration) : 0;
         ctx.fillStyle = 'rgba(255,255,255,0.14)';
@@ -4570,6 +4947,96 @@
         ctx.fillStyle = '#10B981';
         ctx.fillRect(36, h * 0.94, (w - 72) * pct, 5);
       }
+
+      // Direct finger & mouse drag positioning + tap-to-delete on #ngajiCanvas
+      (function setupNgajiCanvasTextDrag() {
+        const c = $('#ngajiCanvas');
+        if (!c) return;
+        const toCanvasXY = (clientX, clientY) => {
+          const rect = c.getBoundingClientRect();
+          if (!rect.width || !rect.height) return { x: 0, y: 0 };
+          return {
+            x: (clientX - rect.left) * (c.width / rect.width),
+            y: (clientY - rect.top) * (c.height / rect.height)
+          };
+        };
+        const beginDrag = (clientX, clientY) => {
+          if (isExportingVideo) return false;
+          const pt = toCanvasXY(clientX, clientY);
+          const delPad = 14;
+          if (ngajiState.selectedTextKey) {
+            const selBox = ngajiCanvasHitBoxes.find(b => b.key === ngajiState.selectedTextKey);
+            if (selBox && typeof selBox.delLeft === 'number'
+              && pt.x >= selBox.delLeft - delPad && pt.x <= selBox.delRight + delPad
+              && pt.y >= selBox.delTop - delPad && pt.y <= selBox.delBottom + delPad) {
+              deleteNgajiTextByKey(selBox.key);
+              return true;
+            }
+          }
+          const pad = 22;
+          let hit = null;
+          for (let i = ngajiCanvasHitBoxes.length - 1; i >= 0; i--) {
+            const b = ngajiCanvasHitBoxes[i];
+            if (pt.x >= b.left - pad && pt.x <= b.right + pad && pt.y >= b.top - pad && pt.y <= b.bottom + pad) {
+              hit = b;
+              break;
+            }
+          }
+          if (!hit) {
+            if (ngajiState.selectedTextKey) {
+              ngajiState.selectedTextKey = null;
+              syncNgajiTextControlsUI();
+              drawNgajiFrame();
+            }
+            return false;
+          }
+          ngajiState.selectedTextKey = hit.key;
+          syncNgajiTextControlsUI();
+          ngajiDragState = {
+            key: hit.key,
+            offsetX: pt.x - hit.xPos,
+            offsetY: pt.y - hit.yCenter
+          };
+          c.style.cursor = 'grabbing';
+          drawNgajiFrame();
+          return true;
+        };
+        const moveDrag = (clientX, clientY) => {
+          if (!ngajiDragState) return false;
+          const lay = ngajiState.textLayout[ngajiDragState.key];
+          if (!lay) return false;
+          const pt = toCanvasXY(clientX, clientY);
+          lay.xPct = Math.max(0.06, Math.min(0.94, (pt.x - ngajiDragState.offsetX) / Math.max(1, c.width)));
+          lay.yPct = Math.max(0.05, Math.min(0.95, (pt.y - ngajiDragState.offsetY) / Math.max(1, c.height)));
+          if (!ngajiState.isPlaying) drawNgajiFrame();
+          return true;
+        };
+        const endDrag = () => {
+          ngajiDragState = null;
+          c.style.cursor = 'default';
+        };
+
+        c.addEventListener('touchstart', (e) => {
+          if (e.touches.length !== 1) return;
+          const t = e.touches[0];
+          if (beginDrag(t.clientX, t.clientY)) e.preventDefault();
+        }, { passive: false });
+        c.addEventListener('touchmove', (e) => {
+          if (!ngajiDragState || !e.touches.length) return;
+          const t = e.touches[0];
+          if (moveDrag(t.clientX, t.clientY)) e.preventDefault();
+        }, { passive: false });
+        c.addEventListener('touchend', endDrag);
+        c.addEventListener('touchcancel', endDrag);
+
+        c.addEventListener('mousedown', (e) => { beginDrag(e.clientX, e.clientY); });
+        window.addEventListener('mousemove', (e) => {
+          if (ngajiDragState) moveDrag(e.clientX, e.clientY);
+        });
+        window.addEventListener('mouseup', () => {
+          if (ngajiDragState) endDrag();
+        });
+      })();
 
       function renderNgajiAyatsList() {
         const list = $('#ngajiAyatList');
@@ -4583,7 +5050,7 @@
           const div = document.createElement('div');
           div.className = 'ayat-item' + (idx === ngajiState.activeAyahIndex ? ' playing' : '');
           const fontFam = `"${ngajiState.arabicFont || 'Amiri'}", "Noto Naskh Arabic", serif`;
-          const ayahBadge = a.isBasmalah ? 'Basmalah' : `Ayat ${a.num}`;
+          const ayahBadge = a.isTaawudz ? "Ta'awudz" : a.isBasmalah ? 'Basmalah' : `Ayat ${a.num}`;
           div.innerHTML = `
             <div class="flex-between mb-2" style="gap:6px; flex-wrap:wrap;">
               <span class="credit-badge-pill">${escapeHtml(a.surahName || ngajiState.surahName)} · ${ayahBadge}</span>
@@ -4679,6 +5146,15 @@
         const qcUrl = buildQuranCdnUrl(qoriKey, surahNum, ayahNum);
         // Utamakan EveryAyah sebagai sumber tunggal agar Basmalah & seluruh ayat 100% konsisten dari rekaman qori yang sama
         return [...new Set([eaUrl, qcUrl, cloudUrl].filter(Boolean))];
+      }
+
+      function buildTaawudzAudioCandidates(qoriKey) {
+        const qInfo = QORI_MAP[qoriKey] || QORI_MAP.A;
+        return [...new Set([
+          qInfo.taawudzUrl,
+          'https://everyayah.com/data/Alafasy_128kbps/audhubillah.mp3',
+          'https://everyayah.com/data/Husary_128kbps/audhubillah.mp3'
+        ].filter(Boolean))];
       }
 
       const surahEditionAudioCache = new Map();
@@ -5122,10 +5598,11 @@
             });
           }
 
-          // Wajib baca Basmalah di awal setiap surat (kecuali QS. At-Taubah & Al-Fatihah mulai ayat 1)
+          // Wajib baca Ta'awudz & Basmalah di setiap awalan baca surat (kecuali At-Taubah tanpa Basmalah, dan Al-Fatihah ayat 1 sudah Basmalah)
+          const isNewSurah = prevSurahInPlaylist !== sNum;
           const needsBasmalah = sNum !== 9
             && !(sNum === 1 && fromA === 1)
-            && (prevSurahInPlaylist !== sNum);
+            && isNewSurah;
           if (needsBasmalah) {
             surahMetas.unshift({
               num: '۞',
@@ -5137,6 +5614,17 @@
               tr: 'Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.'
             });
           }
+          if (isNewSurah) {
+            surahMetas.unshift({
+              num: '۞',
+              isTaawudz: true,
+              audioSurahNum: 1,
+              audioAyahNum: 0,
+              idxInSurah: -1,
+              ar: 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ',
+              tr: 'Aku berlindung kepada Allah dari godaan syaitan yang terkutuk.'
+            });
+          }
           prevSurahInPlaylist = sNum;
 
           surahMetas.forEach((meta) => {
@@ -5145,7 +5633,9 @@
               : baseQori;
             segCounter++;
             const effQInfo = QORI_MAP[effQoriKey] || qInfo;
-            const candidates = buildQoriAudioCandidates(effQoriKey, meta.audioSurahNum, meta.audioAyahNum, '');
+            const candidates = meta.isTaawudz
+              ? buildTaawudzAudioCandidates(effQoriKey)
+              : buildQoriAudioCandidates(effQoriKey, meta.audioSurahNum, meta.audioAyahNum, '');
             fetchedAyats.push({
               surahNum: sNum,
               surahName: sName,
@@ -5155,6 +5645,7 @@
               audioAyahNum: meta.audioAyahNum,
               idxInSurah: meta.idxInSurah,
               num: meta.num,
+              isTaawudz: !!meta.isTaawudz,
               isBasmalah: !!meta.isBasmalah,
               ar: meta.ar,
               tr: meta.tr,
@@ -5183,12 +5674,16 @@
               if (media?.blobUrl) URL.revokeObjectURL(media.blobUrl);
               return;
             }
+            if (media && item.isTaawudz && media.audioBuffer && media.audioBuffer.duration < 1.2) {
+              if (media.blobUrl) URL.revokeObjectURL(media.blobUrl);
+              media = null;
+            }
             if (media) {
               item.audioUrl = candUrl;
               break;
             }
           }
-          if (!media) {
+          if (!media && !item.isTaawudz) {
             const ed = QORI_MAP[item.qoriKey]?.edition;
             if (ed) {
               const edAyahs = await fetchSurahAudioByEdition(item.audioSurahNum, ed);
@@ -5659,18 +6154,56 @@
         const cur = $('#ngajiTitleInput').value.trim();
         const next = IDE_JUDUL_LIST[(IDE_JUDUL_LIST.indexOf(cur) + 1) % IDE_JUDUL_LIST.length];
         $('#ngajiTitleInput').value = next;
+        ngajiState.textLayout.title.visible = true;
+        syncNgajiTextControlsUI();
         drawNgajiFrame();
         showToast('Ide judul diperbarui');
       });
 
-      $('#ngajiTitleInput').addEventListener('input', () => drawNgajiFrame());
-      $('#ngajiChannelInput').addEventListener('input', () => drawNgajiFrame());
+      $('#ngajiTitleInput').addEventListener('input', () => {
+        if ($('#ngajiTitleInput').value.trim()) ngajiState.textLayout.title.visible = true;
+        syncNgajiTextControlsUI();
+        drawNgajiFrame();
+      });
+      $('#ngajiChannelInput').addEventListener('input', () => {
+        if ($('#ngajiChannelInput').value.trim()) ngajiState.textLayout.channel.visible = true;
+        syncNgajiTextControlsUI();
+        drawNgajiFrame();
+      });
       $$('#ngajiTitlePresets .chip').forEach(ch => {
         ch.addEventListener('click', () => {
           $$('#ngajiTitlePresets .chip').forEach(x => x.classList.remove('active'));
           ch.classList.add('active');
           $('#ngajiTitleInput').value = ch.dataset.title;
+          ngajiState.textLayout.title.visible = true;
+          syncNgajiTextControlsUI();
           drawNgajiFrame();
+        });
+      });
+
+      $('#btnNgajiStageDeleteText')?.addEventListener('click', () => {
+        if (ngajiState.selectedTextKey) deleteNgajiTextByKey(ngajiState.selectedTextKey);
+      });
+      $('#btnNgajiStageResetPos')?.addEventListener('click', () => {
+        if (ngajiState.selectedTextKey) resetNgajiTextPositions(ngajiState.selectedTextKey);
+      });
+      $('#btnNgajiStageRestoreAll')?.addEventListener('click', () => {
+        Object.keys(NGAJI_TEXT_META).forEach(k => {
+          if (!ngajiState.textLayout[k].visible) restoreNgajiTextByKey(k);
+        });
+        showToast('Semua teks pratinjau dipulihkan!');
+      });
+      $('#btnNgajiResetAllTextLayout')?.addEventListener('click', () => {
+        ngajiState.selectedTextKey = null;
+        resetNgajiTextPositions(null);
+        showToast('Posisi & visibilitas semua teks direset');
+      });
+      $$('#ngajiTextVisibilityChips .chip').forEach(ch => {
+        ch.addEventListener('click', () => {
+          const k = ch.dataset.tkey;
+          if (!k || !ngajiState.textLayout[k]) return;
+          if (ngajiState.textLayout[k].visible) deleteNgajiTextByKey(k);
+          else restoreNgajiTextByKey(k);
         });
       });
 
@@ -5810,15 +6343,76 @@
       $('#ngajiInlineToAyah')?.addEventListener('change', syncInlineRangeToQueue);
 
       $('#btnSurahModeSingle')?.addEventListener('click', () => {
+        const curMeta = SURAHS_META.find(s => s[0] === ngajiState.surahNum) || [94, 'Al-Insyirah', 8, 'الشرح'];
+        ngajiState.selectedQueue = [{
+          surahNum: curMeta[0],
+          name: curMeta[1],
+          ar: curMeta[3],
+          totalAyahs: curMeta[2],
+          fromAyah: ngajiState.fromAyah || 1,
+          toAyah: ngajiState.toAyah || curMeta[2]
+        }];
         setMultiSurahMode(false);
+        renderModalSurahList($('#modalSurahSearch')?.value || '');
         updateSelectionSummary();
       });
       $('#btnSurahModeMulti')?.addEventListener('click', () => {
         setMultiSurahMode(true);
+        renderModalSurahList($('#modalSurahSearch')?.value || '');
         updateSelectionSummary();
       });
+      $('#btnNgajiQuick5Preset')?.addEventListener('click', () => {
+        const fivePresets = [
+          [1, 1, 7],
+          [103, 1, 3],
+          [108, 1, 3],
+          [112, 1, 4],
+          [114, 1, 6]
+        ];
+        ngajiState.selectedQueue = fivePresets.map(([sN, fA, tA]) => {
+          const m = SURAHS_META.find(s => s[0] === sN);
+          return { surahNum: m[0], name: m[1], ar: m[3], totalAyahs: m[2], fromAyah: fA, toAyah: tA };
+        });
+        setMultiSurahMode(true);
+        applySurahSelection(1, 1, 7, true);
+        renderModalSurahList($('#modalSurahSearch')?.value || '');
+        showToast('5 slot surat otomatis terisi! Ketuk "Muat & Gabung 5 Surat" untuk memutar.');
+      });
+      for (let i = 0; i < 5; i++) {
+        const rebuildSlotsFromInputs = (changedSlotIdx) => {
+          const extraTail = (ngajiState.selectedQueue || []).slice(5);
+          const firstFive = [];
+          for (let j = 0; j < 5; j++) {
+            const sVal = Number($(`#ngajiSlotSurah${j}`)?.value || 0);
+            if (!sVal) continue;
+            const meta = SURAHS_META.find(s => s[0] === sVal);
+            if (!meta) continue;
+            let fA, tA;
+            if (j === changedSlotIdx && $(`#ngajiSlotSurah${j}`)?.dataset.lastSurah !== String(sVal)) {
+              fA = 1;
+              tA = meta[2] <= 20 ? meta[2] : 15;
+              $(`#ngajiSlotSurah${j}`).dataset.lastSurah = String(sVal);
+            } else {
+              fA = Math.max(1, Math.min(meta[2], Number($(`#ngajiSlotFrom${j}`)?.value) || 1));
+              tA = Math.max(fA, Math.min(meta[2], Number($(`#ngajiSlotTo${j}`)?.value) || (meta[2] <= 20 ? meta[2] : 15)));
+            }
+            firstFive.push({ surahNum: meta[0], name: meta[1], ar: meta[3], totalAyahs: meta[2], fromAyah: fA, toAyah: tA });
+          }
+          ngajiState.selectedQueue = [...firstFive, ...extraTail];
+          renderMultiQueueUI();
+          renderInlineSurahGrid();
+          renderModalSurahList($('#modalSurahSearch')?.value || '');
+          updateSelectionSummary();
+        };
+        $(`#ngajiSlotSurah${i}`)?.addEventListener('change', () => rebuildSlotsFromInputs(i));
+        $(`#ngajiSlotFrom${i}`)?.addEventListener('change', () => rebuildSlotsFromInputs(-1));
+        $(`#ngajiSlotTo${i}`)?.addEventListener('change', () => rebuildSlotsFromInputs(-1));
+      }
       $('#btnNgajiClearQueue')?.addEventListener('click', () => {
         ngajiState.selectedQueue = [];
+        for (let i = 0; i < 5; i++) {
+          if ($(`#ngajiSlotSurah${i}`)) $(`#ngajiSlotSurah${i}`).dataset.lastSurah = '';
+        }
         renderMultiQueueUI();
         renderInlineSurahGrid();
         renderModalSurahList($('#modalSurahSearch')?.value || '');
@@ -5826,7 +6420,7 @@
       });
       $('#btnNgajiLoadQueue')?.addEventListener('click', () => {
         if (!ngajiState.selectedQueue.length) {
-          showToast('Pilih minimal 1 surat di daftar atas terlebih dahulu', 'warn');
+          showToast('Pilih minimal 1 surat di daftar atau 5 slot surat terlebih dahulu', 'warn');
           return;
         }
         loadNgajiQueue(ngajiState.selectedQueue, false);
@@ -6265,8 +6859,9 @@
           })),
           qori: ngajiState.qori,
           pauseSec: ngajiState.pauseSec,
-          title: $('#ngajiTitleInput').value.trim() || "Al-Qur'an Penenang Jiwa",
-          channel: $('#ngajiChannelInput').value.trim() || '',
+          title: ($('#ngajiTitleInput')?.value || '').trim(),
+          channel: ($('#ngajiChannelInput')?.value || '').trim(),
+          textLayout: JSON.parse(JSON.stringify(ngajiState.textLayout || createDefaultNgajiTextLayout())),
           ratio: ngajiState.ratio,
           gradIndex: ngajiState.gradIndex,
           fxType: ngajiState.fxType,
@@ -7132,7 +7727,7 @@
           const top = yCenter - boxH / 2;
 
           if (!isExportingVideo) {
-            animCanvasHitBoxes.push({
+            const hb = {
               id: ov.isDraft ? '__draft__' : ov.id,
               isDraft: ov.isDraft,
               left,
@@ -7141,22 +7736,11 @@
               bottom: top + boxH,
               xPos,
               yCenter
-            });
+            };
             if (ov.isDraft || ov.id === animState.selectedOverlayId) {
-              ctx.shadowBlur = 0;
-              ctx.strokeStyle = 'rgba(52, 211, 153, 0.9)';
-              ctx.lineWidth = 1.6;
-              ctx.setLineDash([5, 4]);
-              ctx.strokeRect(left, top, boxW, boxH);
-              ctx.setLineDash([]);
-              ctx.fillStyle = 'rgba(16, 185, 129, 0.92)';
-              ctx.fillRect(left, Math.max(2, top - 16), 66, 15);
-              ctx.fillStyle = '#04120B';
-              ctx.font = '700 9.5px "Plus Jakarta Sans", sans-serif';
-              ctx.textAlign = 'left';
-              ctx.textBaseline = 'middle';
-              ctx.fillText('✥ Geser', left + 5, Math.max(9.5, top - 8.5));
+              Object.assign(hb, drawCanvasTextSelectionBox(ctx, w, left, top, boxW, boxH));
             }
+            animCanvasHitBoxes.push(hb);
           }
           ctx.restore();
         }
@@ -7445,16 +8029,41 @@
       function updateAnimTextBanner() {
         const banner = $('#animTextDragBanner');
         const btnNew = $('#btnAnimDeselectText');
+        const btnDel = $('#btnAnimDeleteSelectedText');
         if (!banner || !btnNew) return;
         const span = banner.querySelector('span');
+        const hasDraftText = !!(animState.draftOverlay?.text?.trim());
         if (animState.selectedOverlayId) {
-          if (span) span.innerHTML = '✏️ Mengedit teks terpilih · <strong>Geser di layar pakai jari</strong>!';
+          if (span) span.innerHTML = '✏️ Mengedit teks · <strong>Geser pakai jari</strong> atau ketuk <strong>✕ Hapus</strong>!';
           btnNew.classList.remove('hidden');
+          if (btnDel) btnDel.classList.remove('hidden');
           if ($('#btnAnimAddManualText')) $('#btnAnimAddManualText').textContent = '✓ Selesai Edit Teks';
         } else {
-          if (span) span.innerHTML = '☝️ Ketik → langsung tampil di layar &amp; <strong>geser teks pakai jari</strong>!';
+          if (span) span.innerHTML = '☝️ Ketik → langsung tampil di layar, <strong>geser pakai jari</strong> &amp; bisa dihapus!';
           btnNew.classList.add('hidden');
+          if (btnDel) btnDel.classList.toggle('hidden', !hasDraftText);
           if ($('#btnAnimAddManualText')) $('#btnAnimAddManualText').textContent = '+ Simpan Teks ke Layar';
+        }
+      }
+
+      function deleteAnimOverlayOrDraft(idOrDraft) {
+        if (idOrDraft === '__draft__') {
+          animState.draftOverlay.text = '';
+          if ($('#animManualTextInput')) $('#animManualTextInput').value = '';
+          updateFontPreview();
+          updateAnimTextBanner();
+          showToast('Teks pratinjau dihapus');
+          return;
+        }
+        const idx = animState.overlays.findIndex(o => o.id === idOrDraft);
+        if (idx >= 0) {
+          animState.overlays.splice(idx, 1);
+          if (animState.selectedOverlayId === idOrDraft) deselectAnimOverlay();
+          else {
+            updateAnimTextBanner();
+            renderAnimOverlayList();
+          }
+          showToast('Teks dihapus dari layar!');
         }
       }
 
@@ -7521,7 +8130,7 @@
         renderAnimOverlayList();
       }
 
-      // Direct finger & mouse drag positioning for text overlays on #animCanvas
+      // Direct finger & mouse drag positioning + tap-to-delete for text overlays on #animCanvas
       (function setupAnimCanvasTextDrag() {
         const c = $('#animCanvas');
         if (!c) return;
@@ -7544,9 +8153,28 @@
           return null;
         };
         const beginDrag = (clientX, clientY) => {
+          if (isExportingVideo) return false;
           const pt = toCanvasXY(clientX, clientY);
+          const delPad = 14;
+          for (let i = animCanvasHitBoxes.length - 1; i >= 0; i--) {
+            const b = animCanvasHitBoxes[i];
+            if ((b.isDraft || b.id === animState.selectedOverlayId)
+              && typeof b.delLeft === 'number'
+              && pt.x >= b.delLeft - delPad && pt.x <= b.delRight + delPad
+              && pt.y >= b.delTop - delPad && pt.y <= b.delBottom + delPad) {
+              deleteAnimOverlayOrDraft(b.id);
+              return true;
+            }
+          }
           const hit = hitTestText(pt.x, pt.y);
-          if (!hit) return false;
+          if (!hit) {
+            if (animState.selectedOverlayId) {
+              animState.selectedOverlayId = null;
+              updateAnimTextBanner();
+              renderAnimOverlayList();
+            }
+            return false;
+          }
           let target = null;
           if (hit.isDraft) {
             target = animState.draftOverlay;
@@ -7614,6 +8242,10 @@
       $('#animManualSize').addEventListener('input', () => syncAnimDraftFromInputs(false));
       $('#animManualPosSelect').addEventListener('change', () => syncAnimDraftFromInputs(true));
       $('#btnAnimDeselectText')?.addEventListener('click', deselectAnimOverlay);
+      $('#btnAnimDeleteSelectedText')?.addEventListener('click', () => {
+        if (animState.selectedOverlayId) deleteAnimOverlayOrDraft(animState.selectedOverlayId);
+        else if (animState.draftOverlay?.text?.trim()) deleteAnimOverlayOrDraft('__draft__');
+      });
 
       $('#btnAnimAddManualText').addEventListener('click', () => {
         const txt = $('#animManualTextInput').value.trim();
@@ -7739,8 +8371,10 @@
           $('#modalPauseVal').textContent = `${pSec.toFixed(1)} dtk`;
           $('#ngajiInlinePauseSlider').value = String(pSec);
           $('#ngajiInlinePauseVal').textContent = `${pSec.toFixed(1)} dtk`;
-          $('#ngajiTitleInput').value = recipe.title || item.title || "Al-Qur'an Penenang Jiwa";
+          $('#ngajiTitleInput').value = recipe.title !== undefined ? recipe.title : (item.title || "Al-Qur'an Penenang Jiwa");
           $('#ngajiChannelInput').value = recipe.channel || '';
+          ngajiState.textLayout = recipe.textLayout ? JSON.parse(JSON.stringify(recipe.textLayout)) : createDefaultNgajiTextLayout();
+          syncNgajiTextControlsUI();
           if (recipe.bgDataUrl) {
             try {
               const img = await loadImageElement(recipe.bgDataUrl);
