@@ -2912,19 +2912,6 @@
             <div class="text-xs text-muted">Belum ada API Key tersimpan.</div>
           </div>
         </div>
-
-        <div class="card">
-          <div class="section-header">
-            <h3 class="section-title">☁️ Deploy Cloudflare Pages (Siap Pakai)</h3>
-            <span class="credit-badge-pill">CLOUDFLARE READY</span>
-          </div>
-          <p class="text-xs text-muted mb-2">Sudah dikonfigurasi anti-gagal untuk Cloudflare Pages:</p>
-          <div class="text-xs text-muted mb-3" style="background:var(--bg-main); border:1px solid var(--border-subtle); border-radius:10px; padding:9px 11px; line-height:1.55;">
-            <div><strong>• Via GitHub:</strong> Build command <em>kosongkan</em>, Build output directory isi <code style="color:#6EE7B7;">dist</code> (otomatis membawa proxy anti-CORS <code>/api/proxy</code> &amp; <code>_headers</code>).</div>
-            <div style="margin-top:4px;"><strong>• Via Upload Langsung:</strong> Unduh <code>index.html</code> di bawah, lalu unggah di Cloudflare Pages &rarr; Create &rarr; Upload assets.</div>
-          </div>
-          <button type="button" class="btn btn-block" id="btnExportSelfHtml">⬇️ Unduh File index.html Lengkap</button>
-        </div>
       </section>
     </main>
 
@@ -8634,45 +8621,6 @@
         savedKeys = [];
         persistKeys();
         showToast('Semua API Key dihapus');
-      });
-
-      $('#btnExportSelfHtml').addEventListener('click', async () => {
-        let htmlContent = '';
-        try {
-          if (typeof location !== 'undefined' && (location.protocol === 'https:' || location.protocol === 'http:')) {
-            const resp = await fetch(location.href.split('#')[0], { cache: 'no-store' });
-            if (resp.ok) {
-              const txt = await resp.text();
-              if (txt && txt.includes('<!DOCTYPE html>') && txt.includes('Mesin YT Kangbas')) {
-                htmlContent = txt;
-              }
-            }
-          }
-        } catch {}
-
-        if (!htmlContent) {
-          const clone = document.documentElement.cloneNode(true);
-          clone.querySelector('#kangbasExtraFonts')?.remove();
-          const toastEl = clone.querySelector('#toast');
-          if (toastEl) { toastEl.className = 'toast'; toastEl.textContent = ''; }
-          clone.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
-          clone.querySelectorAll('.tab-section').forEach(t => t.classList.toggle('hidden', t.id !== 'tab-ngaji'));
-          clone.querySelectorAll('.tab-section').forEach(t => t.classList.toggle('active', t.id === 'tab-ngaji'));
-          clone.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 'ngaji'));
-          const keysList = clone.querySelector('#settingsKeysList');
-          if (keysList) keysList.innerHTML = '<div class="text-xs text-muted">Belum ada API Key tersimpan.</div>';
-          const ta = clone.querySelector('#settingsKeysTextarea');
-          if (ta) { ta.value = ''; ta.textContent = ''; }
-          ['#ngajiInlineSurahGrid', '#ngajiInlineQoriGrid', '#qoriChoiceChips', '#modalSurahList'].forEach(sel => {
-            const el = clone.querySelector(sel);
-            if (el) el.innerHTML = '';
-          });
-          htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
-        }
-
-        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-        triggerDownloadBlob(blob, 'index.html');
-        showToast('File index.html bersih siap diunggah ke Cloudflare Pages!');
       });
 
       /* ===========================================================
