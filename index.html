@@ -339,6 +339,22 @@
       color: #FCD34D;
     }
 
+    .btn-cyan {
+      background: linear-gradient(135deg, #22D3EE 0%, #0EA5E9 100%);
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #031520;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+    }
+    .btn-cyan:hover { filter: brightness(1.07); }
+
+    .btn-yt-upload {
+      background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
+      border-color: rgba(34, 197, 94, 0.65);
+      color: #03180B;
+      box-shadow: 0 4px 16px rgba(34, 197, 94, 0.26);
+    }
+    .btn-yt-upload:hover { filter: brightness(1.07); }
+
     .btn-sm {
       min-height: 34px;
       padding: 6px 11px;
@@ -358,6 +374,75 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
+    }
+    .seg-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    /* Kirim Toggle Switch & Progress */
+    .kirim-switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      margin-bottom: 10px;
+    }
+    .kirim-switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 27px;
+      flex-shrink: 0;
+    }
+    .kirim-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .kirim-switch-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #1C2029;
+      border: 1px solid var(--border-strong);
+      border-radius: 99px;
+      transition: 0.2s ease;
+    }
+    .kirim-switch-slider::before {
+      content: "";
+      position: absolute;
+      height: 21px;
+      width: 21px;
+      left: 2px;
+      top: 2px;
+      background: #F4F4F5;
+      border-radius: 50%;
+      transition: 0.2s ease;
+    }
+    .kirim-switch input:checked + .kirim-switch-slider {
+      background: #10B981;
+      border-color: #34D399;
+    }
+    .kirim-switch input:checked + .kirim-switch-slider::before {
+      transform: translateX(21px);
+      background: #041B11;
+    }
+    .kirim-progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+    .kirim-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22D3EE, #22C55E);
+      transition: width 0.2s ease;
     }
 
     .seg-btn {
@@ -944,7 +1029,7 @@
       -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--border-subtle);
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       z-index: 50;
     }
 
@@ -2231,21 +2316,55 @@
 
           <!-- Panel 3: Efek & Partikel -->
           <div id="ngaji-panel-efek" class="ngaji-panel hidden">
-            <div class="field-label"><span>Partikel Islami di Video Ngaji</span></div>
-            <div class="chip-wrap mb-3" id="ngajiParticleChips">
-              <button type="button" class="chip active" data-fx="stars">✨ Bintang Cahaya</button>
-              <button type="button" class="chip" data-fx="crescent">🌙 Bulan Sabit</button>
-              <button type="button" class="chip" data-fx="dove">🕊️ Merpati</button>
-              <button type="button" class="chip" data-fx="petal">🌸 Kelopak</button>
-              <button type="button" class="chip" data-fx="orb">💫 Embun Emas</button>
-              <button type="button" class="chip" data-fx="none">🚫 Tanpa Partikel</button>
+            <div class="section-header" style="margin-bottom:6px;">
+              <span class="section-title" style="font-size:13px;">✨ Efek Suasana &amp; Partikel (<span id="ngajiActiveFxCount">1</span> aktif · 26 efek ↔)</span>
+              <button type="button" class="btn btn-sm btn-danger" id="btnNgajiClearFx" style="min-height:26px; padding:2px 9px; font-size:11px;">Kosongkan</button>
             </div>
-            <div class="field-label"><span>Kepadatan Partikel</span></div>
-            <div class="seg-grid-3" id="ngajiFxDensityGroup">
-              <button type="button" class="seg-btn" data-density="low">Sedikit</button>
-              <button type="button" class="seg-btn active" data-density="med">Sedang</button>
-              <button type="button" class="seg-btn" data-density="high">Ramai</button>
+            <div class="chip-wrap mb-2" id="ngajiFxCatChips">
+              <button type="button" class="chip active" data-fxcat="all">Semua (26)</button>
+              <button type="button" class="chip" data-fxcat="cuaca">🌧️ Cuaca &amp; Alam (11)</button>
+              <button type="button" class="chip" data-fxcat="cahaya">✨ Cahaya &amp; Langit (9)</button>
+              <button type="button" class="chip" data-fxcat="islami">🕌 Islami &amp; Hangat (6)</button>
             </div>
+            <div class="particle-grid mb-2" id="ngajiParticleGrid"></div>
+
+            <div class="field-label" style="margin-top:6px;"><span>Kombinasi Cepat (1 Ketuk)</span></div>
+            <div class="chip-wrap mb-3" id="ngajiFxComboPresets">
+              <button type="button" class="chip" data-combo="rain,fog,ripple">🌧️ Hujan Syahdu</button>
+              <button type="button" class="chip" data-combo="rain,storm,fog">⛈️ Hujan &amp; Petir</button>
+              <button type="button" class="chip" data-combo="drizzle,ripple,leaf">☔ Gerimis Tenang</button>
+              <button type="button" class="chip" data-combo="snow,aurora,stars">❄️ Salju Malam</button>
+              <button type="button" class="chip" data-combo="crescent,lantern,fireflies">🌙 Malam Ramadhan</button>
+              <button type="button" class="chip" data-combo="rays,dust,dove">☀️ Sinar Ilahi</button>
+              <button type="button" class="chip" data-combo="sakura,butterfly,bokeh">🌸 Taman Damai</button>
+              <button type="button" class="chip" data-combo="meteor,stars,aurora">🌠 Langit Bintang</button>
+              <button type="button" class="chip" data-combo="embers,bokeh,vignette">🔥 Hangat Senja</button>
+            </div>
+
+            <div class="seg-grid-2 mb-2">
+              <div>
+                <div class="field-label"><span>Kepadatan</span></div>
+                <div class="seg-grid-3" id="ngajiFxDensityGroup">
+                  <button type="button" class="seg-btn" data-density="low">Sedikit</button>
+                  <button type="button" class="seg-btn active" data-density="med">Sedang</button>
+                  <button type="button" class="seg-btn" data-density="high">Ramai</button>
+                </div>
+              </div>
+              <div>
+                <div class="field-label"><span>Kecepatan</span></div>
+                <div class="seg-grid-3" id="ngajiFxSpeedGroup">
+                  <button type="button" class="seg-btn" data-fxspeed="slow">Pelan</button>
+                  <button type="button" class="seg-btn active" data-fxspeed="normal">Normal</button>
+                  <button type="button" class="seg-btn" data-fxspeed="fast">Cepat</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-label">
+              <span>Intensitas / Opasitas Efek</span>
+              <span class="text-emerald" id="ngajiFxOpacityVal">85%</span>
+            </div>
+            <input type="range" class="range-slider" id="ngajiFxOpacitySlider" min="25" max="100" step="5" value="85" />
           </div>
 
           <!-- Panel 4: Teks, Judul & Font Arab -->
@@ -2851,6 +2970,116 @@
       </section>
 
       <!-- ========================================================= -->
+      <!-- TAB KIRIM: DETAIL VIDEO YOUTUBE & UPLOAD / SHARE LANGSUNG -->
+      <!-- ========================================================= -->
+      <section id="tab-kirim" class="tab-pane">
+        <div class="card">
+          <div class="section-header" style="margin-bottom:12px;">
+            <h2 class="section-title">Detail Video YouTube</h2>
+            <span class="credit-badge-pill" id="kirimVideoSizePill">Belum ada video</span>
+          </div>
+
+          <button type="button" class="btn btn-cyan btn-block mb-3" id="btnKirimGeminiAuto">
+            ✨ Isi Otomatis Gemini (Judul, Deskripsi &amp; Tag SEO)
+          </button>
+
+          <div class="field-label">
+            <span>Sumber Video</span>
+            <button type="button" class="btn btn-sm" id="btnKirimPickLocalVideo" style="min-height:24px; padding:2px 8px; font-size:10.5px;">📂 Pilih File MP4</button>
+          </div>
+          <select class="select mb-3" id="kirimVideoSourceSelect" aria-label="Pilih Sumber Video"></select>
+          <input type="file" id="kirimLocalVideoInput" accept="video/*,.mp4,.webm,.mkv,.mov" class="hidden" />
+
+          <div class="field-label">
+            <span>Judul Video</span>
+            <span class="mono" id="kirimTitleCount" style="font-size:11px; color:var(--text-muted); text-transform:none;">0/100</span>
+          </div>
+          <input type="text" class="input mb-3" id="kirimTitleInput" maxlength="100" placeholder="Tulis judul video YouTube Anda..." />
+
+          <div class="field-label"><span>Deskripsi Video</span></div>
+          <textarea class="textarea mb-3" id="kirimDescInput" style="min-height:96px;" placeholder="Tulis deskripsi video, arti ayat/lirik, dan ajakan subscribe..."></textarea>
+
+          <div class="field-label" style="margin-bottom:4px;"><span>Thumbnail Video (Opsional)</span></div>
+          <div class="text-xs text-muted mb-1" style="font-size:11.5px; font-weight:600;">Teks pada Thumbnail Otomatis</div>
+          <input type="text" class="input mb-2" id="kirimThumbTextInput" placeholder="Kosongkan agar diambil otomatis dari judul video..." />
+
+          <button type="button" class="btn btn-cyan btn-block mb-2" id="btnKirimAutoThumb">
+            🪄 Buat Thumbnail Otomatis
+          </button>
+
+          <div class="seg-grid-2 mb-3">
+            <button type="button" class="btn btn-sm" id="btnKirimPickThumb" style="min-height:40px;">🖼️ Pilih dari Galeri</button>
+            <select class="select" id="kirimSceneThumbSelect" aria-label="Ambil Thumbnail dari Adegan" style="min-height:40px; padding:6px 10px; font-size:12px;">
+              <option value="">Ambil dari Adegan...</option>
+              <option value="ngaji_canvas">🎨 Kanvas Ngaji Saat Ini</option>
+              <option value="anim_canvas">🎞️ Kanvas Animasi Saat Ini</option>
+              <option value="video_start">🎬 Frame Awal Video</option>
+              <option value="video_mid">🎬 Frame Tengah Video</option>
+            </select>
+          </div>
+          <input type="file" id="kirimThumbFileInput" accept="image/*" class="hidden" />
+
+          <div id="kirimThumbPreviewWrap" class="hidden mb-3" style="background:var(--bg-main); border:1px solid var(--border-subtle); border-radius:12px; padding:8px;">
+            <img id="kirimThumbPreviewImg" alt="Pratinjau Thumbnail YouTube" style="width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:8px; display:block; margin-bottom:7px; background:#000;" />
+            <div class="seg-grid-2">
+              <button type="button" class="btn btn-sm" id="btnKirimDownloadThumb">⬇️ Simpan Thumbnail</button>
+              <button type="button" class="btn btn-danger btn-sm" id="btnKirimRemoveThumb">🗑️ Hapus Thumbnail</button>
+            </div>
+          </div>
+
+          <div class="field-label"><span>Tag (pisahkan dengan koma)</span></div>
+          <input type="text" class="input mb-3" id="kirimTagsInput" placeholder="murottal, alquran, penenang jiwa, video" />
+
+          <div class="field-label"><span>Visibilitas</span></div>
+          <select class="select mb-3" id="kirimVisibilitySelect">
+            <option value="public" selected>Publik</option>
+            <option value="unlisted">Tidak Publik (Unlisted)</option>
+            <option value="private">Pribadi (Private)</option>
+          </select>
+
+          <div class="field-label"><span>Kategori</span></div>
+          <select class="select mb-3" id="kirimCategorySelect">
+            <option value="22" selected>Orang &amp; Blog</option>
+            <option value="27">Pendidikan</option>
+            <option value="10">Musik</option>
+            <option value="24">Hiburan</option>
+            <option value="1">Film &amp; Animasi</option>
+            <option value="25">Berita &amp; Politik</option>
+            <option value="26">Gaya &amp; Cara</option>
+          </select>
+
+          <div class="kirim-switch-row">
+            <span style="font-size:13px; font-weight:700; color:var(--text-primary);">Video dibuat untuk anak-anak</span>
+            <label class="kirim-switch" aria-label="Video dibuat untuk anak-anak">
+              <input type="checkbox" id="kirimMadeForKidsToggle" />
+              <span class="kirim-switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="field-label"><span>Konten yang Diubah / Video AI</span></div>
+          <div class="seg-grid-2 mb-3" id="kirimAiContentGroup">
+            <button type="button" class="seg-btn" data-aicontent="yes">Ya</button>
+            <button type="button" class="seg-btn active" data-aicontent="no">Tidak</button>
+          </div>
+
+          <div id="kirimProgressWrap" class="hidden mb-3" style="background:var(--bg-main); border:1px solid var(--border-subtle); border-radius:11px; padding:10px 12px;">
+            <div class="kirim-progress-track">
+              <div class="kirim-progress-fill" id="kirimProgressBar"></div>
+            </div>
+            <div class="text-xs" id="kirimStatusText" style="color:#D1FAE5;">Menyiapkan upload...</div>
+            <a id="kirimResultLink" class="hidden text-xs" href="#" style="color:#38BDF8; font-weight:700; display:inline-block; margin-top:5px;"></a>
+          </div>
+
+          <button type="button" class="btn btn-yt-upload btn-block mb-2" id="btnKirimUploadYoutube" style="min-height:48px; font-size:14px;">
+            ☁️ Upload Otomatis ke YouTube
+          </button>
+          <button type="button" class="btn btn-block" id="btnKirimViaYoutubeApp" style="min-height:46px; font-size:13.5px;">
+            🔄 Kirim via Aplikasi YouTube
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
       <!-- TAB E: PENGATURAN API KEY & SISTEM KREDIT -->
       <!-- ========================================================= -->
       <section id="tab-pengaturan" class="tab-pane">
@@ -2950,7 +3179,7 @@
       </div>
     </div>
 
-    <!-- ULTRA-THIN FIXED BOTTOM NAVIGATION BAR (6 MENU) -->
+    <!-- ULTRA-THIN FIXED BOTTOM NAVIGATION BAR (7 MENU) -->
     <nav class="bottom-nav" aria-label="Navigasi Utama">
       <button type="button" class="nav-item active" data-tab="ngaji">
         <div class="nav-icon-wrap">
@@ -2981,6 +3210,12 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
         </div>
         <span>Galeri</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="kirim">
+        <div class="nav-icon-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </div>
+        <span>Kirim</span>
       </button>
       <button type="button" class="nav-item" data-tab="pengaturan">
         <div class="nav-icon-wrap">
@@ -3846,6 +4081,7 @@
         }
         if (tabName === 'library') renderLibraryUI();
         if (tabName === 'galeri') renderGallery();
+        if (tabName === 'kirim' && typeof refreshKirimVideoSources === 'function') refreshKirimVideoSources();
         if (tabName === 'animasi') {
           ensureAnimReady();
           fitCanvasDisplaySize($('#animCanvas'));
@@ -3969,14 +4205,42 @@
         ['#260C14', '#0D0D10']
       ];
 
-      const NGAJI_FX_ICONS = {
-        stars: ['✨', '✦', '⭐', '🌟'],
-        crescent: ['🌙', '✨', '⭐', '🕌'],
-        dove: ['🕊️', '✨', '🤍'],
-        petal: ['🌸', '🪷', '✨'],
-        orb: ['💫', '✨', '🔸'],
-        none: []
-      };
+      const NGAJI_FX_CATALOG = [
+        // Cuaca & Alam (11)
+        { id: 'rain',      emoji: '🌧️', label: 'Hujan',      cat: 'cuaca',  kind: 'proc' },
+        { id: 'drizzle',   emoji: '☔', label: 'Gerimis',    cat: 'cuaca',  kind: 'proc' },
+        { id: 'storm',     emoji: '⚡', label: 'Petir',      cat: 'cuaca',  kind: 'proc' },
+        { id: 'ripple',    emoji: '💧', label: 'Riak Air',   cat: 'cuaca',  kind: 'proc' },
+        { id: 'snow',      emoji: '❄️', label: 'Salju',      cat: 'cuaca',  kind: 'proc' },
+        { id: 'fog',       emoji: '🌫️', label: 'Kabut',      cat: 'cuaca',  kind: 'proc' },
+        { id: 'sakura',    emoji: '🌸', label: 'Sakura',     cat: 'cuaca',  kind: 'sprite', motion: 'fall', icons: ['🌸', '🪷', '🌺'] },
+        { id: 'autumn',    emoji: '🍂', label: 'Daun Gugur', cat: 'cuaca',  kind: 'sprite', motion: 'fall', icons: ['🍂', '🍁', '🍃'] },
+        { id: 'leaf',      emoji: '🍃', label: 'Angin Daun', cat: 'cuaca',  kind: 'sprite', motion: 'wind', icons: ['🍃', '🌿', '🌱'] },
+        { id: 'butterfly', emoji: '🦋', label: 'Kupu-Kupu',  cat: 'cuaca',  kind: 'sprite', motion: 'float', icons: ['🦋', '✨', '🌸'] },
+        { id: 'bubbles',   emoji: '🫧', label: 'Gelembung',  cat: 'cuaca',  kind: 'proc' },
+        // Cahaya & Langit (9)
+        { id: 'stars',     emoji: '✨', label: 'Bintang',    cat: 'cahaya', kind: 'sprite', motion: 'float', icons: ['✨', '✦', '⭐', '🌟'] },
+        { id: 'fireflies', emoji: '🌟', label: 'Kunang²',    cat: 'cahaya', kind: 'proc' },
+        { id: 'aurora',    emoji: '🌌', label: 'Aurora',     cat: 'cahaya', kind: 'proc' },
+        { id: 'rays',      emoji: '☀️', label: 'Sinar Ilahi',cat: 'cahaya', kind: 'proc' },
+        { id: 'bokeh',     emoji: '🔵', label: 'Bokeh',      cat: 'cahaya', kind: 'proc' },
+        { id: 'meteor',    emoji: '🌠', label: 'Bintang Jatuh',cat:'cahaya', kind: 'proc' },
+        { id: 'dust',      emoji: '🔆', label: 'Debu Cahaya',cat: 'cahaya', kind: 'proc' },
+        { id: 'orb',       emoji: '💫', label: 'Embun Emas', cat: 'cahaya', kind: 'sprite', motion: 'float', icons: ['💫', '✨', '🔸'] },
+        { id: 'vignette',  emoji: '🎞️', label: 'Sinematik',  cat: 'cahaya', kind: 'proc' },
+        // Islami & Hangat (6)
+        { id: 'crescent',  emoji: '🌙', label: 'Bulan',      cat: 'islami', kind: 'sprite', motion: 'float', icons: ['🌙', '✨', '⭐', '🕌'] },
+        { id: 'lantern',   emoji: '🏮', label: 'Lentera',    cat: 'islami', kind: 'sprite', motion: 'float', icons: ['🏮', '✨', '🌟'] },
+        { id: 'dove',      emoji: '🕊️', label: 'Merpati',    cat: 'islami', kind: 'sprite', motion: 'wind',  icons: ['🕊️', '✨', '🤍'] },
+        { id: 'tasbih',    emoji: '📿', label: 'Tasbih',     cat: 'islami', kind: 'sprite', motion: 'float', icons: ['📿', '🤲', '✨', '🕌'] },
+        { id: 'embers',    emoji: '🔥', label: 'Bara Api',   cat: 'islami', kind: 'proc' },
+        { id: 'heart',     emoji: '🤍', label: 'Hati Suci',  cat: 'islami', kind: 'sprite', motion: 'float', icons: ['🤍', '💚', '✨'] }
+      ];
+      const NGAJI_FX_ICONS = Object.fromEntries(
+        NGAJI_FX_CATALOG.filter(f => f.icons).map(f => [f.id, f.icons])
+      );
+      NGAJI_FX_ICONS.petal = ['🌸', '🪷', '✨'];
+      NGAJI_FX_ICONS.none = [];
 
       const ngajiState = {
         bgImage: null,
@@ -3995,7 +4259,13 @@
         arabicFont: 'Amiri',
         arabicScale: 100,
         fxType: 'stars',
+        fxEffects: ['stars'],
         fxDensity: 'med',
+        fxSpeed: 'normal',
+        fxOpacity: 0.85,
+        fxCat: 'all',
+        fxPreviewRafId: null,
+        fxPreviewUntil: 0,
         transition: 'fade',
         showEq: true,
         volume: 1.0,
@@ -4030,14 +4300,16 @@
         lastDrawMs: 0,
         lastTick: 0,
         rafId: null,
-        particles: Array.from({ length: 42 }, () => ({
+        particles: Array.from({ length: 72 }, () => ({
           x: Math.random(),
           y: Math.random(),
-          vx: (Math.random() - 0.5) * 0.014,
-          vy: -0.012 - Math.random() * 0.02,
-          r: 10 + Math.random() * 10,
+          vx: (Math.random() - 0.5) * 0.016,
+          vy: -0.012 - Math.random() * 0.022,
+          r: 10 + Math.random() * 11,
           phase: Math.random() * Math.PI * 2,
-          idx: Math.floor(Math.random() * 10)
+          idx: Math.floor(Math.random() * 12),
+          seed2: Math.random(),
+          seed3: Math.random()
         }))
       };
       ngajiState.audioEl.preload = 'auto';
@@ -4437,6 +4709,9 @@
       function switchNgajiPanel(panelName) {
         $$('#ngajiToolbar .ngaji-tool-btn').forEach(b => b.classList.toggle('active', b.dataset.ngajipanel === panelName));
         $$('.ngaji-panel').forEach(p => p.classList.toggle('hidden', p.id !== `ngaji-panel-${panelName}`));
+        if (panelName === 'efek' && typeof startNgajiIdleFxPreview === 'function') {
+          startNgajiIdleFxPreview(false);
+        }
       }
       $$('#ngajiToolbar .ngaji-tool-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -4682,6 +4957,415 @@
         return spr;
       }
 
+      function getActiveNgajiEffects() {
+        if (Array.isArray(ngajiState.fxEffects)) return ngajiState.fxEffects;
+        if (ngajiState.fxType && ngajiState.fxType !== 'none') return [ngajiState.fxType];
+        return [];
+      }
+
+      function drawNgajiEffects(ctx, w, h, nowMs) {
+        const activeList = getActiveNgajiEffects();
+        if (!activeList.length) return;
+
+        const dScale = ngajiState.fxDensity === 'low' ? 0.5 : ngajiState.fxDensity === 'high' ? 1.55 : 1.0;
+        const speedMul = ngajiState.fxSpeed === 'slow' ? 0.5 : ngajiState.fxSpeed === 'fast' ? 1.65 : 1.0;
+        const opMul = Math.max(0.2, Math.min(1.0, ngajiState.fxOpacity ?? 0.85));
+        const t = nowMs * 0.001 * speedMul;
+        const parts = ngajiState.particles;
+        const has = (id) => activeList.includes(id);
+
+        ctx.save();
+
+        // 1. Aurora Langit (flowing northern light curtains)
+        if (has('aurora')) {
+          const bands = [
+            { y0: h * 0.14, amp: h * 0.045, col1: 'rgba(16, 185, 129, 0)', col2: `rgba(52, 211, 153, ${0.26 * opMul})`, col3: 'rgba(56, 189, 248, 0)', spd: 0.55, ph: 0 },
+            { y0: h * 0.22, amp: h * 0.055, col1: 'rgba(139, 92, 246, 0)', col2: `rgba(167, 139, 250, ${0.20 * opMul})`, col3: 'rgba(16, 185, 129, 0)', spd: 0.42, ph: 1.9 }
+          ];
+          bands.forEach(b => {
+            const bandH = h * 0.22;
+            const g = ctx.createLinearGradient(0, b.y0 - bandH * 0.6, 0, b.y0 + bandH * 0.7);
+            g.addColorStop(0, b.col1);
+            g.addColorStop(0.5, b.col2);
+            g.addColorStop(1, b.col3);
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.moveTo(0, b.y0 + bandH * 0.7);
+            const steps = 10;
+            for (let s = 0; s <= steps; s++) {
+              const px = (s / steps) * w;
+              const py = b.y0 + Math.sin(t * b.spd + s * 0.65 + b.ph) * b.amp;
+              ctx.lineTo(px, py);
+            }
+            ctx.lineTo(w, b.y0 + bandH * 0.7);
+            ctx.closePath();
+            ctx.fill();
+          });
+        }
+
+        // 2. Sinar Ilahi (Volumetric diagonal light rays)
+        if (has('rays')) {
+          const rayCount = 5;
+          const srcX = w * 0.22;
+          for (let i = 0; i < rayCount; i++) {
+            const pulse = 0.45 + 0.55 * Math.sin(t * 0.65 + i * 1.25);
+            const alpha = (0.09 + 0.08 * pulse) * opMul;
+            const spread = (i - 1.5) * (w * 0.22) + Math.sin(t * 0.35 + i) * (w * 0.03);
+            const topW = w * 0.05;
+            const botW = w * 0.24;
+            const g = ctx.createLinearGradient(srcX, 0, srcX + spread + w * 0.35, h * 0.88);
+            g.addColorStop(0, `rgba(254, 240, 138, ${alpha})`);
+            g.addColorStop(0.55, `rgba(253, 224, 71, ${alpha * 0.45})`);
+            g.addColorStop(1, 'rgba(253, 224, 71, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.moveTo(srcX + i * 18 - topW * 0.5, -10);
+            ctx.lineTo(srcX + i * 18 + topW * 0.5, -10);
+            ctx.lineTo(srcX + spread + w * 0.45 + botW * 0.5, h * 0.92);
+            ctx.lineTo(srcX + spread + w * 0.45 - botW * 0.5, h * 0.92);
+            ctx.closePath();
+            ctx.fill();
+          }
+        }
+
+        // 3. Kabut Syahdu (Drifting radial mist puffs)
+        if (has('fog')) {
+          const fogCount = Math.min(10, Math.max(4, Math.round(6 * dScale)));
+          for (let i = 0; i < fogCount; i++) {
+            const p = parts[(i * 3) % parts.length];
+            const fx = (((p.x + t * (0.018 + p.seed2 * 0.016)) % 1.5) - 0.25) * w;
+            const fy = (0.35 + p.seed3 * 0.58) * h + Math.sin(t * 0.4 + p.phase) * (h * 0.02);
+            const rad = w * (0.34 + p.seed2 * 0.24);
+            const fg = ctx.createRadialGradient(fx, fy, rad * 0.08, fx, fy, rad);
+            const fa = (0.14 + 0.07 * Math.sin(t * 0.5 + p.phase)) * opMul;
+            fg.addColorStop(0, `rgba(226, 232, 240, ${fa})`);
+            fg.addColorStop(0.55, `rgba(203, 213, 225, ${fa * 0.45})`);
+            fg.addColorStop(1, 'rgba(203, 213, 225, 0)');
+            ctx.fillStyle = fg;
+            ctx.beginPath();
+            ctx.ellipse(fx, fy, rad, rad * 0.48, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // 4. Bokeh Hangat (Large out-of-focus luminous discs)
+        if (has('bokeh')) {
+          const bCount = Math.min(24, Math.round(14 * dScale));
+          const colors = ['253, 224, 71', '52, 211, 153', '255, 255, 255', '251, 191, 36'];
+          for (let i = 0; i < bCount; i++) {
+            const p = parts[i % parts.length];
+            const bx = ((p.x + t * 0.015 * (p.seed3 - 0.5) + Math.sin(t * 0.45 + p.phase) * 0.03) % 1 + 1) % 1 * w;
+            const by = ((p.y - t * (0.014 + p.seed2 * 0.014)) % 1 + 1) % 1 * h;
+            const rad = (16 + p.seed2 * 28) * (w / 540);
+            const alpha = (0.11 + 0.14 * (0.5 + 0.5 * Math.sin(t * 0.9 + p.phase))) * opMul;
+            const rgb = colors[i % colors.length];
+            const bg = ctx.createRadialGradient(bx, by, rad * 0.15, bx, by, rad);
+            bg.addColorStop(0, `rgba(${rgb}, ${alpha * 0.65})`);
+            bg.addColorStop(0.75, `rgba(${rgb}, ${alpha})`);
+            bg.addColorStop(1, `rgba(${rgb}, 0)`);
+            ctx.fillStyle = bg;
+            ctx.beginPath();
+            ctx.arc(bx, by, rad, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // 5. Hujan Deras (Slanted glowing streaks + ground splash ripples)
+        if (has('rain')) {
+          const rCount = Math.min(parts.length, Math.round(48 * dScale));
+          const scaleW = w / 540;
+          ctx.lineCap = 'round';
+          for (let i = 0; i < rCount; i++) {
+            const p = parts[i];
+            const fall = 0.72 + p.seed2 * 0.42;
+            const ry = ((p.y + t * fall) % 1.12) - 0.06;
+            const rx = ((p.x - t * fall * 0.16) % 1.12 + 1.12) % 1.12 - 0.06;
+            const len = (18 + p.seed3 * 22) * scaleW;
+            const x1 = rx * w;
+            const y1 = ry * h;
+            const x0 = x1 + len * 0.16;
+            const y0 = y1 - len;
+            const alpha = (0.34 + p.seed2 * 0.36) * opMul;
+            ctx.strokeStyle = `rgba(186, 230, 253, ${alpha})`;
+            ctx.lineWidth = (1.1 + p.seed3 * 1.1) * scaleW;
+            ctx.beginPath();
+            ctx.moveTo(x0, y0);
+            ctx.lineTo(x1, y1);
+            ctx.stroke();
+
+            if (i % 4 === 0) {
+              const sProg = (t * (1.2 + p.seed2 * 0.4) + p.phase) % 1;
+              const cyc = Math.floor(t * (1.2 + p.seed2 * 0.4) + p.phase);
+              const sx = (((p.x * 97 + cyc * 31) % 88) + 6) / 100 * w;
+              const sy = (0.78 + (((p.y * 53 + cyc * 19) % 18) / 100)) * h;
+              const sRad = (3 + sProg * 14) * scaleW;
+              ctx.strokeStyle = `rgba(224, 242, 254, ${(1 - sProg) * 0.42 * opMul})`;
+              ctx.lineWidth = 1.0 * scaleW;
+              ctx.beginPath();
+              ctx.ellipse(sx, sy, sRad, sRad * 0.32, 0, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // 6. Gerimis Rintik (Fine gentle rain + water droplets)
+        if (has('drizzle')) {
+          const dCount = Math.min(parts.length, Math.round(30 * dScale));
+          const scaleW = w / 540;
+          ctx.lineCap = 'round';
+          for (let i = 0; i < dCount; i++) {
+            const p = parts[(i + 7) % parts.length];
+            const fall = 0.32 + p.seed2 * 0.22;
+            const ry = ((p.y + t * fall) % 1.1) - 0.05;
+            const rx = ((p.x - t * fall * 0.1) % 1.1 + 1.1) % 1.1 - 0.05;
+            const len = (10 + p.seed3 * 10) * scaleW;
+            const x1 = rx * w, y1 = ry * h;
+            ctx.strokeStyle = `rgba(147, 197, 253, ${(0.28 + p.seed2 * 0.3) * opMul})`;
+            ctx.lineWidth = 1.0 * scaleW;
+            ctx.beginPath();
+            ctx.moveTo(x1 + len * 0.1, y1 - len);
+            ctx.lineTo(x1, y1);
+            ctx.stroke();
+          }
+        }
+
+        // 7. Riak Air Tenang (Concentric water ripples)
+        if (has('ripple')) {
+          const rpCount = Math.min(14, Math.max(4, Math.round(9 * dScale)));
+          const scaleW = w / 540;
+          for (let i = 0; i < rpCount; i++) {
+            const p = parts[i % parts.length];
+            const rate = 0.26 + p.seed2 * 0.14;
+            const prog = (t * rate + p.phase) % 1;
+            const cyc = Math.floor(t * rate + p.phase);
+            const rx = (0.12 + (((Math.sin(i * 12.9898 + cyc * 78.233) * 43758.5453) % 1 + 1) % 1) * 0.76) * w;
+            const ry = (0.18 + (((Math.sin(i * 45.164 + cyc * 19.73) * 23421.631) % 1 + 1) % 1) * 0.68) * h;
+            const maxR = (26 + p.seed3 * 22) * scaleW;
+            const curR = 4 * scaleW + prog * maxR;
+            const fade = (1 - prog) * 0.45 * opMul;
+            ctx.strokeStyle = `rgba(125, 211, 252, ${fade})`;
+            ctx.lineWidth = 1.4 * scaleW;
+            ctx.beginPath();
+            ctx.ellipse(rx, ry, curR, curR * 0.46, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            if (prog > 0.22) {
+              const curR2 = (prog - 0.22) * maxR;
+              ctx.strokeStyle = `rgba(186, 230, 253, ${(1 - prog) * 0.28 * opMul})`;
+              ctx.lineWidth = 1.0 * scaleW;
+              ctx.beginPath();
+              ctx.ellipse(rx, ry, curR2, curR2 * 0.46, 0, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // 8. Salju Turun (Soft glowing snowflakes)
+        if (has('snow')) {
+          const sCount = Math.min(parts.length, Math.round(38 * dScale));
+          const scaleW = w / 540;
+          for (let i = 0; i < sCount; i++) {
+            const p = parts[i];
+            const py = ((p.y + t * (0.10 + p.seed2 * 0.09)) % 1.08) - 0.04;
+            const px = ((p.x + t * 0.022 * (p.seed3 - 0.5) + Math.sin(t * 1.15 + p.phase) * 0.032) % 1 + 1) % 1;
+            const sx = px * w, sy = py * h;
+            const rad = (2.6 + p.seed3 * 5.2) * scaleW;
+            const alpha = (0.48 + 0.42 * (0.5 + 0.5 * Math.sin(t + p.phase))) * opMul;
+            const sg = ctx.createRadialGradient(sx, sy, 0.5, sx, sy, rad);
+            sg.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
+            sg.addColorStop(0.55, `rgba(224, 242, 254, ${alpha * 0.55})`);
+            sg.addColorStop(1, 'rgba(224, 242, 254, 0)');
+            ctx.fillStyle = sg;
+            ctx.beginPath();
+            ctx.arc(sx, sy, rad, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // 9. Kunang-Kunang (Warm bioluminescent pulsing fireflies)
+        if (has('fireflies')) {
+          const fCount = Math.min(parts.length, Math.round(24 * dScale));
+          const scaleW = w / 540;
+          for (let i = 0; i < fCount; i++) {
+            const p = parts[i];
+            const fx = ((p.x + Math.sin(t * 0.45 + p.phase) * 0.08 + t * 0.01 * (p.seed2 - 0.5)) % 1 + 1) % 1 * w;
+            const fy = ((p.y + Math.cos(t * 0.52 + p.phase * 1.3) * 0.07 - t * 0.012) % 1 + 1) % 1 * h;
+            const glow = Math.pow(0.5 + 0.5 * Math.sin(t * 2.1 + p.phase * 2.3), 1.6);
+            const rad = (6 + p.seed3 * 9) * scaleW * (0.7 + 0.5 * glow);
+            const alpha = (0.15 + 0.8 * glow) * opMul;
+            const fg = ctx.createRadialGradient(fx, fy, 0.5, fx, fy, rad);
+            fg.addColorStop(0, `rgba(254, 249, 195, ${alpha})`);
+            fg.addColorStop(0.4, `rgba(190, 242, 100, ${alpha * 0.65})`);
+            fg.addColorStop(1, 'rgba(132, 204, 22, 0)');
+            ctx.fillStyle = fg;
+            ctx.beginPath();
+            ctx.arc(fx, fy, rad, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // 10. Debu Cahaya (Delicate sunlit dust motes)
+        if (has('dust')) {
+          const duCount = Math.min(parts.length, Math.round(36 * dScale));
+          const scaleW = w / 540;
+          for (let i = 0; i < duCount; i++) {
+            const p = parts[i];
+            const dx = ((p.x + Math.sin(t * 0.35 + p.phase) * 0.04 + t * 0.006) % 1 + 1) % 1 * w;
+            const dy = ((p.y + Math.cos(t * 0.3 + p.phase) * 0.04 - t * 0.008) % 1 + 1) % 1 * h;
+            const alpha = (0.25 + 0.55 * Math.abs(Math.sin(t * 1.2 + p.phase))) * opMul;
+            ctx.fillStyle = `rgba(254, 243, 199, ${alpha})`;
+            ctx.beginPath();
+            ctx.arc(dx, dy, (1.2 + p.seed2 * 1.8) * scaleW, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // 11. Bintang Jatuh / Meteor (Diagonal shooting stars with glowing tail)
+        if (has('meteor')) {
+          const mCount = Math.max(2, Math.round(5 * dScale));
+          const scaleW = w / 540;
+          for (let i = 0; i < mCount; i++) {
+            const p = parts[(i * 5) % parts.length];
+            const period = 2.6 + p.seed2 * 1.2;
+            const phaseT = (t * 0.65 + p.phase) % period;
+            if (phaseT < 0.72) {
+              const prog = phaseT / 0.72;
+              const startX = (0.35 + p.x * 0.65) * w;
+              const startY = (0.04 + p.y * 0.35) * h;
+              const mx = startX - prog * (w * 0.55);
+              const my = startY + prog * (h * 0.42);
+              const tailLen = (65 + p.seed3 * 45) * scaleW;
+              const tx = mx + tailLen * 0.78;
+              const ty = my - tailLen * 0.6;
+              const fade = Math.sin(prog * Math.PI) * opMul;
+              const mg = ctx.createLinearGradient(mx, my, tx, ty);
+              mg.addColorStop(0, `rgba(255, 255, 255, ${0.95 * fade})`);
+              mg.addColorStop(0.35, `rgba(186, 230, 253, ${0.55 * fade})`);
+              mg.addColorStop(1, 'rgba(186, 230, 253, 0)');
+              ctx.strokeStyle = mg;
+              ctx.lineWidth = 2.2 * scaleW;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(mx, my);
+              ctx.lineTo(tx, ty);
+              ctx.stroke();
+              ctx.fillStyle = `rgba(255, 255, 255, ${fade})`;
+              ctx.beginPath();
+              ctx.arc(mx, my, 2.4 * scaleW, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+
+        // 12. Gelembung Bening (Translucent rising glass bubbles)
+        if (has('bubbles')) {
+          const bbCount = Math.min(parts.length, Math.round(18 * dScale));
+          const scaleW = w / 540;
+          for (let i = 0; i < bbCount; i++) {
+            const p = parts[i];
+            const by = ((p.y - t * (0.07 + p.seed2 * 0.07)) % 1.1 + 1.1) % 1.1 - 0.05;
+            const bx = ((p.x + Math.sin(t * 0.9 + p.phase) * 0.03) % 1 + 1) % 1;
+            const cx = bx * w, cy = by * h;
+            const rad = (6 + p.seed3 * 12) * scaleW;
+            const alpha = (0.3 + 0.32 * (0.5 + 0.5 * Math.sin(t + p.phase))) * opMul;
+            ctx.strokeStyle = `rgba(224, 242, 254, ${alpha})`;
+            ctx.lineWidth = 1.2 * scaleW;
+            ctx.beginPath();
+            ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.fillStyle = `rgba(255, 255, 255, ${alpha * 0.85})`;
+            ctx.beginPath();
+            ctx.arc(cx - rad * 0.34, cy - rad * 0.34, Math.max(1.2, rad * 0.2), 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // 13. Bara Api Hangat (Warm rising ember sparks)
+        if (has('embers')) {
+          const eCount = Math.min(parts.length, Math.round(28 * dScale));
+          const scaleW = w / 540;
+          for (let i = 0; i < eCount; i++) {
+            const p = parts[i];
+            const prog = ((1 - p.y) + t * (0.12 + p.seed2 * 0.14)) % 1;
+            const ey = (1 - prog * 0.92) * h;
+            const ex = ((p.x + Math.sin(t * 1.8 + p.phase) * 0.04) % 1 + 1) % 1 * w;
+            const rad = (3 + p.seed3 * 5) * scaleW * (1 - prog * 0.45);
+            const alpha = (1 - prog) * 0.85 * opMul;
+            const eg = ctx.createRadialGradient(ex, ey, 0.5, ex, ey, rad);
+            eg.addColorStop(0, `rgba(254, 240, 138, ${alpha})`);
+            eg.addColorStop(0.5, `rgba(249, 115, 22, ${alpha * 0.75})`);
+            eg.addColorStop(1, 'rgba(239, 68, 68, 0)');
+            ctx.fillStyle = eg;
+            ctx.beginPath();
+            ctx.arc(ex, ey, rad, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // 14. Emoji Sprite Effects (stars, crescent, lantern, dove, sakura, autumn, leaf, butterfly, tasbih, orb, heart, legacy petal)
+        const spriteEffects = activeList
+          .map(id => NGAJI_FX_CATALOG.find(c => c.id === id) || (id === 'petal' ? { id: 'petal', kind: 'sprite', motion: 'fall', icons: NGAJI_FX_ICONS.petal } : null))
+          .filter(meta => meta && meta.kind === 'sprite' && meta.icons && meta.icons.length);
+        if (spriteEffects.length) {
+          const spCount = Math.min(parts.length, Math.round(24 * dScale));
+          for (let i = 0; i < spCount; i++) {
+            const p = parts[i];
+            const meta = spriteEffects[i % spriteEffects.length];
+            const motion = meta.motion || 'float';
+            let px, py;
+            if (motion === 'fall') {
+              py = ((p.y + t * (0.09 + p.seed2 * 0.08)) % 1.1) - 0.05;
+              px = ((p.x + t * 0.015 * (p.seed3 - 0.5) + Math.sin(t * 1.1 + p.phase) * 0.03) % 1 + 1) % 1;
+            } else if (motion === 'wind') {
+              px = ((p.x + t * (0.07 + p.seed2 * 0.06)) % 1.1) - 0.05;
+              py = ((p.y + Math.sin(t * 1.3 + p.phase) * 0.035 + t * 0.02 * (p.seed3 - 0.4)) % 1 + 1) % 1;
+            } else {
+              px = ((p.x + p.vx * t + Math.sin(t + p.phase) * 0.022) % 1 + 1) % 1;
+              py = ((p.y + p.vy * t) % 1 + 1) % 1;
+            }
+            const alpha = (0.3 + 0.56 * Math.abs(Math.sin(t * 1.35 + p.phase))) * opMul;
+            const spr = getNgajiEmojiSprite(meta.icons[p.idx % meta.icons.length], p.r);
+            ctx.globalAlpha = alpha;
+            ctx.drawImage(spr, px * w - spr.width * 0.5, py * h - spr.height * 0.5);
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        // 15. Petir / Kilat (Atmospheric sky flash + subtle upper lightning bolt)
+        if (has('storm')) {
+          const cycPos = (t * 0.24) % 1;
+          let flash = 0;
+          if (cycPos > 0.72 && cycPos < 0.76) flash = 0.85;
+          else if (cycPos > 0.79 && cycPos < 0.83) flash = 0.52;
+          if (flash > 0) {
+            ctx.fillStyle = `rgba(224, 242, 254, ${0.22 * flash * opMul})`;
+            ctx.fillRect(0, 0, w, h);
+            const cycIdx = Math.floor(t * 0.24);
+            const bx0 = (0.2 + (((cycIdx * 37) % 60) / 100)) * w;
+            ctx.strokeStyle = `rgba(240, 249, 255, ${0.72 * flash * opMul})`;
+            ctx.lineWidth = Math.max(1.8, w * 0.004);
+            ctx.beginPath();
+            ctx.moveTo(bx0, 0);
+            ctx.lineTo(bx0 - w * 0.04, h * 0.11);
+            ctx.lineTo(bx0 + w * 0.03, h * 0.18);
+            ctx.lineTo(bx0 - w * 0.03, h * 0.30);
+            ctx.stroke();
+          }
+        }
+
+        // 16. Sinematik Vignette (Soft breathing dramatic edge framing)
+        if (has('vignette')) {
+          const breath = 0.88 + 0.12 * Math.sin(t * 0.8);
+          const vg = ctx.createRadialGradient(w * 0.5, h * 0.48, Math.min(w, h) * 0.26, w * 0.5, h * 0.5, Math.max(w, h) * 0.72);
+          vg.addColorStop(0, 'rgba(0, 0, 0, 0)');
+          vg.addColorStop(0.65, `rgba(4, 6, 12, ${0.18 * opMul * breath})`);
+          vg.addColorStop(1, `rgba(2, 4, 8, ${0.62 * opMul * breath})`);
+          ctx.fillStyle = vg;
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        ctx.restore();
+      }
+
       function drawNgajiFrame(nowMs = performance.now()) {
         const c = $('#ngajiCanvas');
         const ctx = c.getContext('2d');
@@ -4720,22 +5404,8 @@
           ctx.drawImage(ngajiState._bgGradCanvas, 0, 0);
         }
 
-        // Particles via cached offscreen sprite blitting (nol rasterisasi emoji per frame!)
-        const fxSet = NGAJI_FX_ICONS[ngajiState.fxType] || NGAJI_FX_ICONS.stars;
-        const densityCap = ngajiState.fxDensity === 'low' ? 12 : ngajiState.fxDensity === 'high' ? 42 : 24;
-        if (fxSet.length) {
-          const t = nowMs * 0.001;
-          for (let i = 0; i < Math.min(densityCap, ngajiState.particles.length); i++) {
-            const p = ngajiState.particles[i];
-            const px = ((p.x + p.vx * t + Math.sin(t + p.phase) * 0.018) % 1 + 1) % 1;
-            const py = ((p.y + p.vy * t) % 1 + 1) % 1;
-            const alpha = 0.28 + 0.52 * Math.abs(Math.sin(t * 1.4 + p.phase));
-            const spr = getNgajiEmojiSprite(fxSet[p.idx % fxSet.length], p.r);
-            ctx.globalAlpha = alpha;
-            ctx.drawImage(spr, px * w - spr.width * 0.5, py * h - spr.height * 0.5);
-          }
-          ctx.globalAlpha = 1;
-        }
+        // Visual & weather effects engine (multi-effect procedural + cached sprite particles)
+        drawNgajiEffects(ctx, w, h, nowMs);
 
         // Frame border
         ctx.strokeStyle = 'rgba(16, 185, 129, 0.38)';
@@ -6205,22 +6875,130 @@
         drawNgajiFrame();
       });
 
-      $$('#ngajiParticleChips .chip').forEach(ch => {
+      function startNgajiIdleFxPreview(boostPulse = false) {
+        if (boostPulse) ngajiState.fxPreviewUntil = performance.now() + 4500;
+        if (ngajiState.isPlaying || isExportingVideo) return;
+        if (ngajiState.fxPreviewRafId) return;
+        let lastPreviewDraw = 0;
+        const step = (now) => {
+          const ngajiTabOpen = $('#tab-ngaji')?.classList.contains('active');
+          const efekPanelOpen = !$('#ngaji-panel-efek')?.classList.contains('hidden');
+          const hasFx = getActiveNgajiEffects().length > 0;
+          if (ngajiState.isPlaying || isExportingVideo || !ngajiTabOpen || !hasFx || (!efekPanelOpen && now > ngajiState.fxPreviewUntil)) {
+            ngajiState.fxPreviewRafId = null;
+            return;
+          }
+          if ((now - lastPreviewDraw) >= 38) {
+            lastPreviewDraw = now;
+            drawNgajiFrame(now);
+          }
+          ngajiState.fxPreviewRafId = requestAnimationFrame(step);
+        };
+        ngajiState.fxPreviewRafId = requestAnimationFrame(step);
+      }
+
+      function initNgajiEffectsGrid() {
+        const grid = $('#ngajiParticleGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        const list = ngajiState.fxCat === 'all'
+          ? NGAJI_FX_CATALOG
+          : NGAJI_FX_CATALOG.filter(f => f.cat === ngajiState.fxCat);
+        list.forEach(fx => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'particle-tile' + (ngajiState.fxEffects.includes(fx.id) ? ' active' : '');
+          btn.dataset.fx = fx.id;
+          btn.title = fx.label;
+          btn.innerHTML = `<span>${fx.emoji}</span><span class="p-name">${fx.label}</span>`;
+          btn.addEventListener('click', () => {
+            const idx = ngajiState.fxEffects.indexOf(fx.id);
+            if (idx >= 0) ngajiState.fxEffects.splice(idx, 1);
+            else ngajiState.fxEffects.push(fx.id);
+            ngajiState.fxType = ngajiState.fxEffects[0] || 'none';
+            refreshNgajiFxUI();
+            drawNgajiFrame();
+            startNgajiIdleFxPreview(true);
+          });
+          grid.appendChild(btn);
+        });
+        refreshNgajiFxUI();
+      }
+
+      function refreshNgajiFxUI() {
+        const active = getActiveNgajiEffects();
+        ngajiState.fxEffects = active;
+        ngajiState.fxType = active[0] || 'none';
+        $$('#ngajiParticleGrid .particle-tile').forEach(el => {
+          el.classList.toggle('active', active.includes(el.dataset.fx));
+        });
+        const cntEl = $('#ngajiActiveFxCount');
+        if (cntEl) cntEl.textContent = String(active.length);
+        $$('#ngajiFxDensityGroup .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.density === ngajiState.fxDensity));
+        $$('#ngajiFxSpeedGroup .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.fxspeed === ngajiState.fxSpeed));
+        const opPct = Math.round((ngajiState.fxOpacity ?? 0.85) * 100);
+        if ($('#ngajiFxOpacitySlider')) $('#ngajiFxOpacitySlider').value = String(opPct);
+        if ($('#ngajiFxOpacityVal')) $('#ngajiFxOpacityVal').textContent = `${opPct}%`;
+      }
+
+      $$('#ngajiFxCatChips .chip').forEach(ch => {
         ch.addEventListener('click', () => {
-          $$('#ngajiParticleChips .chip').forEach(x => x.classList.remove('active'));
+          $$('#ngajiFxCatChips .chip').forEach(x => x.classList.remove('active'));
           ch.classList.add('active');
-          ngajiState.fxType = ch.dataset.fx;
-          drawNgajiFrame();
+          ngajiState.fxCat = ch.dataset.fxcat || 'all';
+          initNgajiEffectsGrid();
         });
       });
+
+      $('#btnNgajiClearFx')?.addEventListener('click', () => {
+        ngajiState.fxEffects = [];
+        ngajiState.fxType = 'none';
+        refreshNgajiFxUI();
+        drawNgajiFrame();
+        showToast('Semua efek ngaji dikosongkan');
+      });
+
+      $$('#ngajiFxComboPresets .chip').forEach(ch => {
+        ch.addEventListener('click', () => {
+          const combo = (ch.dataset.combo || '').split(',').map(s => s.trim()).filter(Boolean);
+          ngajiState.fxEffects = combo;
+          ngajiState.fxType = combo[0] || 'none';
+          refreshNgajiFxUI();
+          drawNgajiFrame();
+          startNgajiIdleFxPreview(true);
+          showToast(`Efek ${ch.textContent.trim()} aktif!`);
+        });
+      });
+
       $$('#ngajiFxDensityGroup .seg-btn').forEach(b => {
         b.addEventListener('click', () => {
           $$('#ngajiFxDensityGroup .seg-btn').forEach(x => x.classList.remove('active'));
           b.classList.add('active');
           ngajiState.fxDensity = b.dataset.density;
           drawNgajiFrame();
+          startNgajiIdleFxPreview(true);
         });
       });
+
+      $$('#ngajiFxSpeedGroup .seg-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          $$('#ngajiFxSpeedGroup .seg-btn').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          ngajiState.fxSpeed = b.dataset.fxspeed;
+          drawNgajiFrame();
+          startNgajiIdleFxPreview(true);
+        });
+      });
+
+      $('#ngajiFxOpacitySlider')?.addEventListener('input', (e) => {
+        const pct = Number(e.target.value);
+        ngajiState.fxOpacity = pct / 100;
+        if ($('#ngajiFxOpacityVal')) $('#ngajiFxOpacityVal').textContent = `${pct}%`;
+        drawNgajiFrame();
+        startNgajiIdleFxPreview(true);
+      });
+
+      initNgajiEffectsGrid();
 
       $$('#ngajiTransitionGroup .seg-btn').forEach(b => {
         b.addEventListener('click', () => {
@@ -6764,8 +7542,9 @@
             try {
               const blob = new Blob(chunks, { type: finalMime });
               const filename = `${title.replace(/[^a-z0-9_-]+/gi, '_').toLowerCase()}_${Date.now()}.${ext}`;
+              const newId = 'item_' + Date.now();
               await saveGalleryItem({
-                id: 'item_' + Date.now(),
+                id: newId,
                 type,
                 title,
                 mimeType: finalMime,
@@ -6776,6 +7555,7 @@
                 blob
               });
               triggerDownloadBlob(blob, filename);
+              if (typeof refreshKirimVideoSources === 'function') refreshKirimVideoSources(newId);
               const audioLabel = audioTracks.length ? 'Bersuara ✓' : 'Video';
               statusEl.textContent = `✓ Ekspor ${audioLabel} selesai (${(blob.size / 1024 / 1024).toFixed(2)} MB · ${ext.toUpperCase()}) & tersimpan permanen di Galeri!`;
               showToast(`Video (${ext.toUpperCase()}) berhasil diekspor & tersimpan permanen!`);
@@ -6852,7 +7632,10 @@
           ratio: ngajiState.ratio,
           gradIndex: ngajiState.gradIndex,
           fxType: ngajiState.fxType,
+          fxEffects: [...getActiveNgajiEffects()],
           fxDensity: ngajiState.fxDensity,
+          fxSpeed: ngajiState.fxSpeed,
+          fxOpacity: ngajiState.fxOpacity,
           transition: ngajiState.transition,
           arabicFont: ngajiState.arabicFont,
           arabicScale: ngajiState.arabicScale,
@@ -8344,8 +9127,14 @@
           ngajiState.ratio = recipe.ratio || '9:16';
           $$('#ngajiRatioGroup .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.ratio === ngajiState.ratio));
           ngajiState.gradIndex = recipe.gradIndex || 0;
-          ngajiState.fxType = recipe.fxType || 'stars';
+          ngajiState.fxEffects = Array.isArray(recipe.fxEffects)
+            ? [...recipe.fxEffects]
+            : (recipe.fxType && recipe.fxType !== 'none' ? [recipe.fxType] : ['stars']);
+          ngajiState.fxType = ngajiState.fxEffects[0] || 'none';
           ngajiState.fxDensity = recipe.fxDensity || 'med';
+          ngajiState.fxSpeed = recipe.fxSpeed || 'normal';
+          ngajiState.fxOpacity = recipe.fxOpacity ?? 0.85;
+          refreshNgajiFxUI();
           ngajiState.transition = recipe.transition || 'fade';
           ngajiState.arabicFont = recipe.arabicFont || 'Amiri';
           ngajiState.arabicScale = recipe.arabicScale || 100;
@@ -8455,8 +9244,9 @@
               : (!hasBlob
                 ? `<div class="text-xs text-muted mb-2" style="padding:10px; border-radius:9px; background:#14141D; border:1px dashed rgba(255,255,255,0.14);">File lokal belum termuat — ketuk <strong>🔄 Ulang</strong> untuk memulihkan &amp; mengunduh kembali video dari memori.</div>`
                 : `<button type="button" class="btn btn-amber btn-block btn-sm mb-2 btn-play-mini">▶ Putar di Mini Player</button>`)}
-            <div class="seg-grid-3" style="gap:6px;">
+            <div class="${isVideo ? 'seg-grid-4' : 'seg-grid-3'}" style="gap:6px;">
               <button type="button" class="btn btn-primary btn-sm btn-dl">⬇️ Unduh</button>
+              ${isVideo ? `<button type="button" class="btn btn-cyan btn-sm btn-kirim-yt" title="Kirim / Upload Video ke YouTube"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><span>Kirim</span></button>` : ''}
               <button type="button" class="btn btn-amber btn-sm btn-redl" title="Unduh ulang / pulihkan dari memori">🔄 Ulang</button>
               <button type="button" class="btn btn-danger btn-sm btn-rm">🗑️ Hapus</button>
             </div>
@@ -8466,6 +9256,19 @@
             playMiniBtn.addEventListener('click', () => {
               if (typeof playTransientGalleryAudioInMini === 'function') {
                 playTransientGalleryAudioInMini(item, url);
+              }
+            });
+          }
+          const kirimBtn = el.querySelector('.btn-kirim-yt');
+          if (kirimBtn) {
+            kirimBtn.addEventListener('click', async () => {
+              if (hasBlob) {
+                openKirimWithGalleryItem(item);
+              } else if (item.recipe) {
+                showToast('Memulihkan file video dari memori terlebih dahulu...');
+                await regenerateAndDownloadVideoFromRecipe(item);
+              } else {
+                showToast('File video belum tersedia untuk dikirim.', 'warn');
               }
             });
           }
@@ -8482,6 +9285,7 @@
           el.querySelector('.btn-rm').addEventListener('click', async () => {
             await deleteGalleryItem(item.id);
             renderGallery();
+            if (typeof refreshKirimVideoSources === 'function') refreshKirimVideoSources();
             showToast('Item dihapus permanen dari Galeri');
           });
           box.appendChild(el);
@@ -8500,7 +9304,662 @@
       $('#btnGalleryClearAll').addEventListener('click', async () => {
         await clearGalleryDB();
         renderGallery();
+        if (typeof refreshKirimVideoSources === 'function') refreshKirimVideoSources();
         showToast('Seluruh Galeri dibersihkan');
+      });
+
+      /* ===========================================================
+       * 8B. TAB KIRIM (GEMINI SEO + THUMBNAIL + YOUTUBE UPLOAD/SHARE)
+       * =========================================================== */
+      const kirimState = {
+        sources: [], // { id, label, blob, filename, mimeType, type, title, recipe }
+        selectedSourceId: '',
+        localFileSource: null,
+        thumbnailDataUrl: '',
+        thumbnailMime: 'image/jpeg',
+        isUploading: false,
+        activeUploadId: '',
+        geminiCallbacks: new Map()
+      };
+
+      function updateKirimTitleCount() {
+        const len = ($('#kirimTitleInput')?.value || '').length;
+        if ($('#kirimTitleCount')) $('#kirimTitleCount').textContent = `${len}/100`;
+      }
+
+      function getSelectedKirimSource() {
+        const id = kirimState.selectedSourceId || $('#kirimVideoSourceSelect')?.value || '';
+        return kirimState.sources.find(s => s.id === id) || kirimState.sources[0] || null;
+      }
+
+      function updateKirimSizeBadge() {
+        const src = getSelectedKirimSource();
+        const pill = $('#kirimVideoSizePill');
+        if (!pill) return;
+        if (src && src.blob && src.blob.size > 0) {
+          const mb = (src.blob.size / (1024 * 1024)).toFixed(1);
+          pill.textContent = `Siap (${mb} MB)`;
+        } else {
+          pill.textContent = 'Belum ada video';
+        }
+      }
+
+      function buildDefaultMetadataForSource(src) {
+        if (!src) return { title: '', desc: '', tags: '' };
+        const cleanTitle = (src.title || 'Video Mesin YT Kangbas').replace(/_/g, ' ').trim();
+        const r = src.recipe;
+        if (r && r.kind === 'ngaji') {
+          const qInfo = QORI_MAP[r.qori]?.label?.split('·')?.[1]?.trim() || 'Qori Ternama';
+          const surahDesc = Array.isArray(r.surahQueue) && r.surahQueue.length > 1
+            ? r.surahQueue.map(q => {
+                const m = SURAHS_META.find(s => s[0] === Number(q.surahNum));
+                return `${m ? m[1] : 'Surat ' + q.surahNum} (Ayat ${q.fromAyah}-${q.toAyah})`;
+              }).join(', ')
+            : `${r.surahName || cleanTitle} (Ayat ${r.fromAyah || 1}-${r.toAyah || ''})`;
+          const ytTitle = `${r.title || cleanTitle} · ${surahDesc}`.slice(0, 100);
+          const ytDesc = `Murottal Al-Qur'an merdu penenang hati.\n\n📖 Bacaan: ${surahDesc}\n🎙️ Qori: ${qInfo}\n\nSemoga lantunan ayat suci Al-Qur'an ini membawa ketenangan jiwa dan keberkahan bagi kita semua.\nJangan lupa Like, Bagikan & Subscribe.\n\n#murottal #alquran #penenanghati #ngaji`;
+          const ytTags = `murottal merdu, al quran, penenang hati, ${r.surahName || 'ngaji'}, ${qInfo}, pengantar tidur`;
+          return { title: ytTitle, desc: ytDesc, tags: ytTags };
+        }
+        if (r && r.kind === 'animasi') {
+          const overlayText = (r.overlays || []).map(o => o.text).filter(Boolean).slice(0, 3).join(' · ');
+          const ytTitle = (overlayText || cleanTitle).slice(0, 100);
+          const ytDesc = `${overlayText || cleanTitle}\n\nDibuat dengan Mesin YT Kangbas.\nJangan lupa Like, Komentar & Subscribe!\n\n#video #animasi #story #kangbas`;
+          const ytTags = `animasi foto, video pendek, ${cleanTitle}, musik relaksasi, kangbas`;
+          return { title: ytTitle, desc: ytDesc, tags: ytTags };
+        }
+        return {
+          title: cleanTitle.slice(0, 100),
+          desc: `${cleanTitle}\n\nDibuat dengan Mesin YT Kangbas.\n#video #kangbas #youtube`,
+          tags: `${cleanTitle}, video, youtube, kangbas`
+        };
+      }
+
+      function applyKirimMetadataForSource(src, forceReplace = false) {
+        if (!src) return;
+        const def = buildDefaultMetadataForSource(src);
+        const titleEl = $('#kirimTitleInput');
+        const descEl = $('#kirimDescInput');
+        const tagsEl = $('#kirimTagsInput');
+        if (forceReplace || !titleEl.value.trim()) titleEl.value = def.title;
+        if (forceReplace || !descEl.value.trim()) descEl.value = def.desc;
+        if (forceReplace || !tagsEl.value.trim()) tagsEl.value = def.tags;
+        updateKirimTitleCount();
+      }
+
+      async function refreshKirimVideoSources(preferredId = '') {
+        const items = await getAllGalleryItems();
+        const videoItems = items.filter(it => {
+          const hasB = !!(it.blob && it.blob.size > 0);
+          const isVid = (it.mimeType || '').startsWith('video') || it.type === 'ngaji' || it.type === 'animasi';
+          return hasB && isVid;
+        });
+
+        const sources = [];
+        if (kirimState.localFileSource && kirimState.localFileSource.blob) {
+          sources.push(kirimState.localFileSource);
+        }
+        videoItems.forEach((it, idx) => {
+          const mb = (it.blob.size / (1024 * 1024)).toFixed(1);
+          const prefix = idx === 0 && !kirimState.localFileSource ? 'Otomatis' : (it.type === 'ngaji' ? 'Ngaji' : 'Animasi');
+          sources.push({
+            id: it.id,
+            label: `${prefix} (${it.recipe?.ratio || 'Video'}) · ${(it.title || 'Video').slice(0, 26)} (${mb} MB) • Siap`,
+            blob: it.blob,
+            filename: it.filename || `video_${it.id}.mp4`,
+            mimeType: it.mimeType || 'video/mp4',
+            type: it.type || 'ngaji',
+            title: it.title || 'Video Mesin YT Kangbas',
+            recipe: it.recipe || null
+          });
+        });
+
+        kirimState.sources = sources;
+        const sel = $('#kirimVideoSourceSelect');
+        if (sel) {
+          sel.innerHTML = '';
+          if (!sources.length) {
+            const opt = document.createElement('option');
+            opt.value = '';
+            opt.textContent = 'Belum ada video hasil generate (Ekspor atau Pilih MP4)';
+            sel.appendChild(opt);
+            kirimState.selectedSourceId = '';
+          } else {
+            sources.forEach(s => {
+              const opt = document.createElement('option');
+              opt.value = s.id;
+              opt.textContent = s.label;
+              sel.appendChild(opt);
+            });
+            const pickId = (preferredId && sources.some(s => s.id === preferredId))
+              ? preferredId
+              : (kirimState.selectedSourceId && sources.some(s => s.id === kirimState.selectedSourceId))
+                ? kirimState.selectedSourceId
+                : sources[0].id;
+            kirimState.selectedSourceId = pickId;
+            sel.value = pickId;
+            applyKirimMetadataForSource(getSelectedKirimSource(), false);
+          }
+        }
+        updateKirimSizeBadge();
+      }
+
+      async function openKirimWithGalleryItem(item) {
+        switchTab('kirim');
+        await refreshKirimVideoSources(item.id);
+        const src = getSelectedKirimSource();
+        if (src) applyKirimMetadataForSource(src, true);
+        if (!kirimState.thumbnailDataUrl) {
+          await generateKirimAutoThumbnail(false);
+        }
+        showToast('Video dimuat ke menu Kirim — siap diunggah!');
+      }
+
+      function setKirimThumbnailDataUrl(dataUrl, mime = 'image/jpeg') {
+        kirimState.thumbnailDataUrl = dataUrl || '';
+        kirimState.thumbnailMime = mime || 'image/jpeg';
+        const wrap = $('#kirimThumbPreviewWrap');
+        const img = $('#kirimThumbPreviewImg');
+        if (dataUrl) {
+          img.src = dataUrl;
+          wrap.classList.remove('hidden');
+        } else {
+          img.removeAttribute('src');
+          wrap.classList.add('hidden');
+        }
+      }
+
+      function wrapCanvasTextLines(ctx, text, maxW) {
+        const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+        const lines = [];
+        let cur = '';
+        for (const w of words) {
+          const test = cur ? `${cur} ${w}` : w;
+          if (ctx.measureText(test).width <= maxW) {
+            cur = test;
+          } else {
+            if (cur) lines.push(cur);
+            cur = w;
+          }
+        }
+        if (cur) lines.push(cur);
+        return lines.slice(0, 3);
+      }
+
+      async function generateKirimAutoThumbnail(notify = true) {
+        const src = getSelectedKirimSource();
+        const rawText = ($('#kirimThumbTextInput')?.value || '').trim()
+          || ($('#kirimTitleInput')?.value || '').trim()
+          || src?.title
+          || "Al-Qur'an Penenang Jiwa";
+
+        const off = document.createElement('canvas');
+        off.width = 1280;
+        off.height = 720;
+        const ctx = off.getContext('2d');
+
+        // Background: active Ngaji / Animasi / Recipe background image or rich gradient
+        let bgImg = null;
+        if (src?.type === 'animasi' && animState.photo) bgImg = animState.photo;
+        else if (ngajiState.bgImage) bgImg = ngajiState.bgImage;
+        else if (src?.recipe?.bgDataUrl) {
+          try { bgImg = await loadImageElement(src.recipe.bgDataUrl); } catch {}
+        }
+
+        if (bgImg && (bgImg.naturalWidth || bgImg.width)) {
+          const bw = bgImg.naturalWidth || bgImg.width;
+          const bh = bgImg.naturalHeight || bgImg.height;
+          const sc = Math.max(off.width / bw, off.height / bh);
+          const dw = bw * sc, dh = bh * sc;
+          ctx.drawImage(bgImg, (off.width - dw) / 2, (off.height - dh) / 2, dw, dh);
+          const ov = ctx.createLinearGradient(0, 0, 0, off.height);
+          ov.addColorStop(0, 'rgba(6, 12, 16, 0.52)');
+          ov.addColorStop(0.55, 'rgba(6, 12, 16, 0.68)');
+          ov.addColorStop(1, 'rgba(4, 18, 12, 0.85)');
+          ctx.fillStyle = ov;
+          ctx.fillRect(0, 0, off.width, off.height);
+        } else {
+          const [c1, c2] = NGAJI_GRADIENTS[ngajiState.gradIndex % NGAJI_GRADIENTS.length];
+          const g = ctx.createRadialGradient(640, 240, 60, 640, 380, 920);
+          g.addColorStop(0, c1);
+          g.addColorStop(1, c2);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, off.width, off.height);
+          // Subtle decorative crescent & stars
+          ctx.fillStyle = 'rgba(253, 224, 71, 0.18)';
+          ctx.beginPath(); ctx.arc(1060, 165, 68, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = c2;
+          ctx.beginPath(); ctx.arc(1086, 148, 58, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Gold/Emerald frame border
+        ctx.strokeStyle = 'rgba(16, 185, 129, 0.72)';
+        ctx.lineWidth = 10;
+        ctx.strokeRect(24, 24, off.width - 48, off.height - 48);
+
+        // Top badge pill
+        const badgeText = (src?.type === 'animasi') ? 'KISAH & MOMEN' : 'MUROTTAL MERDU';
+        ctx.font = '800 26px "Plus Jakarta Sans", sans-serif';
+        const bwPill = ctx.measureText(badgeText).width + 52;
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.92)';
+        ctx.beginPath();
+        ctx.roundRect((off.width - bwPill) / 2, 118, bwPill, 50, 25);
+        ctx.fill();
+        ctx.fillStyle = '#041B11';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(badgeText, off.width / 2, 144);
+
+        // Main bold thumbnail headline
+        ctx.font = '800 72px "Plus Jakarta Sans", sans-serif';
+        const lines = wrapCanvasTextLines(ctx, rawText, off.width - 170);
+        const lineH = 88;
+        const startY = (off.height / 2 + 25) - ((lines.length - 1) * lineH) / 2;
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+        ctx.shadowBlur = 22;
+        ctx.shadowOffsetY = 6;
+        lines.forEach((line, idx) => {
+          const y = startY + idx * lineH;
+          ctx.lineWidth = 10;
+          ctx.strokeStyle = 'rgba(4, 12, 10, 0.88)';
+          ctx.strokeText(line, off.width / 2, y);
+          ctx.fillStyle = idx === 0 ? '#FFFFFF' : '#FDE047';
+          ctx.fillText(line, off.width / 2, y);
+        });
+        ctx.shadowBlur = 0;
+
+        // Bottom Arabic / branding subtitle
+        const subText = ($('#ngajiChannelInput')?.value || '').trim() || 'Mesin YT Kangbas · HD Audio & Video';
+        ctx.font = '700 26px "Plus Jakarta Sans", sans-serif';
+        ctx.fillStyle = '#A7F3D0';
+        ctx.fillText(subText, off.width / 2, off.height - 82, off.width - 140);
+
+        const dataUrl = off.toDataURL('image/jpeg', 0.92);
+        setKirimThumbnailDataUrl(dataUrl, 'image/jpeg');
+        if (notify) showToast('Thumbnail otomatis (1280×720 HD) berhasil dibuat!');
+      }
+
+      async function captureSceneForKirim(mode) {
+        const off = document.createElement('canvas');
+        off.width = 1280;
+        off.height = 720;
+        const ctx = off.getContext('2d');
+        ctx.fillStyle = '#090B0E';
+        ctx.fillRect(0, 0, off.width, off.height);
+
+        const drawScaled = (srcEl, sw, sh) => {
+          const scale = Math.max(off.width / sw, off.height / sh);
+          const dw = sw * scale, dh = sh * scale;
+          ctx.drawImage(srcEl, (off.width - dw) / 2, (off.height - dh) / 2, dw, dh);
+        };
+
+        if (mode === 'ngaji_canvas') {
+          drawNgajiFrame();
+          const c = $('#ngajiCanvas');
+          drawScaled(c, c.width, c.height);
+          setKirimThumbnailDataUrl(off.toDataURL('image/jpeg', 0.92), 'image/jpeg');
+          showToast('Adegan Kanvas Ngaji diambil sebagai thumbnail!');
+          return;
+        }
+        if (mode === 'anim_canvas') {
+          ensureAnimReady();
+          const c = $('#animCanvas');
+          drawScaled(c, c.width, c.height);
+          setKirimThumbnailDataUrl(off.toDataURL('image/jpeg', 0.92), 'image/jpeg');
+          showToast('Adegan Kanvas Animasi diambil sebagai thumbnail!');
+          return;
+        }
+        if (mode === 'video_start' || mode === 'video_mid') {
+          const src = getSelectedKirimSource();
+          if (!src || !src.blob) {
+            showToast('Pilih atau ekspor video terlebih dahulu.', 'warn');
+            return;
+          }
+          const vUrl = URL.createObjectURL(src.blob);
+          try {
+            const vid = document.createElement('video');
+            vid.muted = true;
+            vid.playsInline = true;
+            vid.preload = 'auto';
+            vid.src = vUrl;
+            await new Promise((res, rej) => {
+              vid.onloadedmetadata = res;
+              vid.onerror = () => rej(new Error('Video gagal dimuat'));
+            });
+            const dur = isFinite(vid.duration) && vid.duration > 0 ? vid.duration : 4;
+            const targetSec = mode === 'video_mid' ? dur * 0.5 : Math.min(1.0, dur * 0.15);
+            vid.currentTime = targetSec;
+            await new Promise(res => { vid.onseeked = res; setTimeout(res, 900); });
+            drawScaled(vid, vid.videoWidth || 1280, vid.videoHeight || 720);
+            setKirimThumbnailDataUrl(off.toDataURL('image/jpeg', 0.92), 'image/jpeg');
+            showToast('Frame video berhasil diambil sebagai thumbnail!');
+          } catch (err) {
+            showToast('Gagal mengambil frame video: ' + (err?.message || ''), 'error');
+          } finally {
+            URL.revokeObjectURL(vUrl);
+          }
+        }
+      }
+
+      function streamBlobToAndroidBridge(blob, onComplete, onProgress) {
+        const transferId = 'yt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+        window.AndroidBridge.beginChunkedFile(transferId);
+        const chunkSize = 512 * 1024; // clean multiple-of-3-friendly slice (~524KB)
+        let offset = 0;
+        const pushNext = () => {
+          if (offset >= blob.size) {
+            onComplete(transferId);
+            return;
+          }
+          const slice = blob.slice(offset, offset + chunkSize);
+          offset += chunkSize;
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            const b64 = String(reader.result || '').split(',')[1] || '';
+            window.AndroidBridge.appendChunkedFile(transferId, b64);
+            if (typeof onProgress === 'function') {
+              onProgress(Math.min(100, Math.round((offset / Math.max(1, blob.size)) * 100)));
+            }
+            setTimeout(pushNext, 0);
+          };
+          reader.readAsDataURL(slice);
+        };
+        pushNext();
+      }
+
+      window.__onAndroidGeminiSeo = (requestId, payloadJson) => {
+        const cb = kirimState.geminiCallbacks.get(requestId);
+        if (!cb) return;
+        kirimState.geminiCallbacks.delete(requestId);
+        try {
+          cb(JSON.parse(payloadJson));
+        } catch {
+          cb({ ok: false, error: 'Respons Gemini tidak valid.' });
+        }
+      };
+
+      window.__onYoutubeUploadProgress = (payloadJson) => {
+        try {
+          const p = JSON.parse(payloadJson);
+          if (p.uploadId !== kirimState.activeUploadId) return;
+          $('#kirimProgressWrap').classList.remove('hidden');
+          $('#kirimProgressBar').style.width = `${Math.max(4, Math.min(100, p.pct || 0))}%`;
+          $('#kirimStatusText').textContent = p.message || 'Mengunggah...';
+        } catch {}
+      };
+
+      window.__onYoutubeUploadDone = (payloadJson) => {
+        kirimState.isUploading = false;
+        $('#btnKirimUploadYoutube').disabled = false;
+        $('#btnKirimUploadYoutube').textContent = '☁️ Upload Otomatis ke YouTube';
+        try {
+          const res = JSON.parse(payloadJson);
+          if (res.uploadId !== kirimState.activeUploadId) return;
+          if (res.ok) {
+            $('#kirimProgressBar').style.width = '100%';
+            $('#kirimStatusText').style.color = '#34D399';
+            $('#kirimStatusText').textContent = `✓ Berhasil diunggah ke YouTube!${res.thumbUploaded ? ' (Thumbnail ikut terpasang)' : ''}`;
+            if (res.url) {
+              const linkEl = $('#kirimResultLink');
+              linkEl.textContent = `🔗 Buka Video: ${res.url}`;
+              linkEl.href = res.url;
+              linkEl.classList.remove('hidden');
+              linkEl.onclick = (e) => {
+                e.preventDefault();
+                openExternalLink(res.url);
+              };
+            }
+            showToast('Video berhasil diunggah otomatis ke YouTube!');
+          } else {
+            $('#kirimStatusText').style.color = '#FCA5A5';
+            $('#kirimStatusText').textContent = `❌ ${res.error || 'Upload otomatis gagal.'}`;
+            showToast(res.error || 'Upload YouTube gagal', 'error');
+          }
+        } catch {
+          showToast('Terjadi kesalahan saat membaca status upload.', 'error');
+        }
+      };
+
+      $('#kirimTitleInput').addEventListener('input', updateKirimTitleCount);
+      $('#kirimVideoSourceSelect').addEventListener('change', (e) => {
+        kirimState.selectedSourceId = e.target.value;
+        const src = getSelectedKirimSource();
+        if (src) applyKirimMetadataForSource(src, true);
+        updateKirimSizeBadge();
+      });
+
+      $('#btnKirimPickLocalVideo').addEventListener('click', () => $('#kirimLocalVideoInput').click());
+      $('#kirimLocalVideoInput').addEventListener('change', async (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const mb = (f.size / (1024 * 1024)).toFixed(1);
+        const id = 'local_' + Date.now();
+        kirimState.localFileSource = {
+          id,
+          label: `File Lokal · ${f.name.slice(0, 26)} (${mb} MB) • Siap`,
+          blob: f,
+          filename: f.name,
+          mimeType: f.type || 'video/mp4',
+          type: 'local',
+          title: f.name.replace(/\.[^.]+$/, ''),
+          recipe: null
+        };
+        await refreshKirimVideoSources(id);
+        applyKirimMetadataForSource(kirimState.localFileSource, true);
+        showToast(`Video lokal "${f.name}" dimuat (${mb} MB)!`);
+        e.target.value = '';
+      });
+
+      $('#btnKirimGeminiAuto').addEventListener('click', async () => {
+        const btn = $('#btnKirimGeminiAuto');
+        const src = getSelectedKirimSource();
+        const curTitle = ($('#kirimTitleInput').value || '').trim() || src?.title || "Al-Qur'an Penenang Jiwa";
+        const r = src?.recipe;
+        let details = '';
+        if (r?.kind === 'ngaji') {
+          const qLabel = QORI_MAP[r.qori]?.label || '';
+          const sNames = Array.isArray(r.surahQueue) && r.surahQueue.length
+            ? r.surahQueue.map(q => `${SURAHS_META.find(s => s[0] === Number(q.surahNum))?.[1] || q.surahNum} (${q.fromAyah}-${q.toAyah})`).join(', ')
+            : `${r.surahName || ''} (${r.fromAyah || 1}-${r.toAyah || ''})`;
+          details = `Konten Ngaji Murottal Al-Qur'an. Surat: ${sNames}. Qori: ${qLabel}. Judul kanvas: ${r.title || curTitle}.`;
+        } else if (r?.kind === 'animasi') {
+          const texts = (r.overlays || []).map(o => o.text).filter(Boolean).join(' | ');
+          details = `Video Animasi Foto / Story. Teks layar: ${texts || curTitle}.`;
+        } else {
+          details = `Video dari Mesin YT Kangbas berjudul "${curTitle}".`;
+        }
+
+        if (!window.AndroidBridge || typeof window.AndroidBridge.generateYoutubeSeo !== 'function') {
+          showToast('Fitur Isi Otomatis Gemini aktif penuh di aplikasi APK Android (Firebase AI Logic).', 'warn');
+          return;
+        }
+
+        btn.disabled = true;
+        const prevTxt = btn.textContent;
+        btn.textContent = '✨ Gemini sedang membuat Judul, Deskripsi & Tag SEO...';
+        try {
+          const reqId = 'seo_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+          const result = await new Promise((resolve) => {
+            const timer = setTimeout(() => {
+              kirimState.geminiCallbacks.delete(reqId);
+              resolve({ ok: false, error: 'Permintaan Gemini habis waktu.' });
+            }, 62000);
+            kirimState.geminiCallbacks.set(reqId, (res) => {
+              clearTimeout(timer);
+              resolve(res);
+            });
+            window.AndroidBridge.generateYoutubeSeo(reqId, JSON.stringify({
+              title: curTitle,
+              type: src?.type || 'ngaji',
+              details
+            }));
+          });
+
+          if (result.ok) {
+            if (result.title) $('#kirimTitleInput').value = String(result.title).slice(0, 100);
+            if (result.description) $('#kirimDescInput').value = String(result.description);
+            if (Array.isArray(result.tags) && result.tags.length) {
+              $('#kirimTagsInput').value = result.tags.map(t => String(t).trim()).filter(Boolean).join(', ');
+            }
+            updateKirimTitleCount();
+            showToast('Judul, Deskripsi & Tag SEO diisi otomatis oleh Gemini!');
+          } else {
+            showToast(result.error || 'Gagal membuat metadata Gemini.', 'error');
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = prevTxt;
+        }
+      });
+
+      $('#btnKirimAutoThumb').addEventListener('click', () => generateKirimAutoThumbnail(true));
+      $('#btnKirimPickThumb').addEventListener('click', () => $('#kirimThumbFileInput').click());
+      $('#kirimThumbFileInput').addEventListener('change', async (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        try {
+          const { previewUrl } = await loadNormalizedImageFromFile(f);
+          setKirimThumbnailDataUrl(previewUrl, 'image/jpeg');
+          showToast('Thumbnail dari galeri berhasil dipasang!');
+        } catch (err) {
+          showToast('Gagal memuat gambar thumbnail: ' + (err?.message || ''), 'error');
+        } finally {
+          e.target.value = '';
+        }
+      });
+
+      $('#kirimSceneThumbSelect').addEventListener('change', async (e) => {
+        const val = e.target.value;
+        e.target.value = '';
+        if (!val) return;
+        await captureSceneForKirim(val);
+      });
+
+      $('#btnKirimDownloadThumb').addEventListener('click', async () => {
+        if (!kirimState.thumbnailDataUrl) return;
+        const resp = await fetch(kirimState.thumbnailDataUrl);
+        const blob = await resp.blob();
+        triggerDownloadBlob(blob, `thumbnail_kangbas_${Date.now()}.jpg`);
+        showToast('Thumbnail diunduh!');
+      });
+      $('#btnKirimRemoveThumb').addEventListener('click', () => {
+        setKirimThumbnailDataUrl('');
+        showToast('Thumbnail dihapus');
+      });
+
+      $$('#kirimAiContentGroup .seg-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          $$('#kirimAiContentGroup .seg-btn').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+        });
+      });
+
+      $('#btnKirimUploadYoutube').addEventListener('click', async () => {
+        if (kirimState.isUploading) return;
+        const src = getSelectedKirimSource();
+        if (!src || !src.blob || !src.blob.size) {
+          showToast('Belum ada video siap unggah. Ekspor video atau pilih file MP4 terlebih dahulu!', 'warn');
+          return;
+        }
+        const title = ($('#kirimTitleInput').value || '').trim();
+        if (!title) {
+          showToast('Judul Video wajib diisi!', 'warn');
+          $('#kirimTitleInput').focus();
+          return;
+        }
+        const description = ($('#kirimDescInput').value || '').trim();
+        const tags = ($('#kirimTagsInput').value || '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 30);
+        const privacyStatus = $('#kirimVisibilitySelect').value || 'public';
+        const categoryId = $('#kirimCategorySelect').value || '22';
+        const madeForKids = !!$('#kirimMadeForKidsToggle')?.checked;
+        const containsSyntheticMedia = $('#kirimAiContentGroup .seg-btn.active')?.dataset?.aicontent === 'yes';
+
+        if (!window.AndroidBridge || typeof window.AndroidBridge.finishYoutubeUpload !== 'function') {
+          showToast('Upload otomatis YouTube langsung tersedia di APK Android. Di browser, gunakan "Kirim via Aplikasi YouTube".', 'warn');
+          return;
+        }
+
+        kirimState.isUploading = true;
+        const uploadId = 'up_' + Date.now();
+        kirimState.activeUploadId = uploadId;
+        $('#btnKirimUploadYoutube').disabled = true;
+        $('#btnKirimUploadYoutube').textContent = '⏳ Mengunggah ke YouTube...';
+        $('#kirimProgressWrap').classList.remove('hidden');
+        $('#kirimResultLink').classList.add('hidden');
+        $('#kirimProgressBar').style.width = '3%';
+        $('#kirimStatusText').style.color = '#D1FAE5';
+        $('#kirimStatusText').textContent = 'Menyiapkan video untuk diunggah...';
+
+        const thumbBase64 = kirimState.thumbnailDataUrl && kirimState.thumbnailDataUrl.includes(',')
+          ? kirimState.thumbnailDataUrl.split(',')[1]
+          : '';
+        const metaJson = JSON.stringify({
+          title,
+          description,
+          tags,
+          categoryId,
+          privacyStatus,
+          madeForKids,
+          containsSyntheticMedia,
+          mimeType: src.mimeType || 'video/mp4',
+          thumbnailBase64: thumbBase64,
+          thumbnailMime: kirimState.thumbnailMime || 'image/jpeg'
+        });
+
+        streamBlobToAndroidBridge(
+          src.blob,
+          (transferId) => {
+            window.AndroidBridge.finishYoutubeUpload(transferId, uploadId, metaJson);
+          },
+          (prepPct) => {
+            if (kirimState.isUploading) {
+              $('#kirimProgressBar').style.width = `${Math.max(3, Math.round(prepPct * 0.1))}%`;
+              $('#kirimStatusText').textContent = `Menyiapkan data video (${prepPct}%)...`;
+            }
+          }
+        );
+      });
+
+      $('#btnKirimViaYoutubeApp').addEventListener('click', async () => {
+        const src = getSelectedKirimSource();
+        if (!src || !src.blob || !src.blob.size) {
+          showToast('Belum ada video siap kirim. Ekspor video atau pilih file MP4 terlebih dahulu!', 'warn');
+          return;
+        }
+        const title = ($('#kirimTitleInput').value || '').trim() || src.title || 'Video Mesin YT Kangbas';
+        const desc = ($('#kirimDescInput').value || '').trim();
+        const tagsStr = ($('#kirimTagsInput').value || '').trim();
+        const fullCaption = [desc, tagsStr ? `\nTag: ${tagsStr}` : ''].filter(Boolean).join('\n').trim();
+
+        if (window.AndroidBridge && typeof window.AndroidBridge.finishShareVideo === 'function') {
+          showToast('Menyiapkan video untuk dibuka di aplikasi YouTube...');
+          streamBlobToAndroidBridge(src.blob, (transferId) => {
+            window.AndroidBridge.finishShareVideo(
+              transferId,
+              src.filename || 'video_kangbas.mp4',
+              src.mimeType || 'video/mp4',
+              title,
+              fullCaption,
+              true
+            );
+          });
+          return;
+        }
+
+        // Web Share API fallback
+        try {
+          const file = new File([src.blob], src.filename || 'video_kangbas.mp4', { type: src.mimeType || 'video/mp4' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title, text: fullCaption });
+            showToast('Video dikirim melalui menu berbagi perangkat!');
+            return;
+          }
+        } catch (err) {
+          if (err?.name === 'AbortError') return;
+        }
+        triggerDownloadBlob(src.blob, src.filename || 'video_kangbas.mp4');
+        openExternalLink('https://studio.youtube.com');
+        showToast('Video diunduh & YouTube Studio dibuka!');
       });
 
       /* ===========================================================
@@ -9786,6 +11245,7 @@
         updateSelectionSummary();
         syncAnimDraftFromInputs();
         renderLibraryUI();
+        if (typeof refreshKirimVideoSources === 'function') refreshKirimVideoSources();
         if (savedKeys.length > 0) checkAllCredits(true);
         // Background-cache any uncached online songs so they survive offline & phone off for weeks
         const uncached = libTracks.filter(t => !t.isLocalBlob && !t.hasCachedAudio && t.audioUrl).slice(0, 6);
